@@ -99,6 +99,20 @@ def test_coverage_shown_and_searchable(tmp_path):
     assert "puerto rico" in zoning and "alaska" in zoning and "50 states" in zoning
 
 
+def test_state_names_find_covering_datasets(tmp_path):
+    out = tmp_path / "docs"
+    bip.build(make_input(tmp_path), out, built="2026-12-01")
+    page = (out / "inventory.html").read_text(encoding="utf-8")
+    rows = [line for line in page.splitlines() if "data-search=" in line]
+    zoning = next(line for line in rows if "zoning" in line)
+    other = next(line for line in rows if "zoning" not in line)
+    # 48 states and DC: each state and DC is named; territories are not.
+    assert "colorado" in zoning and "district of columbia" in zoning
+    assert "guam" not in zoning
+    # A dataset with no coverage listed gets no state names.
+    assert "colorado" not in other
+
+
 def test_load_without_coverage_file(tmp_path):
     src = make_input(tmp_path)
     (src / "coverage.csv").unlink()
