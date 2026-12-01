@@ -1,18 +1,18 @@
 """
 Build the public NaNDA inventory page, docs/inventory.html, from public_inventory/.
 
-public_inventory/ holds three tidy CSVs joined on study_id (datasets, authors, geographies).
+public_inventory/ holds tidy CSVs joined on study_id (datasets, authors, geographies, coverage).
 They are written by nanda-inventory's export_public_inventory.py from its database/ tables
 and pushed here by its monthly workflow. This script never edits them.
 
 Outputs (both under docs/ so GitHub Pages serves them):
   docs/inventory.html                     the page: one row per published dataset, with a
-                                          search box (title, author, geography, year, or DOI) and a citation for
+                                          search box (title, author, place, geography, year, or DOI) and a citation for
                                           each dataset. The table is plain HTML, so it reads
                                           without JavaScript; the search and the copy buttons
                                           add to it.
-  docs/inventory-data/{datasets,authors,geographies}.csv
-                                          copies of the three CSVs, for download
+  docs/inventory-data/{datasets,authors,geographies,coverage}.csv
+                                          copies of the four CSVs, for download
 
 main() also runs build_variables_page.py, which writes docs/variables.html (the variable
 search) and copies variables.csv and variable_files.csv to docs/inventory-data/.
@@ -33,7 +33,9 @@ from page_parts import NAV_CSS, STATS_CSS, geo_levels_text, nav_html, stats_html
 INPUT_DIR = Path("public_inventory")
 OUTPUT_DIR = Path("docs")
 DOWNLOAD_DIR_NAME = "inventory-data"
-TABLES = ("datasets", "authors", "geographies")
+TABLES = ("datasets", "authors", "geographies", "coverage")
+# Areas in coverage.csv, in display order (defined in nanda-inventory VOCABULARY.md).
+AREAS = ["48 states and DC", "Alaska", "Hawaii", "Puerto Rico", "Other US territories"]
 
 NANDA_PREFIX = "National Neighborhood Data Archive (NaNDA): "
 NANDA_HOMEPAGE = "https://nanda.isr.umich.edu/"
@@ -65,11 +67,29 @@ def geography_text(rows: list[dict]) -> list[str]:
     return seen
 
 
+def coverage_text(areas: list[str]) -> str:
+    """'50 states and DC, Puerto Rico, other US territories': the areas, with the 48 states,
+    Alaska, and Hawaii folded into "50 states and DC" when all three are there."""
+    have = [a for a in AREAS if a in areas]
+    if not have:
+        return ""
+    parts = []
+    if {"48 states and DC", "Alaska", "Hawaii"} <= set(have):
+        parts.append("50 states and DC")
+    else:
+        parts += [a for a in have if a in ("48 states and DC", "Alaska", "Hawaii")]
+    parts += [a if a == "Puerto Rico" else "other US territories"
+              for a in have if a in ("Puerto Rico", "Other US territories")]
+    return ", ".join(parts)
+
+
 def load(input_dir: Path) -> list[dict]:
     """One record per dataset, with its authors and geographies attached, sorted by title."""
     datasets = read_csv(input_dir / "datasets.csv")
     authors = read_csv(input_dir / "authors.csv")
     geos = read_csv(input_dir / "geographies.csv")
+    cov_path = input_dir / "coverage.csv"
+    coverage = read_csv(cov_path) if cov_path.exists() else []
 
     authors_by_id: dict[str, list[tuple[int, str]]] = {}
     for a in authors:
@@ -77,6 +97,9 @@ def load(input_dir: Path) -> list[dict]:
     geos_by_id: dict[str, list[dict]] = {}
     for g in geos:
         geos_by_id.setdefault(g["study_id"], []).append(g)
+    areas_by_id: dict[str, list[str]] = {}
+    for c in coverage:
+        areas_by_id.setdefault(c["study_id"], []).append(c["area"])
 
     records = []
     for d in datasets:
@@ -86,6 +109,7 @@ def load(input_dir: Path) -> list[dict]:
             "authors": [n for _, n in sorted(authors_by_id.get(sid, []))],
             "geographies": geography_text(geos_by_id.get(sid, [])),
             "geo_levels": {g["geography"] for g in geos_by_id.get(sid, []) if g["geography"]},
+            "areas": [a for a in AREAS if a in areas_by_id.get(sid, [])],
         })
     return sorted(records, key=lambda r: sort_key(r["title"]))
 
@@ -175,6 +199,8 @@ def row_html(r: dict) -> str:
     authors = e(", ".join(r["authors"])) or '<span class="muted">Not listed</span>'
     geos = "".join(f"<li>{e(g)}</li>" for g in r["geographies"])
     geos_html = f'<ul class="plain">{geos}</ul>' if geos else '<span class="muted">Not listed</span>'
+    cov = r.get("areas", [])
+    cov_html = e(coverage_text(cov)) or '<span class="muted">Not listed</span>'
     years = e(years_text(r.get("years_start", ""), r.get("years_end", ""))) or \
         '<span class="muted">Not listed</span>'
     version = e(r.get("version", ""))
@@ -183,8 +209,11 @@ def row_html(r: dict) -> str:
     doi = r.get("doi", "")
     doi_html = f'<p class="small">DOI: <a href="{e(r.get("doi_url", ""))}">{e(doi)}</a></p>' if doi else ""
     start, end = r.get("years_start", ""), r.get("years_end", "")
+    # Coverage is searchable by each area name ("Alaska", "Puerto Rico", "territories") and
+    # by the shown text ("50 states").
     search_text = " ".join([r["title"], " ".join(r["authors"]), " ".join(r["geographies"]),
-                            years_text(start, end), doi, r["study_id"]]).casefold()
+                            " ".join(cov), coverage_text(cov), years_text(start, end), doi,
+                            r["study_id"]]).casefold()
     span = (f' data-start="{e(start or end)}" data-end="{e(end or start)}"'
             if (start or end).isdigit() and (end or start).isdigit() else "")
     return f"""<tr data-search="{e(search_text)}"{span}>
@@ -199,6 +228,7 @@ def row_html(r: dict) -> str:
   <td>{authors}</td>
   <td>{years}</td>
   <td>{geos_html}</td>
+  <td>{cov_html}</td>
   <td>{version}{vdate_html}</td>
 </tr>"""
 
@@ -229,7 +259,7 @@ def page_html(records: list[dict], built: str) -> str:
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NaNDA Dataset Inventory</title>
-<meta name="description" content="Every published National Neighborhood Data Archive (NaNDA) dataset, with authors, years, geographies, and citations.">
+<meta name="description" content="Every published National Neighborhood Data Archive (NaNDA) dataset, with authors, years, geographies, coverage, and citations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
@@ -245,7 +275,7 @@ def page_html(records: list[dict], built: str) -> str:
   </div>
   <div>
     <h1>NaNDA Dataset Inventory</h1>
-    <p class="tagline">Every published National Neighborhood Data Archive dataset, with its authors, years, geographies, and a ready-made citation.</p>
+    <p class="tagline">Every published National Neighborhood Data Archive dataset, with its authors, years, geographies, coverage, and a ready-made citation.</p>
     {nav_html("inventory.html")}
   </div>
 </header>
@@ -256,19 +286,20 @@ def page_html(records: list[dict], built: str) -> str:
   <h2 id="datasets-heading">{n} published datasets</h2>
   <div class="filter-row">
     <label for="inv-search">Search</label>
-    <input type="search" id="inv-search" placeholder="Title, author, geography, year, or DOI" aria-describedby="inv-count">
+    <input type="search" id="inv-search" placeholder="Title, author, place, geography, year, or DOI" aria-describedby="inv-count">
     <p class="filter-count" id="inv-count" aria-live="polite">Showing all {n} datasets</p>
   </div>
   <div class="table-scroll">
     <table>
       <caption class="visually-hidden">Published NaNDA datasets, sorted by title</caption>
-      <colgroup><col class="col-title"><col><col><col><col></colgroup>
+      <colgroup><col class="col-title"><col><col><col><col><col></colgroup>
       <thead>
         <tr>
           <th scope="col">Dataset</th>
           <th scope="col">Authors</th>
           <th scope="col">Years</th>
           <th scope="col">Geographies</th>
+          <th scope="col">Coverage</th>
           <th scope="col">Version</th>
         </tr>
       </thead>
@@ -281,7 +312,7 @@ def page_html(records: list[dict], built: str) -> str:
 
 <section aria-labelledby="download-heading">
   <h2 id="download-heading">Download the inventory</h2>
-  <p>Three CSV files, joined on <code>study_id</code>, with one value per cell:</p>
+  <p>Four CSV files, joined on <code>study_id</code>, with one value per cell:</p>
   <ul>{downloads}</ul>
   <p class="muted small">ICPSR datasets are curated by ICPSR. openICPSR datasets are self-published by NaNDA through ICPSR's self-deposit system.</p>
 </section>
