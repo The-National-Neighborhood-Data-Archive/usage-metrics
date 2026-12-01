@@ -1060,6 +1060,7 @@ footer p {{ margin: 0; }}
   <nav aria-label="Trust links">
     <ul>
       <li><a href="{html.escape(NANDA_HOMEPAGE)}">NaNDA homepage</a></li>
+      <li><a href="inventory.html">NaNDA dataset inventory</a></li>
       <li><a href="{html.escape(GITHUB_REPO)}">Dashboard source code on GitHub</a></li>
       <li><a href="#methodology-heading">How this is calculated</a></li>
     </ul>

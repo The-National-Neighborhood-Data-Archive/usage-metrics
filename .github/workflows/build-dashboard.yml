@@ -1,6 +1,7 @@
 name: NaNDA Dashboard Rebuild
 
 # Rebuild docs/index.html from the saved scrapes whenever inventory.csv changes on main,
+# and docs/inventory.html whenever public_inventory/ changes,
 # so a corrected title, version, DOI, or URL in the dataset list shows on the dashboard
 # without waiting for the monthly scrape. Build steps only: this workflow never runs the
 # scraper and never writes under data/.
@@ -15,6 +16,7 @@ on:
     branches: [main]
     paths:
       - inventory.csv
+      - public_inventory/**
   workflow_dispatch:
 
 permissions:
@@ -45,11 +47,16 @@ jobs:
     - name: Build dashboard
       run: python build_dashboard.py
 
+    # docs/inventory.html and docs/inventory-data/ from public_inventory/, which
+    # nanda-inventory's export_public_inventory.py writes and its monthly job pushes.
+    - name: Build inventory page
+      run: python build_inventory_page.py
+
     - name: Commit dashboard
       run: |
         git config --local user.email "github-actions[bot]@users.noreply.github.com"
         git config --local user.name "github-actions[bot]"
-        git add docs/index.html
-        git diff --quiet && git diff --staged --quiet || git commit -m "Rebuild dashboard from inventory.csv $(date +'%Y-%m-%d')"
+        git add docs/index.html docs/inventory.html docs/inventory-data/
+        git diff --quiet && git diff --staged --quiet || git commit -m "Rebuild dashboard and inventory page $(date +'%Y-%m-%d')"
         git pull --rebase origin "${GITHUB_REF_NAME}"
         git push
