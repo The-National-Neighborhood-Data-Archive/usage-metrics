@@ -1,0 +1,143 @@
+study_id,geography,vintage,unique_id
+38528,Census Tract,2010,tract_fips10
+38528,Census Tract,2020,tract_fips20
+38528,ZCTA,2020,zcta20
+38559,Census Tract,2010,tract_fips10
+38559,ZCTA,2019,zcta19
+38567,Census Tract,2010,tract_fips10
+38567,ZCTA,,
+38569,Census Tract,2010,tract_fips10
+38569,ZCTA,2019,zcta19
+38569,School District,,leaid
+38579,Census Tract,2010,tract_fips10
+38579,ZCTA,2019,zcta19
+38580,Census Tract,2010,tract_fips10
+38580,Census Tract,2020,tract_fips20
+38580,ZCTA,,zcta
+38584,ZCTA,2019,zcta19
+38584,Census Tract,2010,tract_fips10
+38585,Census Tract,2010,tract_fips10
+38585,ZCTA,,zcta
+38586,Census Tract,2010,tract_fips
+38586,Census Tract,2010,tract_fips10
+38586,ZCTA,2019,zcta19
+38597,Census Tract,2020,tract_fips20
+38597,ZCTA,2020,zcta20
+38598,Census Tract,2010,tract_fips10
+38598,Census Tract,2020,tract_fips20
+38598,ZCTA,2010,zcta10
+38598,ZCTA,2020,zcta20
+38605,Census Tract,2020,tract_fips20
+38605,Census Tract,,tract_fips
+38605,ZCTA,2020,zcta20
+38605,ZCTA,2019,zcta19
+38606,Census Tract,2010,tract_fips
+38606,Census Tract,2010,tract_fips10
+38649,County,,STCOFIPS
+38858,County,2010,stcofips10
+38974,Census Tract,2020,tract_fips20
+38974,ZCTA,2020,zcta20
+39093,Census Tract,2010,tract_fips10
+39378,Census Tract,2010,tract_fips10
+39378,Census Tract,2020,tract_fips20
+39378,ZCTA,2010,zcta10
+39378,ZCTA,2020,zcta20
+127681,Census Tract,2010,tract_fips10
+127682,ZCTA,2019,zcta19
+200038,Census Tract,2010,tract_fips10
+200038,Census Tract,2020,tract_fips20
+200038,ZCTA,2010,zcta10
+200038,ZCTA,2020,zcta20
+207966,Census Tract,2010,tract_fips10
+207966,Census Tract,2020,tract_fips20
+207966,Census Tract,2022,tract_fips22
+207966,ZCTA,2010,zcta10
+207966,ZCTA,2020,zcta20
+208207,Census Tract,2010,tract_fips10
+208207,Census Tract,2020,tract_fips20
+208207,Census Tract,2022,tract_fips22
+208207,ZCTA,2010,zcta10
+208207,ZCTA,2020,zcta20
+208366,Census Tract,2010,tract_fips10
+208366,Census Tract,2020,tract_fips20
+208366,Census Tract,2022,tract_fips22
+208366,ZCTA,2010,zcta10
+208366,ZCTA,2020,zcta20
+208682,Census Tract,2010,tract_fips10
+208682,Census Tract,2020,tract_fips20
+208682,Census Tract,2022,tract_fips22
+208682,ZCTA,2010,zcta10
+208682,ZCTA,2020,zcta20
+208684,Census Tract,2010,tract_fips10
+208684,Census Tract,2020,tract_fips20
+208684,Census Tract,2022,tract_fips22
+208684,ZCTA,2010,zcta10
+208684,ZCTA,2020,zcta20
+208751,Census Tract,2010,tract_fips10
+208751,Census Tract,2020,tract_fips20
+208751,Census Tract,2022,tract_fips22
+208751,ZCTA,2010,zcta10
+208751,ZCTA,2020,zcta20
+208906,Census Tract,2010,tract_fips10
+208906,Census Tract,2020,tract_fips20
+208906,Census Tract,2022,tract_fips22
+208906,ZCTA,2010,zcta10
+208906,ZCTA,2020,zcta20
+208907,Census Tract,2010,tract_fips10
+208907,Census Tract,2020,tract_fips20
+208907,Census Tract,2022,tract_fips22
+208907,ZCTA,2010,zcta10
+208907,ZCTA,2020,zcta20
+209050,Census Tract,2010,tract_fips10
+209050,Census Tract,2020,tract_fips20
+209050,Census Tract,2022,tract_fips22
+209050,ZCTA,2010,zcta10
+209050,ZCTA,2020,zcta20
+209163,Census Tract,2010,tract_fips10
+209163,Census Tract,2020,tract_fips20
+209163,Census Tract,2022,tract_fips22
+209163,ZCTA,2010,zcta10
+209163,ZCTA,2020,zcta20
+209164,Census Tract,2010,tract_fips10
+209164,Census Tract,2020,tract_fips20
+209164,Census Tract,2022,tract_fips22
+209164,ZCTA,2010,zcta10
+209164,ZCTA,2020,zcta20
+209313,Census Tract,2010,tract_fips10
+209313,Census Tract,2020,tract_fips20
+209313,Census Tract,2022,tract_fips22
+209313,ZCTA,2010,zcta10
+209313,ZCTA,2020,zcta20
+209324,Census Tract,2010,tract_fips10
+209324,Census Tract,2020,tract_fips20
+209324,Census Tract,2022,tract_fips22
+209324,ZCTA,2010,zcta10
+209324,ZCTA,2020,zcta20
+210581,Block Group,2010,blkgrp_fips10
+210581,Block Group,2020,blkgrp_fips20
+222263,Census Tract,2010,tract_fips10
+222263,Census Tract,2020,tract_fips20
+222263,ZCTA,2010,zcta10
+222263,ZCTA,2020,zcta20
+230941,Census Tract,2010,tract_fips10
+230941,Census Tract,2020,tract_fips20
+237305,Census Tract,2010,tract_fips10
+301419,Census Tract,2010,tract_fips10
+301419,Census Tract,2020,tract_fips20
+301419,Census Tract,2022,tract_fips22
+301419,ZCTA,2010,zcta10
+301419,ZCTA,2020,zcta20
+302178,Census Tract,2020,tract_fips20
+302178,Census Tract,2022,tract_fips22
+302178,ZCTA,2020,zcta_fips20
+302343,Census Tract,2010,tract_fips10
+302343,Census Tract,2020,tract_fips20
+302343,Census Tract,2022,tract_fips22
+302343,ZCTA,2010,zcta10
+302343,ZCTA,2020,zcta20
+302937,Census Tract,2020,tract_fips20
+302937,Census Tract,2022,tract_fips22
+302937,ZCTA,2020,zcta20
+305511,Census Tract,2020,tract_fips20
+305511,Census Tract,2022,tract_fips22
+305511,ZCTA,2020,zcta20
