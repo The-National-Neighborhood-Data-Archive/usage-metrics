@@ -88,6 +88,7 @@ study_id,variable,label,type,role,notes
 3 = 400 < x <= 600
 4 = 600 < x <= 800
 5 = 800 < x"
+38567,zcta19,ZIP code tabulation area (2019 TIGER/Line shapefiles),string,geography id,
 38569,tract_fips10,"Census tract FIPS code, 2010 TIGER/Line shapefiles",string,geography id,
 38569,year,Year,integer,time,
 38569,all_school,"Total schools (public & private, all grade levels) in tract",integer,measure,

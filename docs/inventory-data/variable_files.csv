@@ -293,6 +293,12 @@ study_id,variable,file,geography,vintage
 38567,res_hs_providers,nanda_brdband_tract_2014-2020_01,Census Tract,2010
 38567,rfhsc_per_1000_hhs,nanda_brdband_tract_2014-2020_01,Census Tract,2010
 38567,rfhsc_per_1000_hhs_10_1,nanda_brdband_tract_2014-2020_01,Census Tract,2010
+38567,zcta19,nanda_brdband_zcta_2014-2020_01,ZCTA,2019
+38567,year,nanda_brdband_zcta_2014-2020_01,ZCTA,2019
+38567,avg_download_speed,nanda_brdband_zcta_2014-2020_01,ZCTA,2019
+38567,avg_upload_speed,nanda_brdband_zcta_2014-2020_01,ZCTA,2019
+38567,tot_hs_providers,nanda_brdband_zcta_2014-2020_01,ZCTA,2019
+38567,res_hs_providers,nanda_brdband_zcta_2014-2020_01,ZCTA,2019
 38569,tract_fips10,nanda_schoolct_tract_2000-2018_01,Census Tract,2010
 38569,year,nanda_schoolct_tract_2000-2018_01,Census Tract,2010
 38569,all_school,nanda_schoolct_tract_2000-2018_01,Census Tract,2010
