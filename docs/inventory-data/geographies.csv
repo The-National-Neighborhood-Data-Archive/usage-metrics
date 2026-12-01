@@ -31,7 +31,6 @@ study_id,geography,vintage,unique_id
 38605,Census Tract,,tract_fips
 38605,ZCTA,2020,zcta20
 38605,ZCTA,2019,zcta19
-38606,Census Tract,2010,tract_fips
 38606,Census Tract,2010,tract_fips10
 38649,County,,STCOFIPS
 38858,County,2010,stcofips10

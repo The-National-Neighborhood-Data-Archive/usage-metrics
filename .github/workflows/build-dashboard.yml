@@ -47,7 +47,7 @@ jobs:
     - name: Build dashboard
       run: python build_dashboard.py
 
-    # docs/inventory.html and docs/inventory-data/ from public_inventory/, which
+    # docs/inventory.html, docs/variables.html and docs/inventory-data/ from public_inventory/, which
     # nanda-inventory's export_public_inventory.py writes and its monthly job pushes.
     - name: Build inventory page
       run: python build_inventory_page.py
@@ -56,7 +56,7 @@ jobs:
       run: |
         git config --local user.email "github-actions[bot]@users.noreply.github.com"
         git config --local user.name "github-actions[bot]"
-        git add docs/index.html docs/inventory.html docs/inventory-data/
+        git add docs/index.html docs/inventory.html docs/variables.html docs/inventory-data/
         git diff --quiet && git diff --staged --quiet || git commit -m "Rebuild dashboard and inventory page $(date +'%Y-%m-%d')"
         git pull --rebase origin "${GITHUB_REF_NAME}"
         git push
