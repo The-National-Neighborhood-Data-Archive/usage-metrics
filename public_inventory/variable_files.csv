@@ -985,34 +985,6 @@ study_id,variable,file,geography,vintage
 38605,totpop13_17,transit_zcta_2016-2018_02,ZCTA,2019
 38605,stops_per_capita,transit_zcta_2016-2018_02,ZCTA,2019
 38605,stops_per_sqmile,transit_zcta_2016-2018_02,ZCTA,2019
-38606,tract_fips10,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,geoid,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,geoid2,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,geodisplaylabel,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,d001,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,d002,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,d003,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,d004,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,d005,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,d006,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,tract_urban_pct,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,tract_rural_pct,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,t00_cen_urbanicity_p_2010,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,totpop10,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,land_area_sqmiles_2010,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,popden10,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,stcofips,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,state,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,county,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,tract_fips,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,ruca_primary_2010,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,ruca_secondary_2010,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,ruca_secondaryx10_2010,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,t00_usd_ruca4_i_2010,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,t00_usd_ruca7_i_2010,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,t00_usd_ruca10_i_2010,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,ruca_urb_merge,urbanicity_data_dictionary_draft,Census Tract,2010
-38606,t00_cen_uid_u_2010,urbanicity_data_dictionary_draft,Census Tract,2010
 38606,tract_fips10,nanda_urbanicity_tract_2010_01,Census Tract,2010
 38606,tot_pop_census,nanda_urbanicity_tract_2010_01,Census Tract,2010
 38606,urban_pop,nanda_urbanicity_tract_2010_01,Census Tract,2010

@@ -127,7 +127,7 @@ col.col-dataset { width: 28%; }
     <select id="var-geo"><option value="">All</option><option value="Block Group">Block Group</option><option value="Census Tract">Census Tract</option><option value="ZCTA">ZCTA</option><option value="School District">School District</option><option value="County">County</option></select>
     <label class="check"><input type="checkbox" id="var-ids"> Show ID and time variables</label>
   </div>
-  <p class="filter-count" id="var-count" aria-live="polite">Showing all 2169 variables</p>
+  <p class="filter-count" id="var-count" aria-live="polite">Showing all 2145 variables</p>
   <div class="table-scroll">
     <table class="vars">
       <caption class="visually-hidden">Variables in published NaNDA datasets, sorted by dataset title</caption>
@@ -5600,9 +5600,9 @@ col.col-dataset { width: 28%; }
   <td><ul class="plain"><li>Census Tract 2020</li><li>ZCTA 2020</li></ul></td>
   <td>decimal</td>
 </tr>
-<tr data-role="geography id" data-geo="Census Tract" data-search="tract_fips20   essential workers by census tract and zip code tabulation area, united states, 2016-2020 38974">
+<tr data-role="geography id" data-geo="Census Tract" data-search="tract_fips20 census tract fips code, 2020  essential workers by census tract and zip code tabulation area, united states, 2016-2020 38974">
   <td><code>tract_fips20</code></td>
-  <td><span class="muted">No label</span></td>
+  <td>Census tract FIPS code, 2020</td>
   <td><a href="https://doi.org/10.3886/ICPSR38974.v1">Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2016-2020</a><br><span class="muted small">Study 38974</span></td>
   <td><ul class="plain"><li>Census Tract 2020</li></ul></td>
   <td>string</td>
@@ -12810,76 +12810,6 @@ col.col-dataset { width: 28%; }
   <td><ul class="plain"><li>ZCTA 2020</li></ul></td>
   <td>string</td>
 </tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="county county (name)  urbanicity by census tract, united states, 2010 38606">
-  <td><code>county</code></td>
-  <td>County (name)</td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>string</td>
-</tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="d001 total  urbanicity by census tract, united states, 2010 38606">
-  <td><code>d001</code></td>
-  <td>Total</td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>integer</td>
-</tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="d002 urban  urbanicity by census tract, united states, 2010 38606">
-  <td><code>d002</code></td>
-  <td>Urban</td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>integer</td>
-</tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="d003 urban - inside urbanized areas the census bureau defines an urbanized area as an area containing 50,000 or more people. urbanicity by census tract, united states, 2010 38606">
-  <td><code>d003</code></td>
-  <td>Urban - Inside urbanized areas<details class="var-notes"><summary>Notes<span class="visually-hidden"> on d003</span></summary><p>The Census Bureau defines an urbanized area as an area containing 50,000 or more people.</p></details></td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>integer</td>
-</tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="d004 urban - inside urban clusters the census bureau defines an urban cluster as an area containing more than 2,500 but fewer than 50,000 people. urbanicity by census tract, united states, 2010 38606">
-  <td><code>d004</code></td>
-  <td>Urban - Inside urban clusters<details class="var-notes"><summary>Notes<span class="visually-hidden"> on d004</span></summary><p>The Census Bureau defines an urban cluster as an area containing more than 2,500 but fewer than 50,000 people.</p></details></td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>integer</td>
-</tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="d005 rural  urbanicity by census tract, united states, 2010 38606">
-  <td><code>d005</code></td>
-  <td>Rural</td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>integer</td>
-</tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="d006 not defined for this file  urbanicity by census tract, united states, 2010 38606">
-  <td><code>d006</code></td>
-  <td>Not defined for this file</td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>integer</td>
-</tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="geodisplaylabel geo.display-label  urbanicity by census tract, united states, 2010 38606">
-  <td><code>geodisplaylabel</code></td>
-  <td>GEO.display-label</td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>string</td>
-</tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="geoid geo.id  urbanicity by census tract, united states, 2010 38606">
-  <td><code>geoid</code></td>
-  <td>GEO.id</td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>string</td>
-</tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="geoid2 geo.id2  urbanicity by census tract, united states, 2010 38606">
-  <td><code>geoid2</code></td>
-  <td>GEO.id2</td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>string</td>
-</tr>
 <tr data-role="measure" data-geo="Census Tract" data-search="land_area_sqmiles   urbanicity by census tract, united states, 2010 38606">
   <td><code>land_area_sqmiles</code></td>
   <td><span class="muted">No label</span></td>
@@ -12887,22 +12817,8 @@ col.col-dataset { width: 28%; }
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
   <td>decimal</td>
 </tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="land_area_sqmiles_2010 land area (square miles)  urbanicity by census tract, united states, 2010 38606">
-  <td><code>land_area_sqmiles_2010</code></td>
-  <td>Land area (square miles)</td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>decimal</td>
-</tr>
 <tr data-role="measure" data-geo="Census Tract" data-search="pop_density population density (square miles), 2010  urbanicity by census tract, united states, 2010 38606">
   <td><code>pop_density</code></td>
-  <td>Population density (square miles), 2010</td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>decimal</td>
-</tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="popden10 population density (square miles), 2010  urbanicity by census tract, united states, 2010 38606">
-  <td><code>popden10</code></td>
   <td>Population density (square miles), 2010</td>
   <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
@@ -12951,34 +12867,9 @@ col.col-dataset { width: 28%; }
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
   <td>integer</td>
 </tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="ruca_primary_2010 primary ruca code, 2010 the primary code represents the primary commuting flow within a tract.
-1 = metropolitan area core: primary flow within an urbanized area (ua)
-2 = metropolitan area high commuting: primary flow 30% or more to a ua
-3 = metropolitan area low commuting: primary flow 5% to 30% to a ua
-4 = micropolitan area core: primary flow within an urban cluster of 10,000 to 49,999 (large uc) 
-5 = micropolitan high commuting: primary flow 30% or more to a large uc
-6 = micropolitan low commuting: primary flow 10% to 30% to a large uc
-7 = small town core: primary flow within an urban cluster of 2,500 to 9,999 (small uc)
-8 = small town high commuting: primary flow 30% or more to a small uc
-9 = small town low commuting: primary flow 10% to 30% to a small uc
-10 = rural areas: primary flow to a tract outside a ua or uc
-99 = not coded: census tract has zero population and no rural-urban identifier information urbanicity by census tract, united states, 2010 38606">
-  <td><code>ruca_primary_2010</code></td>
-  <td>Primary RUCA code, 2010<details class="var-notes"><summary>Notes<span class="visually-hidden"> on ruca_primary_2010</span></summary><p>The primary code represents the primary commuting flow within a tract.<br>1 = Metropolitan area core: primary flow within an urbanized area (UA)<br>2 = Metropolitan area high commuting: primary flow 30% or more to a UA<br>3 = Metropolitan area low commuting: primary flow 5% to 30% to a UA<br>4 = Micropolitan area core: primary flow within an Urban Cluster of 10,000 to 49,999 (large UC)<br>5 = Micropolitan high commuting: primary flow 30% or more to a large UC<br>6 = Micropolitan low commuting: primary flow 10% to 30% to a large UC<br>7 = Small town core: primary flow within an Urban Cluster of 2,500 to 9,999 (small UC)<br>8 = Small town high commuting: primary flow 30% or more to a small UC<br>9 = Small town low commuting: primary flow 10% to 30% to a small UC<br>10 = Rural areas: primary flow to a tract outside a UA or UC<br>99 = Not coded: census tract has zero population and no rural-urban identifier information</p></details></td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>integer</td>
-</tr>
 <tr data-role="measure" data-geo="Census Tract" data-search="ruca_secondary secondary ruca code, 2010 the secondary code represents a secondary community flow within a tract, if one exists. urbanicity by census tract, united states, 2010 38606">
   <td><code>ruca_secondary</code></td>
   <td>Secondary RUCA code, 2010<details class="var-notes"><summary>Notes<span class="visually-hidden"> on ruca_secondary</span></summary><p>The secondary code represents a secondary community flow within a tract, if one exists.</p></details></td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>decimal</td>
-</tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="ruca_secondary_2010 secondary ruca code, 2010 the secondary code represents a secondary community flow within a tract, if one exists. urbanicity by census tract, united states, 2010 38606">
-  <td><code>ruca_secondary_2010</code></td>
-  <td>Secondary RUCA code, 2010<details class="var-notes"><summary>Notes<span class="visually-hidden"> on ruca_secondary_2010</span></summary><p>The secondary code represents a secondary community flow within a tract, if one exists.</p></details></td>
   <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
   <td>decimal</td>
@@ -12990,20 +12881,6 @@ col.col-dataset { width: 28%; }
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
   <td>integer</td>
 </tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="ruca_secondaryx10_2010 secondary ruca code(*10, for value labels), 2010  urbanicity by census tract, united states, 2010 38606">
-  <td><code>ruca_secondaryx10_2010</code></td>
-  <td>Secondary RUCA code(*10, for value labels), 2010</td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>integer</td>
-</tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="ruca_urb_merge   urbanicity by census tract, united states, 2010 38606">
-  <td><code>ruca_urb_merge</code></td>
-  <td><span class="muted">No label</span></td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>integer</td>
-</tr>
 <tr data-role="measure" data-geo="Census Tract" data-search="rural_pop total rural population, 2010  urbanicity by census tract, united states, 2010 38606">
   <td><code>rural_pop</code></td>
   <td>Total rural population, 2010</td>
@@ -13011,65 +12888,12 @@ col.col-dataset { width: 28%; }
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
   <td>integer</td>
 </tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="state state (postal code)  urbanicity by census tract, united states, 2010 38606">
-  <td><code>state</code></td>
-  <td>State (postal code)</td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>string</td>
-</tr>
-<tr data-role="geography id" data-geo="Census Tract" data-search="stcofips state county fips code, 2010  urbanicity by census tract, united states, 2010 38606">
-  <td><code>stcofips</code></td>
-  <td>State County FIPS code, 2010</td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>string</td>
-</tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="t00_cen_uid_u_2010 geo.id2  urbanicity by census tract, united states, 2010 38606">
+<tr data-role="measure" data-geo="Census Tract" data-search="t00_cen_uid_u_2010 census tract fips code, 2010 (regards merge field) for internal use only. urbanicity by census tract, united states, 2010 38606">
   <td><code>t00_cen_uid_u_2010</code></td>
-  <td>GEO.id2</td>
+  <td>Census tract FIPS code, 2010 (REGARDS merge field)<details class="var-notes"><summary>Notes<span class="visually-hidden"> on t00_cen_uid_u_2010</span></summary><p>For internal use only.</p></details></td>
   <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
   <td>string</td>
-</tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="t00_cen_urbanicity_p_2010 urbanicity  urbanicity by census tract, united states, 2010 38606">
-  <td><code>t00_cen_urbanicity_p_2010</code></td>
-  <td>Urbanicity</td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>decimal</td>
-</tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="t00_usd_ruca10_i_2010 ruca10  urbanicity by census tract, united states, 2010 38606">
-  <td><code>t00_usd_ruca10_i_2010</code></td>
-  <td>RUCA10</td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>decimal</td>
-</tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="t00_usd_ruca4_i_2010 ruca4 category a characterizes the tract&#x27;s urbanicity based on groupings of secondary ruca codes.
-1 = urban (1, 1.1, 2, 2.1, 3, 4.1, 5.1, 7.1, 8.1, 10.1)
-2 = large rural (4, 4.2, 5, 5.2, 6, 6.1)
-3 = small rural (7, 7.2, 7.3, 7.4, 8, 8.2, 8.3, 8.4, 9, 9.1, 9.2)
-4 = isolated (10, 10.2, 10.3, 10.4, 10.5, 10.6) urbanicity by census tract, united states, 2010 38606">
-  <td><code>t00_usd_ruca4_i_2010</code></td>
-  <td>RUCA4 Category A<details class="var-notes"><summary>Notes<span class="visually-hidden"> on t00_usd_ruca4_i_2010</span></summary><p>Characterizes the tract&#x27;s urbanicity based on groupings of secondary RUCA codes.<br>1 = urban (1, 1.1, 2, 2.1, 3, 4.1, 5.1, 7.1, 8.1, 10.1)<br>2 = large rural (4, 4.2, 5, 5.2, 6, 6.1)<br>3 = small rural (7, 7.2, 7.3, 7.4, 8, 8.2, 8.3, 8.4, 9, 9.1, 9.2)<br>4 = isolated (10, 10.2, 10.3, 10.4, 10.5, 10.6)</p></details></td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>decimal</td>
-</tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="t00_usd_ruca7_i_2010 ruca7 characterizes the tract&#x27;s urbanicity in one of seven categories based on groupings of secondary ruca codes.
-1 = urban core (1, 1.1)
-2 = other urban (2, 2.1, 3, 4.1, 5.1, 7.1, 8.1, 10.1)
-3 = large rural core (4, 4.2)
-4 = other large rural (5, 5.2, 6, 6.1)
-5 = small rural core (7, 7.2, 7.3, 7.4)
-6 = other small rural (8, 8.2, 8.3, 8.4, 9, 9.1, 9.2)
-7 = isolated rural (10, 10.2, 10.3, 10.4, 10.5, 10.6) urbanicity by census tract, united states, 2010 38606">
-  <td><code>t00_usd_ruca7_i_2010</code></td>
-  <td>RUCA7<details class="var-notes"><summary>Notes<span class="visually-hidden"> on t00_usd_ruca7_i_2010</span></summary><p>Characterizes the tract&#x27;s urbanicity in one of seven categories based on groupings of secondary RUCA codes.<br>1 = urban core (1, 1.1)<br>2 = other urban (2, 2.1, 3, 4.1, 5.1, 7.1, 8.1, 10.1)<br>3 = large rural core (4, 4.2)<br>4 = other large rural (5, 5.2, 6, 6.1)<br>5 = small rural core (7, 7.2, 7.3, 7.4)<br>6 = other small rural (8, 8.2, 8.3, 8.4, 9, 9.1, 9.2)<br>7 = isolated rural (10, 10.2, 10.3, 10.4, 10.5, 10.6)</p></details></td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>decimal</td>
 </tr>
 <tr data-role="measure" data-geo="Census Tract" data-search="tot_pop_census total population, 2010 (urban_pop + rural_pop)  urbanicity by census tract, united states, 2010 38606">
   <td><code>tot_pop_census</code></td>
@@ -13085,20 +12909,6 @@ col.col-dataset { width: 28%; }
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
   <td>integer</td>
 </tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="totpop10 tract total population, 2010  urbanicity by census tract, united states, 2010 38606">
-  <td><code>totpop10</code></td>
-  <td>Tract total population, 2010</td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>integer</td>
-</tr>
-<tr data-role="geography id" data-geo="Census Tract" data-search="tract_fips tract fips code, 2010  urbanicity by census tract, united states, 2010 38606">
-  <td><code>tract_fips</code></td>
-  <td>Tract FIPS code, 2010</td>
-  <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
-  <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
-  <td>string</td>
-</tr>
 <tr data-role="geography id" data-geo="Census Tract" data-search="tract_fips10 tract fips code, 2010  urbanicity by census tract, united states, 2010 38606">
   <td><code>tract_fips10</code></td>
   <td>Tract FIPS code, 2010</td>
@@ -13106,16 +12916,16 @@ col.col-dataset { width: 28%; }
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
   <td>string</td>
 </tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="tract_rural_pct tract rural percent  urbanicity by census tract, united states, 2010 38606">
+<tr data-role="measure" data-geo="Census Tract" data-search="tract_rural_pct proportion of tract population within rural areas (rural_pop / tot_pop_census)  urbanicity by census tract, united states, 2010 38606">
   <td><code>tract_rural_pct</code></td>
-  <td>Tract Rural Percent</td>
+  <td>Proportion of tract population within rural areas (rural_pop / tot_pop_census)</td>
   <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
   <td>decimal</td>
 </tr>
-<tr data-role="measure" data-geo="Census Tract" data-search="tract_urban_pct tract urban percent  urbanicity by census tract, united states, 2010 38606">
+<tr data-role="measure" data-geo="Census Tract" data-search="tract_urban_pct proportion of tract population within urban areas (urban_pop / tot_pop_census)  urbanicity by census tract, united states, 2010 38606">
   <td><code>tract_urban_pct</code></td>
-  <td>Tract Urban Percent</td>
+  <td>Proportion of tract population within urban areas (urban_pop / tot_pop_census)</td>
   <td><a href="https://doi.org/10.3886/ICPSR38606.v1">Urbanicity by Census Tract, United States, 2010</a><br><span class="muted small">Study 38606</span></td>
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
   <td>decimal</td>

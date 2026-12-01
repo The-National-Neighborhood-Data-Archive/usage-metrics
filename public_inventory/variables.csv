@@ -323,60 +323,13 @@ study_id,variable,label,type,role,notes
 38605,zcta_area,ZCTA area (sqm),decimal,measure,
 38605,totpop13_17,"Total population, 2013-2017",integer,measure,
 38606,tract_fips10,"Tract FIPS code, 2010",string,geography id,
-38606,geoid,GEO.id,string,measure,
-38606,geoid2,GEO.id2,string,measure,
-38606,geodisplaylabel,GEO.display-label,string,measure,
-38606,d001,Total,integer,measure,
-38606,d002,Urban,integer,measure,
-38606,d003,Urban - Inside urbanized areas,integer,measure,"The Census Bureau defines an urbanized area as an area containing 50,000 or more people."
-38606,d004,Urban - Inside urban clusters,integer,measure,"The Census Bureau defines an urban cluster as an area containing more than 2,500 but fewer than 50,000 people."
-38606,d005,Rural,integer,measure,
-38606,d006,Not defined for this file,integer,measure,
-38606,tract_urban_pct,Tract Urban Percent,decimal,measure,
-38606,tract_rural_pct,Tract Rural Percent,decimal,measure,
-38606,t00_cen_urbanicity_p_2010,Urbanicity,decimal,measure,
-38606,totpop10,"Tract total population, 2010",integer,measure,
-38606,land_area_sqmiles_2010,Land area (square miles),decimal,measure,
-38606,popden10,"Population density (square miles), 2010",decimal,measure,
-38606,stcofips,"State County FIPS code, 2010",string,geography id,
-38606,state,State (postal code),string,measure,
-38606,county,County (name),string,measure,
-38606,tract_fips,"Tract FIPS code, 2010",string,geography id,
-38606,ruca_primary_2010,"Primary RUCA code, 2010",integer,measure,"The primary code represents the primary commuting flow within a tract.
-1 = Metropolitan area core: primary flow within an urbanized area (UA)
-2 = Metropolitan area high commuting: primary flow 30% or more to a UA
-3 = Metropolitan area low commuting: primary flow 5% to 30% to a UA
-4 = Micropolitan area core: primary flow within an Urban Cluster of 10,000 to 49,999 (large UC) 
-5 = Micropolitan high commuting: primary flow 30% or more to a large UC
-6 = Micropolitan low commuting: primary flow 10% to 30% to a large UC
-7 = Small town core: primary flow within an Urban Cluster of 2,500 to 9,999 (small UC)
-8 = Small town high commuting: primary flow 30% or more to a small UC
-9 = Small town low commuting: primary flow 10% to 30% to a small UC
-10 = Rural areas: primary flow to a tract outside a UA or UC
-99 = Not coded: census tract has zero population and no rural-urban identifier information"
-38606,ruca_secondary_2010,"Secondary RUCA code, 2010",decimal,measure,"The secondary code represents a secondary community flow within a tract, if one exists."
-38606,ruca_secondaryx10_2010,"Secondary RUCA code(*10, for value labels), 2010",integer,measure,
-38606,t00_usd_ruca4_i_2010,RUCA4 Category A,decimal,measure,"Characterizes the tract's urbanicity based on groupings of secondary RUCA codes.
-1 = urban (1, 1.1, 2, 2.1, 3, 4.1, 5.1, 7.1, 8.1, 10.1)
-2 = large rural (4, 4.2, 5, 5.2, 6, 6.1)
-3 = small rural (7, 7.2, 7.3, 7.4, 8, 8.2, 8.3, 8.4, 9, 9.1, 9.2)
-4 = isolated (10, 10.2, 10.3, 10.4, 10.5, 10.6)"
-38606,t00_usd_ruca7_i_2010,RUCA7,decimal,measure,"Characterizes the tract's urbanicity in one of seven categories based on groupings of secondary RUCA codes.
-1 = urban core (1, 1.1)
-2 = other urban (2, 2.1, 3, 4.1, 5.1, 7.1, 8.1, 10.1)
-3 = large rural core (4, 4.2)
-4 = other large rural (5, 5.2, 6, 6.1)
-5 = small rural core (7, 7.2, 7.3, 7.4)
-6 = other small rural (8, 8.2, 8.3, 8.4, 9, 9.1, 9.2)
-7 = isolated rural (10, 10.2, 10.3, 10.4, 10.5, 10.6)"
-38606,t00_usd_ruca10_i_2010,RUCA10,decimal,measure,
-38606,ruca_urb_merge,,integer,measure,
-38606,t00_cen_uid_u_2010,GEO.id2,string,measure,
 38606,tot_pop_census,"Total population, 2010 (urban_pop + rural_pop)",integer,measure,
 38606,urban_pop,"Total urban population, 2010 (ua_pop + uc_pop)",integer,measure,
 38606,ua_pop,"Total urban population within urbanized areas, 2010",integer,measure,"The Census Bureau defines an urbanized area as an area containing 50,000 or more people. (Definition source: https://www2.census.gov/geo/pdfs/reference/ua/2010ua_faqs.pdf.)"
 38606,uc_pop,"Total urban population inside urban clusters, 2010",integer,measure,"The Census Bureau defines an urban cluster as an area containing more than 2,500 but fewer than 50,000 people. (Definition source: https://www2.census.gov/geo/pdfs/reference/ua/2010ua_faqs.pdf.)"
 38606,rural_pop,"Total rural population, 2010",integer,measure,
+38606,tract_urban_pct,Proportion of tract population within urban areas (urban_pop / tot_pop_census),decimal,measure,
+38606,tract_rural_pct,Proportion of tract population within rural areas (rural_pop / tot_pop_census),decimal,measure,
 38606,urbanicity,"Three-category urbanicity variable based on tract_urban_pct (1: <=25%, 2: 25-75%, 3: >=75%, 0: .)",decimal,measure,
 38606,tot_pop_ruca,"Total population, 2010 (urban_pop + rural_pop)",integer,measure,
 38606,land_area_sqmiles,,decimal,measure,
@@ -408,6 +361,7 @@ study_id,variable,label,type,role,notes
 5 = small rural core (7, 7.2, 7.3, 7.4)
 6 = other small rural (8, 8.2, 8.3, 8.4, 9, 9.1, 9.2)
 7 = isolated rural (10, 10.2, 10.3, 10.4, 10.5, 10.6)"
+38606,t00_cen_uid_u_2010,"Census tract FIPS code, 2010 (REGARDS merge field)",string,measure,For internal use only.
 38649,STCOFIPS,Five-digit FIPS county code,string,geography id,
 38649,FIPS_ST,First two digits of the FIPS county code (representing the state),string,measure,
 38649,FIPS_CTY,Last three digits of the FIPS county code (representing the county),string,measure,
@@ -752,7 +706,7 @@ study_id,variable,label,type,role,notes
 38858,mean_temp_avg_l5,"Value of mean_temp_avg, 5 days ago",decimal,measure,
 38858,mean_temp_avg_l6,"Value of mean_temp_avg, 6 days ago",decimal,measure,
 38858,mean_temp_avg_l7,"Value of mean_temp_avg, 7 days ago",decimal,measure,
-38974,tract_fips20,,string,geography id,
+38974,tract_fips20,"Census tract FIPS code, 2020",string,geography id,
 38974,wrkr,"Civilian population age 16 and over who are employed, by Census Tract",integer,measure,
 38974,ewrkr_tot,"Total number of Essential Workers, by Census Tract",decimal,measure,
 38974,ewrkr_prop,"Proportion of Essential Workers, by Census Tract",decimal,measure,
