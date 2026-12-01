@@ -41,4 +41,4 @@ def test_inventory_summary_tiles():
     assert tiles["Published datasets"][0] == "2"
     assert tiles["Geography levels"] == ("2", "Census Tract, County")
     assert tiles["Years covered"][0] == "1990–2022"
-    assert tiles["ICPSR / openICPSR"][0] == "1 / 1"
+    assert "ICPSR / openICPSR" not in tiles

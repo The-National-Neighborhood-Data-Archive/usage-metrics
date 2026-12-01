@@ -211,13 +211,10 @@ def summary_tiles(records: list[dict]) -> list[tuple[str, str, str]]:
     starts = [int(r["years_start"]) for r in records if r.get("years_start", "").isdigit()]
     ends = [int(r["years_end"]) for r in records if r.get("years_end", "").isdigit()]
     years = years_text(str(min(starts)) if starts else "", str(max(ends)) if ends else "")
-    by_archive = {a: sum(1 for r in records if r.get("archive") == a) for a in ARCHIVE_NOTE}
     return [
         ("Published datasets", f"{len(records):,}", ""),
         ("Geography levels", str(len(levels)), geo_levels_text(levels)),
         ("Years covered", years or "Not listed", "earliest to latest data year"),
-        ("ICPSR / openICPSR", f"{by_archive['ICPSR']} / {by_archive['openICPSR']}",
-         "curated by ICPSR / self-published"),
     ]
 
 
