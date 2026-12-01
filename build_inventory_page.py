@@ -7,7 +7,7 @@ and pushed here by its monthly workflow. This script never edits them.
 
 Outputs (both under docs/ so GitHub Pages serves them):
   docs/inventory.html                     the page: one row per published dataset, with a
-                                          search box, an archive filter, and a citation for
+                                          search box (title, author, geography, year, or DOI) and a citation for
                                           each dataset. The table is plain HTML, so it reads
                                           without JavaScript; the search and the copy buttons
                                           add to it.
@@ -38,7 +38,6 @@ TABLES = ("datasets", "authors", "geographies")
 NANDA_PREFIX = "National Neighborhood Data Archive (NaNDA): "
 NANDA_HOMEPAGE = "https://nanda.isr.umich.edu/"
 GITHUB_REPO = "https://github.com/the-national-neighborhood-data-archive/usage-metrics"
-ARCHIVE_NOTE = {"ICPSR": "curated by ICPSR", "openICPSR": "self-published"}
 
 
 def read_csv(path: Path) -> list[dict]:
@@ -178,17 +177,17 @@ def row_html(r: dict) -> str:
     geos_html = f'<ul class="plain">{geos}</ul>' if geos else '<span class="muted">Not listed</span>'
     years = e(years_text(r.get("years_start", ""), r.get("years_end", ""))) or \
         '<span class="muted">Not listed</span>'
-    archive = r.get("archive", "")
-    note = ARCHIVE_NOTE.get(archive, "")
-    archive_html = e(archive) + (f'<br><span class="muted small">{e(note)}</span>' if note else "")
     version = e(r.get("version", ""))
     vdate = r.get("version_date", "")
     vdate_html = f'<br><time class="muted small" datetime="{e(vdate)}">{e(vdate)}</time>' if vdate else ""
     doi = r.get("doi", "")
     doi_html = f'<p class="small">DOI: <a href="{e(r.get("doi_url", ""))}">{e(doi)}</a></p>' if doi else ""
+    start, end = r.get("years_start", ""), r.get("years_end", "")
     search_text = " ".join([r["title"], " ".join(r["authors"]), " ".join(r["geographies"]),
-                            archive, doi, r["study_id"]]).casefold()
-    return f"""<tr data-archive="{e(archive)}" data-search="{e(search_text)}">
+                            years_text(start, end), doi, r["study_id"]]).casefold()
+    span = (f' data-start="{e(start or end)}" data-end="{e(end or start)}"'
+            if (start or end).isdigit() and (end or start).isdigit() else "")
+    return f"""<tr data-search="{e(search_text)}"{span}>
   <td class="title-cell">{title_html}{doi_html}
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> {title}</span></summary>
@@ -200,7 +199,6 @@ def row_html(r: dict) -> str:
   <td>{authors}</td>
   <td>{years}</td>
   <td>{geos_html}</td>
-  <td>{archive_html}</td>
   <td>{version}{vdate_html}</td>
 </tr>"""
 
@@ -222,8 +220,6 @@ def page_html(records: list[dict], built: str) -> str:
     e = html.escape
     rows = "\n".join(row_html(r) for r in records)
     n = len(records)
-    archives = sorted({r.get("archive", "") for r in records} - {""})
-    options = "".join(f'<option value="{e(a)}">{e(a)}</option>' for a in archives)
     stats = stats_html(summary_tiles(records))
     downloads = "".join(
         f'<li><a href="{DOWNLOAD_DIR_NAME}/{t}.csv" download>{t}.csv</a></li>' for t in TABLES)
@@ -260,22 +256,19 @@ def page_html(records: list[dict], built: str) -> str:
   <h2 id="datasets-heading">{n} published datasets</h2>
   <div class="filter-row">
     <label for="inv-search">Search</label>
-    <input type="search" id="inv-search" placeholder="Title, author, geography, or DOI" aria-describedby="inv-count">
-    <label for="inv-archive">Archive</label>
-    <select id="inv-archive"><option value="">All</option>{options}</select>
+    <input type="search" id="inv-search" placeholder="Title, author, geography, year, or DOI" aria-describedby="inv-count">
     <p class="filter-count" id="inv-count" aria-live="polite">Showing all {n} datasets</p>
   </div>
   <div class="table-scroll">
     <table>
       <caption class="visually-hidden">Published NaNDA datasets, sorted by title</caption>
-      <colgroup><col class="col-title"><col><col><col><col><col></colgroup>
+      <colgroup><col class="col-title"><col><col><col><col></colgroup>
       <thead>
         <tr>
           <th scope="col">Dataset</th>
           <th scope="col">Authors</th>
           <th scope="col">Years</th>
           <th scope="col">Geographies</th>
-          <th scope="col">Archive</th>
           <th scope="col">Version</th>
         </tr>
       </thead>
@@ -306,16 +299,18 @@ def page_html(records: list[dict], built: str) -> str:
 <script>
 (function () {{
   const search = document.getElementById("inv-search");
-  const archive = document.getElementById("inv-archive");
   const count = document.getElementById("inv-count");
   const rows = Array.from(document.querySelectorAll("tbody tr"));
   const total = rows.length;
   function apply() {{
     const q = search.value.trim().toLowerCase();
-    const a = archive.value;
+    // A four-digit year also finds datasets whose years cover it (2015 finds 2010-2020).
+    const year = /^\\d{{4}}$/.test(q) ? Number(q) : null;
     let shown = 0;
     rows.forEach(function (r) {{
-      const ok = (!q || r.dataset.search.includes(q)) && (!a || r.dataset.archive === a);
+      const covers = year !== null && r.dataset.start &&
+        Number(r.dataset.start) <= year && year <= Number(r.dataset.end);
+      const ok = !q || covers || r.dataset.search.includes(q);
       r.classList.toggle("row-hidden", !ok);
       if (ok) shown++;
     }});
@@ -323,7 +318,6 @@ def page_html(records: list[dict], built: str) -> str:
                                         : "Showing " + shown + " of " + total + " datasets";
   }}
   search.addEventListener("input", apply);
-  archive.addEventListener("change", apply);
   document.querySelectorAll(".copy-btn").forEach(function (btn) {{
     btn.addEventListener("click", function () {{
       const text = document.getElementById(btn.dataset.target).textContent;
