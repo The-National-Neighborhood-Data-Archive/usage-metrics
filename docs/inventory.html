@@ -41,9 +41,6 @@ header { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 1.5r
 .header-logo .logo { height: 120px; width: auto; max-width: 100%; display: block; }
 h1 { margin: 0; font-size: clamp(1.4rem, 2.5vw, 1.8rem); line-height: 1.2; }
 .tagline { margin: 0.35rem 0 0; color: var(--muted); max-width: 70ch; }
-nav.site-nav ul { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; gap: 1.5rem; flex-wrap: wrap; }
-nav.site-nav a { font-weight: 700; }
-nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text); }
 section { border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; background: var(--surface); }
 section h2 { margin: 0 0 1rem; font-size: 1.15rem; }
 .filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1rem; margin-bottom: 0.75rem; }
@@ -85,6 +82,18 @@ footer p { margin: 0; }
   section { padding: 1.1rem; }
   th, td { padding: 0.5rem 0.55rem; }
 }
+nav.site-nav ul { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+nav.site-nav a { font-weight: 700; }
+nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 0 0 1.5rem;
+  padding: 0; border: 0; background: transparent; box-shadow: none; }
+.kpi { border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; background: #fff; }
+.kpi dl { margin: 0; }
+.kpi dt { margin: 0; color: var(--muted); font-size: 0.9rem; font-weight: 700; }
+.kpi .kpi-value { margin: 0.35rem 0 0; font-size: 2rem; font-weight: 700; color: var(--text);
+  font-variant-numeric: tabular-nums; line-height: 1.1; }
+.kpi .kpi-note { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--muted); }
+@media (max-width: 640px) { .kpi { padding: 1rem 1.1rem; } .kpi .kpi-value { font-size: 1.4rem; } }
 </style>
 </head>
 <body>
@@ -99,15 +108,44 @@ footer p { margin: 0; }
     <p class="tagline">Every published National Neighborhood Data Archive dataset, with its authors, years, geographies, and a ready-made citation.</p>
     <nav class="site-nav" aria-label="NaNDA pages">
       <ul>
+        <li><a href="index.html">Usage dashboard</a></li>
         <li><a href="inventory.html" aria-current="page">Dataset inventory</a></li>
         <li><a href="variables.html">Variable search</a></li>
-        <li><a href="index.html">Usage dashboard</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main id="main">
+<section class="kpis" aria-label="Summary">
+  <div class="kpi">
+    <dl>
+      <dt>Published datasets</dt>
+      <dd class="kpi-value">49</dd>
+    </dl>
+  </div>
+  <div class="kpi">
+    <dl>
+      <dt>Geography levels</dt>
+      <dd class="kpi-value">5</dd>
+      <dd class="kpi-note">Block Group, Census Tract, ZCTA, School District, County</dd>
+    </dl>
+  </div>
+  <div class="kpi">
+    <dl>
+      <dt>Years covered</dt>
+      <dd class="kpi-value">1963–2025</dd>
+      <dd class="kpi-note">earliest to latest data year</dd>
+    </dl>
+  </div>
+  <div class="kpi">
+    <dl>
+      <dt>ICPSR / openICPSR</dt>
+      <dd class="kpi-value">20 / 29</dd>
+      <dd class="kpi-note">curated by ICPSR / self-published</dd>
+    </dl>
+  </div>
+</section>
 <section aria-labelledby="datasets-heading">
   <h2 id="datasets-heading">49 published datasets</h2>
   <div class="filter-row">

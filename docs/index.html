@@ -106,6 +106,10 @@ header {
 }
 .updated { margin: 0; color: var(--muted); font-size: 0.9rem; }
 .updated time { font-weight: 700; color: var(--text); }
+nav.site-nav ul { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+nav.site-nav a { font-weight: 700; }
+nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text); }
+
 
 section {
   background: var(--surface);
@@ -381,6 +385,13 @@ footer p { margin: 0; }
     <div class="header-title">
       <h1>NaNDA Usage Dashboard</h1>
       <p class="tagline">The National Neighborhood Data Archive: monthly usage of our datasets at ICPSR.</p>
+      <nav class="site-nav" aria-label="NaNDA pages">
+      <ul>
+        <li><a href="index.html" aria-current="page">Usage dashboard</a></li>
+        <li><a href="inventory.html">Dataset inventory</a></li>
+        <li><a href="variables.html">Variable search</a></li>
+      </ul>
+    </nav>
     </div>
     <p class="updated">Data through <time datetime="2026-11-23">November 23, 2026</time></p>
   </div>

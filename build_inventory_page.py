@@ -28,6 +28,8 @@ import shutil
 from datetime import date
 from pathlib import Path
 
+from page_parts import NAV_CSS, STATS_CSS, geo_levels_text, nav_html, stats_html
+
 INPUT_DIR = Path("public_inventory")
 OUTPUT_DIR = Path("docs")
 DOWNLOAD_DIR_NAME = "inventory-data"
@@ -84,6 +86,7 @@ def load(input_dir: Path) -> list[dict]:
             **d,
             "authors": [n for _, n in sorted(authors_by_id.get(sid, []))],
             "geographies": geography_text(geos_by_id.get(sid, [])),
+            "geo_levels": {g["geography"] for g in geos_by_id.get(sid, []) if g["geography"]},
         })
     return sorted(records, key=lambda r: sort_key(r["title"]))
 
@@ -120,9 +123,6 @@ header { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 1.5r
 .header-logo .logo { height: 120px; width: auto; max-width: 100%; display: block; }
 h1 { margin: 0; font-size: clamp(1.4rem, 2.5vw, 1.8rem); line-height: 1.2; }
 .tagline { margin: 0.35rem 0 0; color: var(--muted); max-width: 70ch; }
-nav.site-nav ul { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; gap: 1.5rem; flex-wrap: wrap; }
-nav.site-nav a { font-weight: 700; }
-nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text); }
 section { border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; background: var(--surface); }
 section h2 { margin: 0 0 1rem; font-size: 1.15rem; }
 .filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1rem; margin-bottom: 0.75rem; }
@@ -164,7 +164,7 @@ footer p { margin: 0; }
   section { padding: 1.1rem; }
   th, td { padding: 0.5rem 0.55rem; }
 }
-"""
+""" + NAV_CSS + STATS_CSS
 
 
 def row_html(r: dict) -> str:
@@ -205,12 +205,29 @@ def row_html(r: dict) -> str:
 </tr>"""
 
 
+def summary_tiles(records: list[dict]) -> list[tuple[str, str, str]]:
+    """(label, value, note) for the tiles above the table."""
+    levels = set().union(*(r.get("geo_levels", set()) for r in records)) if records else set()
+    starts = [int(r["years_start"]) for r in records if r.get("years_start", "").isdigit()]
+    ends = [int(r["years_end"]) for r in records if r.get("years_end", "").isdigit()]
+    years = years_text(str(min(starts)) if starts else "", str(max(ends)) if ends else "")
+    by_archive = {a: sum(1 for r in records if r.get("archive") == a) for a in ARCHIVE_NOTE}
+    return [
+        ("Published datasets", f"{len(records):,}", ""),
+        ("Geography levels", str(len(levels)), geo_levels_text(levels)),
+        ("Years covered", years or "Not listed", "earliest to latest data year"),
+        ("ICPSR / openICPSR", f"{by_archive['ICPSR']} / {by_archive['openICPSR']}",
+         "curated by ICPSR / self-published"),
+    ]
+
+
 def page_html(records: list[dict], built: str) -> str:
     e = html.escape
     rows = "\n".join(row_html(r) for r in records)
     n = len(records)
     archives = sorted({r.get("archive", "") for r in records} - {""})
     options = "".join(f'<option value="{e(a)}">{e(a)}</option>' for a in archives)
+    stats = stats_html(summary_tiles(records))
     downloads = "".join(
         f'<li><a href="{DOWNLOAD_DIR_NAME}/{t}.csv" download>{t}.csv</a></li>' for t in TABLES)
     return f"""<!DOCTYPE html>
@@ -236,17 +253,12 @@ def page_html(records: list[dict], built: str) -> str:
   <div>
     <h1>NaNDA Dataset Inventory</h1>
     <p class="tagline">Every published National Neighborhood Data Archive dataset, with its authors, years, geographies, and a ready-made citation.</p>
-    <nav class="site-nav" aria-label="NaNDA pages">
-      <ul>
-        <li><a href="inventory.html" aria-current="page">Dataset inventory</a></li>
-        <li><a href="variables.html">Variable search</a></li>
-        <li><a href="index.html">Usage dashboard</a></li>
-      </ul>
-    </nav>
+    {nav_html("inventory.html")}
   </div>
 </header>
 
 <main id="main">
+{stats}
 <section aria-labelledby="datasets-heading">
   <h2 id="datasets-heading">{n} published datasets</h2>
   <div class="filter-row">

@@ -24,11 +24,12 @@ import shutil
 from datetime import date
 from pathlib import Path
 
+from page_parts import GEO_ORDER, STATS_CSS, geo_levels_text, nav_html, stats_html
+
 from build_inventory_page import (DOWNLOAD_DIR_NAME, GITHUB_REPO, INPUT_DIR, NANDA_HOMEPAGE,
                                   NANDA_PREFIX, OUTPUT_DIR, STYLE, read_csv)
 
 TABLES = ("variables", "variable_files")
-GEO_ORDER = ["Block Group", "Census Tract", "ZCTA", "ZIP", "School District", "County", "State"]
 HIDDEN_ROLES = ("geography id", "time")
 
 EXTRA_STYLE = """
@@ -102,7 +103,7 @@ def row_html(r: dict) -> str:
 </tr>"""
 
 
-def page_html(records: list[dict], n_datasets: int, built: str) -> str:
+def page_html(records: list[dict], n_datasets: int, built: str, n_published: int | None = None) -> str:
     e = html.escape
     rows = "\n".join(row_html(r) for r in records)
     n = len(records)
@@ -110,6 +111,13 @@ def page_html(records: list[dict], n_datasets: int, built: str) -> str:
     geo_names = sorted({g[0] for r in records for g in r["geographies"]},
                        key=lambda g: geo_sort_key((g, "")))
     options = "".join(f'<option value="{e(g)}">{e(g)}</option>' for g in geo_names)
+    stats = stats_html([
+        ("Variables", f"{n:,}", ""),
+        ("Datasets with variables", f"{n_datasets:,}",
+         f"of {n_published:,} published" if n_published else ""),
+        ("Geography levels", str(len(geo_names)), geo_levels_text(set(geo_names))),
+        ("Measures", f"{n_measures:,}", f"plus {n - n_measures:,} ID and time variables"),
+    ])
     downloads = "".join(
         f'<li><a href="{DOWNLOAD_DIR_NAME}/{t}.csv" download>{t}.csv</a></li>' for t in TABLES)
     return f"""<!DOCTYPE html>
@@ -123,7 +131,7 @@ def page_html(records: list[dict], n_datasets: int, built: str) -> str:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
-{STYLE}{EXTRA_STYLE}</style>
+{STYLE}{STATS_CSS}{EXTRA_STYLE}</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -135,17 +143,12 @@ def page_html(records: list[dict], n_datasets: int, built: str) -> str:
   <div>
     <h1>NaNDA Variable Search</h1>
     <p class="tagline">Find which NaNDA datasets measure what you need, and at which geography.</p>
-    <nav class="site-nav" aria-label="NaNDA pages">
-      <ul>
-        <li><a href="inventory.html">Dataset inventory</a></li>
-        <li><a href="variables.html" aria-current="page">Variable search</a></li>
-        <li><a href="index.html">Usage dashboard</a></li>
-      </ul>
-    </nav>
+    {nav_html("variables.html")}
   </div>
 </header>
 
 <main id="main">
+{stats}
 <section aria-labelledby="vars-heading">
   <h2 id="vars-heading">Variables in {n_datasets} datasets</h2>
   <div class="filter-row">
@@ -235,7 +238,8 @@ def build(input_dir: Path = INPUT_DIR, output_dir: Path = OUTPUT_DIR,
     records, n_datasets = load(input_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "variables.html").write_text(
-        page_html(records, n_datasets, built or date.today().isoformat()), encoding="utf-8")
+        page_html(records, n_datasets, built or date.today().isoformat(),
+                  len(read_csv(input_dir / "datasets.csv"))), encoding="utf-8")
     dl = output_dir / DOWNLOAD_DIR_NAME
     dl.mkdir(exist_ok=True)
     for t in TABLES:
