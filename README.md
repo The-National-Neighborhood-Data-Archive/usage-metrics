@@ -6,6 +6,8 @@ The National Neighborhood Data Archive (NaNDA) publishes contextual data on US n
 
 **Public dataset inventory:** [NaNDA Dataset Inventory page](https://the-national-neighborhood-data-archive.github.io/usage-metrics/inventory.html)
 
+**Public variable search:** [NaNDA Variable Search page](https://the-national-neighborhood-data-archive.github.io/usage-metrics/variables.html)
+
 Terms (`status`, `scrape_status`, `archive`, `deposit_via`, curated, self-published) are defined in [VOCABULARY.md](VOCABULARY.md).
 
 ## What's in this repo
@@ -23,6 +25,7 @@ All under `data/` unless noted:
 - **Dashboard**: `docs/index.html`. KPI cards, an aggregate monthly downloads chart, and a sortable table of every dataset. Published via GitHub Pages. Each row's title, version, DOI, and URL come from `inventory.csv` at build time, not from the snapshot, so a correction in the dataset list shows at the next build; the snapshot's values are used only for a study the inventory does not list. The dashboard is rebuilt whenever `inventory.csv` changes on `main` (`.github/workflows/build-dashboard.yml`, build steps only, no scrape) and after every monthly scrape.
 
 - **Public dataset inventory**: `docs/inventory.html`, plus downloadable copies in `docs/inventory-data/`. One row per published dataset with authors, years, geographies, archive, version, DOI, and a citation, with a search box and an archive filter. Built by `build_inventory_page.py` from `public_inventory/`, three tidy CSVs (`datasets`, `authors`, `geographies`, joined on `study_id`) that the private `nanda-inventory` repo's `export_public_inventory.py` writes from its database tables and pushes with `inventory.csv`. Don't hand-edit `public_inventory/`; fix the source in `nanda-inventory`. The page is rebuilt whenever `public_inventory/` changes on `main` (same workflow as the dashboard rebuild).
+- **Public variable search**: `docs/variables.html`. One row per variable per published dataset, from each dataset's data dictionary, with a search box, a geography filter, and a switch for ID and time variables (hidden by default). Built by `build_variables_page.py` (run from `build_inventory_page.py`) from `public_inventory/variables.csv` and `variable_files.csv`, which the same export writes. Copies of both go to `docs/inventory-data/`.
 
 ## CSV schema
 

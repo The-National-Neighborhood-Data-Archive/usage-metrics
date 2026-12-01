@@ -14,6 +14,9 @@ Outputs (both under docs/ so GitHub Pages serves them):
   docs/inventory-data/{datasets,authors,geographies}.csv
                                           copies of the three CSVs, for download
 
+main() also runs build_variables_page.py, which writes docs/variables.html (the variable
+search) and copies variables.csv and variable_files.csv to docs/inventory-data/.
+
 Rebuilt by .github/workflows/build-dashboard.yml whenever public_inventory/ changes on main.
 """
 
@@ -85,6 +88,85 @@ def load(input_dir: Path) -> list[dict]:
     return sorted(records, key=lambda r: sort_key(r["title"]))
 
 
+STYLE = """:root {
+  --nanda-blue-dark: #01528a;
+  --nanda-blue-light: #1499d6;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #1a2c5b;
+  --muted: #555555;
+  --border: #d0d7de;
+  --row-hover: #eaf4fb;
+  --focus: #ff8a00;
+}
+* { box-sizing: border-box; }
+html { overflow-x: hidden; }
+body {
+  font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0; background: var(--bg); color: var(--text); line-height: 1.5;
+}
+.page { max-width: 1200px; margin: 0 auto; padding: 1.5rem clamp(1rem, 3vw, 2rem) 2rem; }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { position: static; display: inline-block; padding: 0.5rem 1rem;
+  background: var(--nanda-blue-dark); color: #fff; margin: 0.5rem 0; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0;
+  margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+a { color: var(--nanda-blue-dark); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+header { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 1.5rem; }
+.header-logo { display: flex; justify-content: center; }
+.header-logo .logo { height: 120px; width: auto; max-width: 100%; display: block; }
+h1 { margin: 0; font-size: clamp(1.4rem, 2.5vw, 1.8rem); line-height: 1.2; }
+.tagline { margin: 0.35rem 0 0; color: var(--muted); max-width: 70ch; }
+nav.site-nav ul { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+nav.site-nav a { font-weight: 700; }
+nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text); }
+section { border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; background: var(--surface); }
+section h2 { margin: 0 0 1rem; font-size: 1.15rem; }
+.filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1rem; margin-bottom: 0.75rem; }
+.filter-row label { font-weight: 700; }
+.filter-row input[type="search"] { flex: 1 1 220px; min-width: 0; padding: 0.5rem 0.75rem; font: inherit;
+  border: 1px solid var(--border); border-radius: 4px; color: var(--text); background: #fff; }
+.filter-row select { padding: 0.45rem 0.6rem; font: inherit; border: 1px solid var(--border);
+  border-radius: 4px; color: var(--text); background: #fff; }
+.filter-count { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; min-width: 960px; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.65rem 0.85rem; border-bottom: 1px solid #e6e8eb; vertical-align: top; }
+th { background: #f0f3f6; font-size: 0.875rem; }
+td { font-size: 0.95rem; }
+col.col-title { width: 34%; }
+tbody tr:hover { background: var(--row-hover); }
+.title-cell { overflow-wrap: anywhere; line-height: 1.4; }
+.title-cell > a { font-weight: 700; }
+.title-cell p { margin: 0.3rem 0 0; }
+ul.plain { list-style: none; margin: 0; padding: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+time.small { white-space: nowrap; }
+details.cite { margin-top: 0.4rem; }
+details.cite summary { cursor: pointer; font-size: 0.9rem; color: var(--nanda-blue-dark); }
+.citation { font-size: 0.9rem; background: #f6f8fa; border-left: 4px solid var(--nanda-blue-dark);
+  padding: 0.5rem 0.75rem; margin: 0.5rem 0; }
+.copy-btn { font: inherit; font-size: 0.85rem; padding: 0.3rem 0.7rem; border: 1px solid var(--nanda-blue-dark);
+  border-radius: 4px; background: #fff; color: var(--nanda-blue-dark); cursor: pointer; }
+.copy-btn:hover { background: var(--row-hover); }
+.copy-status { font-size: 0.85rem; margin-left: 0.5rem; color: var(--muted); }
+.row-hidden { display: none; }
+footer { border-top: 1px solid var(--border); margin-top: 1rem; padding: 1.5rem 0 0.5rem; color: var(--muted); font-size: 0.9rem; }
+footer ul { list-style: none; padding: 0; margin: 0 0 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+footer a { font-weight: 700; }
+footer p { margin: 0; }
+@media (max-width: 600px) {
+  .header-logo .logo { height: 72px; }
+  section { padding: 1.1rem; }
+  th, td { padding: 0.5rem 0.55rem; }
+}
+"""
+
+
 def row_html(r: dict) -> str:
     e = html.escape
     sid = e(r["study_id"])
@@ -142,83 +224,7 @@ def page_html(records: list[dict], built: str) -> str:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
-:root {{
-  --nanda-blue-dark: #01528a;
-  --nanda-blue-light: #1499d6;
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --text: #1a2c5b;
-  --muted: #555555;
-  --border: #d0d7de;
-  --row-hover: #eaf4fb;
-  --focus: #ff8a00;
-}}
-* {{ box-sizing: border-box; }}
-html {{ overflow-x: hidden; }}
-body {{
-  font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  margin: 0; background: var(--bg); color: var(--text); line-height: 1.5;
-}}
-.page {{ max-width: 1200px; margin: 0 auto; padding: 1.5rem clamp(1rem, 3vw, 2rem) 2rem; }}
-.skip-link {{ position: absolute; left: -9999px; }}
-.skip-link:focus {{ position: static; display: inline-block; padding: 0.5rem 1rem;
-  background: var(--nanda-blue-dark); color: #fff; margin: 0.5rem 0; }}
-.visually-hidden {{ position: absolute !important; width: 1px; height: 1px; padding: 0;
-  margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }}
-a {{ color: var(--nanda-blue-dark); text-decoration: underline; text-underline-offset: 2px; }}
-a:hover {{ text-decoration-thickness: 2px; }}
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {{
-  outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }}
-header {{ display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 1.5rem; }}
-.header-logo {{ display: flex; justify-content: center; }}
-.header-logo .logo {{ height: 120px; width: auto; max-width: 100%; display: block; }}
-h1 {{ margin: 0; font-size: clamp(1.4rem, 2.5vw, 1.8rem); line-height: 1.2; }}
-.tagline {{ margin: 0.35rem 0 0; color: var(--muted); max-width: 70ch; }}
-nav.site-nav ul {{ list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; gap: 1.5rem; flex-wrap: wrap; }}
-nav.site-nav a {{ font-weight: 700; }}
-nav.site-nav a[aria-current="page"] {{ text-decoration: none; color: var(--text); }}
-section {{ border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; background: var(--surface); }}
-section h2 {{ margin: 0 0 1rem; font-size: 1.15rem; }}
-.filter-row {{ display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1rem; margin-bottom: 0.75rem; }}
-.filter-row label {{ font-weight: 700; }}
-.filter-row input[type="search"] {{ flex: 1 1 220px; min-width: 0; padding: 0.5rem 0.75rem; font: inherit;
-  border: 1px solid var(--border); border-radius: 4px; color: var(--text); background: #fff; }}
-.filter-row select {{ padding: 0.45rem 0.6rem; font: inherit; border: 1px solid var(--border);
-  border-radius: 4px; color: var(--text); background: #fff; }}
-.filter-count {{ margin: 0; font-size: 0.9rem; color: var(--muted); }}
-.table-scroll {{ overflow-x: auto; }}
-table {{ width: 100%; min-width: 960px; border-collapse: collapse; }}
-th, td {{ text-align: left; padding: 0.65rem 0.85rem; border-bottom: 1px solid #e6e8eb; vertical-align: top; }}
-th {{ background: #f0f3f6; font-size: 0.875rem; }}
-td {{ font-size: 0.95rem; }}
-col.col-title {{ width: 34%; }}
-tbody tr:hover {{ background: var(--row-hover); }}
-.title-cell {{ overflow-wrap: anywhere; line-height: 1.4; }}
-.title-cell > a {{ font-weight: 700; }}
-.title-cell p {{ margin: 0.3rem 0 0; }}
-ul.plain {{ list-style: none; margin: 0; padding: 0; }}
-.muted {{ color: var(--muted); }}
-.small {{ font-size: 0.85rem; }}
-time.small {{ white-space: nowrap; }}
-details.cite {{ margin-top: 0.4rem; }}
-details.cite summary {{ cursor: pointer; font-size: 0.9rem; color: var(--nanda-blue-dark); }}
-.citation {{ font-size: 0.9rem; background: #f6f8fa; border-left: 4px solid var(--nanda-blue-dark);
-  padding: 0.5rem 0.75rem; margin: 0.5rem 0; }}
-.copy-btn {{ font: inherit; font-size: 0.85rem; padding: 0.3rem 0.7rem; border: 1px solid var(--nanda-blue-dark);
-  border-radius: 4px; background: #fff; color: var(--nanda-blue-dark); cursor: pointer; }}
-.copy-btn:hover {{ background: var(--row-hover); }}
-.copy-status {{ font-size: 0.85rem; margin-left: 0.5rem; color: var(--muted); }}
-.row-hidden {{ display: none; }}
-footer {{ border-top: 1px solid var(--border); margin-top: 1rem; padding: 1.5rem 0 0.5rem; color: var(--muted); font-size: 0.9rem; }}
-footer ul {{ list-style: none; padding: 0; margin: 0 0 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }}
-footer a {{ font-weight: 700; }}
-footer p {{ margin: 0; }}
-@media (max-width: 600px) {{
-  .header-logo .logo {{ height: 72px; }}
-  section {{ padding: 1.1rem; }}
-  th, td {{ padding: 0.5rem 0.55rem; }}
-}}
-</style>
+{STYLE}</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -233,6 +239,7 @@ footer p {{ margin: 0; }}
     <nav class="site-nav" aria-label="NaNDA pages">
       <ul>
         <li><a href="inventory.html" aria-current="page">Dataset inventory</a></li>
+        <li><a href="variables.html">Variable search</a></li>
         <li><a href="index.html">Usage dashboard</a></li>
       </ul>
     </nav>
@@ -340,8 +347,12 @@ def build(input_dir: Path = INPUT_DIR, output_dir: Path = OUTPUT_DIR, built: str
 
 
 def main() -> None:
+    import build_variables_page
     n = build()
     print(f"Wrote {OUTPUT_DIR / 'inventory.html'} with {n} datasets")
+    nv = build_variables_page.build()
+    print("No public_inventory/variables.csv; variables page skipped." if nv is None
+          else f"Wrote {OUTPUT_DIR / 'variables.html'} with {nv} variables")
 
 
 if __name__ == "__main__":
