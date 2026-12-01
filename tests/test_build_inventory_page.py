@@ -60,7 +60,8 @@ def test_build_writes_page_and_downloads(tmp_path):
     assert "First Author, Second Author" in page
     assert "Doe, Jane. Zoning." in page
     assert "2004–2022" in page and ">2004<" in page
-    assert '<option value="openICPSR">' in page
+    assert 'id="inv-archive"' not in page and '>Archive</th>' not in page
+    assert 'data-start="2004" data-end="2022"' in page
     for t in bip.TABLES:
         assert (out / bip.DOWNLOAD_DIR_NAME / f"{t}.csv").exists()
 
