@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NaNDA Dataset Inventory</title>
-<meta name="description" content="Every published National Neighborhood Data Archive (NaNDA) dataset, with authors, years, geographies, and citations.">
+<meta name="description" content="Every published National Neighborhood Data Archive (NaNDA) dataset, with authors, years, geographies, coverage, and citations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
@@ -105,7 +105,7 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   </div>
   <div>
     <h1>NaNDA Dataset Inventory</h1>
-    <p class="tagline">Every published National Neighborhood Data Archive dataset, with its authors, years, geographies, and a ready-made citation.</p>
+    <p class="tagline">Every published National Neighborhood Data Archive dataset, with its authors, years, geographies, coverage, and a ready-made citation.</p>
     <nav class="site-nav" aria-label="NaNDA pages">
       <ul>
         <li><a href="index.html">Usage dashboard</a></li>
@@ -143,24 +143,25 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <h2 id="datasets-heading">48 published datasets</h2>
   <div class="filter-row">
     <label for="inv-search">Search</label>
-    <input type="search" id="inv-search" placeholder="Title, author, geography, year, or DOI" aria-describedby="inv-count">
+    <input type="search" id="inv-search" placeholder="Title, author, place, geography, year, or DOI" aria-describedby="inv-count">
     <p class="filter-count" id="inv-count" aria-live="polite">Showing all 48 datasets</p>
   </div>
   <div class="table-scroll">
     <table>
       <caption class="visually-hidden">Published NaNDA datasets, sorted by title</caption>
-      <colgroup><col class="col-title"><col><col><col><col></colgroup>
+      <colgroup><col class="col-title"><col><col><col><col><col></colgroup>
       <thead>
         <tr>
           <th scope="col">Dataset</th>
           <th scope="col">Authors</th>
           <th scope="col">Years</th>
           <th scope="col">Geographies</th>
+          <th scope="col">Coverage</th>
           <th scope="col">Version</th>
         </tr>
       </thead>
       <tbody>
-<tr data-search="national neighborhood data archive (nanda): air conditioning probability by census tract, united states, 2016 carina gronlund robert melendez philippa clarke lindsay gypin census tract 2010 2016 10.3886/e237305v1 237305" data-start="2016" data-end="2016">
+<tr data-search="national neighborhood data archive (nanda): air conditioning probability by census tract, united states, 2016 carina gronlund robert melendez philippa clarke lindsay gypin census tract 2010 48 states and dc 48 states and dc 2016 10.3886/e237305v1 237305" data-start="2016" data-end="2016">
   <td class="title-cell"><a href="https://doi.org/10.3886/E237305V1">National Neighborhood Data Archive (NaNDA): Air Conditioning Probability by Census Tract, United States, 2016</a><p class="small">DOI: <a href="https://doi.org/10.3886/E237305V1">10.3886/E237305V1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Air Conditioning Probability by Census Tract, United States, 2016</span></summary>
@@ -172,9 +173,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Carina Gronlund, Robert Melendez, Philippa Clarke, Lindsay Gypin</td>
   <td>2016</td>
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
+  <td>48 states and DC</td>
   <td>V1.1<br><time class="muted small" datetime="2025-08-21">2025-08-21</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): arts, entertainment, and leisure establishments by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 1990–2022 10.3886/icpsr209163.v4 209163" data-start="1990" data-end="2022">
+<tr data-search="national neighborhood data archive (nanda): arts, entertainment, and leisure establishments by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 1990–2022 10.3886/icpsr209163.v4 209163" data-start="1990" data-end="2022">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR209163.V4">National Neighborhood Data Archive (NaNDA): Arts, Entertainment, and Leisure Establishments by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR209163.V4">10.3886/ICPSR209163.V4</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Arts, Entertainment, and Leisure Establishments by Census Tract and ZCTA, United States, 1990-2022</span></summary>
@@ -186,9 +188,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V4.0<br><time class="muted small" datetime="2026-07-16">2026-07-16</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): broadband availability by census tract and zip code tabulation area (zcta), united states, 2025 robert melendez philippa clarke grace noppert lindsay gypin census tract 2020 census tract 2022 zcta 2020 2025 10.3886/icpsr302937.v1 302937" data-start="2025" data-end="2025">
+<tr data-search="national neighborhood data archive (nanda): broadband availability by census tract and zip code tabulation area (zcta), united states, 2025 robert melendez philippa clarke grace noppert lindsay gypin census tract 2020 census tract 2022 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 2025 10.3886/icpsr302937.v1 302937" data-start="2025" data-end="2025">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR302937.v1">National Neighborhood Data Archive (NaNDA): Broadband Availability by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2025</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR302937.v1">10.3886/ICPSR302937.v1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Broadband Availability by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2025</span></summary>
@@ -200,9 +203,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>2025</td>
   <td><ul class="plain"><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V1.1<br><time class="muted small" datetime="2026-02-23">2026-02-23</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): broadband internet availability, speed, and adoption by census tract and zip code tabulation area, united states, 2014-2020 mao li iris n. gomez-lopez anam mashaal khan philippa clarke megan chenoweth census tract 2010 zcta 2014–2020 10.3886/icpsr38567.v1 38567" data-start="2014" data-end="2020">
+<tr data-search="national neighborhood data archive (nanda): broadband internet availability, speed, and adoption by census tract and zip code tabulation area, united states, 2014-2020 mao li iris n. gomez-lopez anam mashaal khan philippa clarke megan chenoweth census tract 2010 zcta 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 2014–2020 10.3886/icpsr38567.v1 38567" data-start="2014" data-end="2020">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38567.v1">National Neighborhood Data Archive (NaNDA): Broadband Internet Availability, Speed, and Adoption by Census Tract and ZIP Code Tabulation Area, United States, 2014-2020</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38567.v1">10.3886/ICPSR38567.v1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Broadband Internet Availability, Speed, and Adoption by Census Tract and ZIP Code Tabulation Area, United States, 2014-2020</span></summary>
@@ -214,9 +218,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Mao Li, Iris N. Gomez-Lopez, Anam Mashaal Khan, Philippa Clarke, Megan Chenoweth</td>
   <td>2014–2020</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>ZCTA</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V1<br><time class="muted small" datetime="2022-11-14">2022-11-14</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): civic, social, and religious organizations by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 1990–2022 10.3886/icpsr207966.v2 207966" data-start="1990" data-end="2022">
+<tr data-search="national neighborhood data archive (nanda): civic, social, and religious organizations by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 1990–2022 10.3886/icpsr207966.v2 207966" data-start="1990" data-end="2022">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR207966.V2">National Neighborhood Data Archive (NaNDA): Civic, Social, and Religious Organizations by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR207966.V2">10.3886/ICPSR207966.V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Civic, Social, and Religious Organizations by Census Tract and ZCTA, United States, 1990-2022</span></summary>
@@ -228,9 +233,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V2.2<br><time class="muted small" datetime="2026-04-07">2026-04-07</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): code for merging zcta level datasets with the uds mapper zip code to zcta crosswalk megan chenoweth anam mashaal khan   10.3886/e120088v2 120088">
+<tr data-search="national neighborhood data archive (nanda): code for merging zcta level datasets with the uds mapper zip code to zcta crosswalk megan chenoweth anam mashaal khan     10.3886/e120088v2 120088">
   <td class="title-cell"><a href="https://doi.org/10.3886/E120088V2">National Neighborhood Data Archive (NaNDA): Code for merging ZCTA level datasets with the UDS Mapper ZIP code to ZCTA crosswalk</a><p class="small">DOI: <a href="https://doi.org/10.3886/E120088V2">10.3886/E120088V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Code for merging ZCTA level datasets with the UDS Mapper ZIP code to ZCTA crosswalk</span></summary>
@@ -242,9 +248,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Megan Chenoweth, Anam Mashaal Khan</td>
   <td><span class="muted">Not listed</span></td>
   <td><span class="muted">Not listed</span></td>
+  <td><span class="muted">Not listed</span></td>
   <td>V2.1<br><time class="muted small" datetime="2021-03-10">2021-03-10</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): crimes by county, united states, 2002-2014 philippa clarke robert melendez megan chenoweth county 2002–2014 10.3886/icpsr38649.v1 38649" data-start="2002" data-end="2014">
+<tr data-search="national neighborhood data archive (nanda): crimes by county, united states, 2002-2014 philippa clarke robert melendez megan chenoweth county 48 states and dc alaska hawaii 50 states and dc 2002–2014 10.3886/icpsr38649.v1 38649" data-start="2002" data-end="2014">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38649.v1">National Neighborhood Data Archive (NaNDA): Crimes by County, United States, 2002-2014</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38649.v1">10.3886/ICPSR38649.v1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Crimes by County, United States, 2002-2014</span></summary>
@@ -256,9 +263,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Philippa Clarke, Robert Melendez, Megan Chenoweth</td>
   <td>2002–2014</td>
   <td><ul class="plain"><li>County</li></ul></td>
+  <td>50 states and DC</td>
   <td>V1<br><time class="muted small" datetime="2023-01-30">2023-01-30</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): dollar stores by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 1990–2022 10.3886/icpsr209324.v2 209324" data-start="1990" data-end="2022">
+<tr data-search="national neighborhood data archive (nanda): dollar stores by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 1990–2022 10.3886/icpsr209324.v2 209324" data-start="1990" data-end="2022">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR209324.V2">National Neighborhood Data Archive (NaNDA): Dollar Stores by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR209324.V2">10.3886/ICPSR209324.V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Dollar Stores by Census Tract and ZCTA, United States, 1990-2022</span></summary>
@@ -270,9 +278,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V2.1<br><time class="muted small" datetime="2026-03-31">2026-03-31</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): eating and drinking places by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 1990–2022 10.3886/icpsr208751.v3 208751" data-start="1990" data-end="2022">
+<tr data-search="national neighborhood data archive (nanda): eating and drinking places by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 1990–2022 10.3886/icpsr208751.v3 208751" data-start="1990" data-end="2022">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208751.V3">National Neighborhood Data Archive (NaNDA): Eating and Drinking Places by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208751.V3">10.3886/ICPSR208751.V3</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Eating and Drinking Places by Census Tract and ZCTA, United States, 1990-2022</span></summary>
@@ -284,9 +293,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V3.0<br><time class="muted small" datetime="2026-08-24">2026-08-24</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): education and training services by census tract, united states, 2003-2017 jessica m. finlay mao li michael esposito iris n. gomez-lopez anam mashaal khan philippa clarke megan chenoweth census tract 2010 2003–2017 10.3886/e127681v1 127681" data-start="2003" data-end="2017">
+<tr data-search="national neighborhood data archive (nanda): education and training services by census tract, united states, 2003-2017 jessica m. finlay mao li michael esposito iris n. gomez-lopez anam mashaal khan philippa clarke megan chenoweth census tract 2010 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 2003–2017 10.3886/e127681v1 127681" data-start="2003" data-end="2017">
   <td class="title-cell"><a href="https://doi.org/10.3886/E127681V1">National Neighborhood Data Archive (NaNDA): Education and Training Services by Census Tract, United States, 2003-2017</a><p class="small">DOI: <a href="https://doi.org/10.3886/E127681V1">10.3886/E127681V1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Education and Training Services by Census Tract, United States, 2003-2017</span></summary>
@@ -298,9 +308,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Jessica M. Finlay, Mao Li, Michael Esposito, Iris N. Gomez-Lopez, Anam Mashaal Khan, Philippa Clarke, Megan Chenoweth</td>
   <td>2003–2017</td>
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V1.4<br><time class="muted small" datetime="2020-12-07">2020-12-07</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): education and training services by zip code tabulation area, united states, 2003-2017 jessica m. finlay mao li michael esposito iris n. gomez-lopez anam mashaal khan philippa clarke megan chenoweth zcta 2019 2003–2017 10.3886/e127682v1 127682" data-start="2003" data-end="2017">
+<tr data-search="national neighborhood data archive (nanda): education and training services by zip code tabulation area, united states, 2003-2017 jessica m. finlay mao li michael esposito iris n. gomez-lopez anam mashaal khan philippa clarke megan chenoweth zcta 2019 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 2003–2017 10.3886/e127682v1 127682" data-start="2003" data-end="2017">
   <td class="title-cell"><a href="https://doi.org/10.3886/E127682V1">National Neighborhood Data Archive (NaNDA): Education and Training Services by ZIP Code Tabulation Area, United States, 2003-2017</a><p class="small">DOI: <a href="https://doi.org/10.3886/E127682V1">10.3886/E127682V1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Education and Training Services by ZIP Code Tabulation Area, United States, 2003-2017</span></summary>
@@ -312,9 +323,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Jessica M. Finlay, Mao Li, Michael Esposito, Iris N. Gomez-Lopez, Anam Mashaal Khan, Philippa Clarke, Megan Chenoweth</td>
   <td>2003–2017</td>
   <td><ul class="plain"><li>ZCTA 2019</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V1.4<br><time class="muted small" datetime="2020-12-07">2020-12-07</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): essential businesses in census tracts or zip code tabulation areas, united states, 2020 robert melendez philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 2020 10.3886/icpsr301419.v1 301419" data-start="2020" data-end="2020">
+<tr data-search="national neighborhood data archive (nanda): essential businesses in census tracts or zip code tabulation areas, united states, 2020 robert melendez philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 2020 10.3886/icpsr301419.v1 301419" data-start="2020" data-end="2020">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR301419.V1">National Neighborhood Data Archive (NaNDA): Essential Businesses in Census Tracts or ZIP Code Tabulation Areas, United States, 2020</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR301419.V1">10.3886/ICPSR301419.V1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Essential Businesses in Census Tracts or ZIP Code Tabulation Areas, United States, 2020</span></summary>
@@ -326,9 +338,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>2020</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V1.1<br><time class="muted small" datetime="2026-01-12">2026-01-12</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): essential workers by census tract and zip code tabulation area, united states, 2016-2020 kate duchowny robert melendez grace noppert philippa clarke lindsay gypin census tract 2020 zcta 2020 2016–2020 10.3886/icpsr38974.v1 38974" data-start="2016" data-end="2020">
+<tr data-search="national neighborhood data archive (nanda): essential workers by census tract and zip code tabulation area, united states, 2016-2020 kate duchowny robert melendez grace noppert philippa clarke lindsay gypin census tract 2020 zcta 2020 48 states and dc alaska hawaii 50 states and dc 2016–2020 10.3886/icpsr38974.v1 38974" data-start="2016" data-end="2020">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38974.v1">National Neighborhood Data Archive (NaNDA): Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2016-2020</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38974.v1">10.3886/ICPSR38974.v1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2016-2020</span></summary>
@@ -340,9 +353,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Kate Duchowny, Robert Melendez, Grace Noppert, Philippa Clarke, Lindsay Gypin</td>
   <td>2016–2020</td>
   <td><ul class="plain"><li>Census Tract 2020</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC</td>
   <td>V1<br><time class="muted small" datetime="2024-01-16">2024-01-16</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): essential workers by census tract and zip code tabulation area, united states, 2018-2022 kate duchowny robert melendez grace noppert philippa clarke lindsay gypin william milton clary ii census tract 2020 census tract 2022 zcta 2020 2018–2022 10.3886/icpsr302178.v1 302178" data-start="2018" data-end="2022">
+<tr data-search="national neighborhood data archive (nanda): essential workers by census tract and zip code tabulation area, united states, 2018-2022 kate duchowny robert melendez grace noppert philippa clarke lindsay gypin william milton clary ii census tract 2020 census tract 2022 zcta 2020 48 states and dc alaska hawaii 50 states and dc 2018–2022 10.3886/icpsr302178.v1 302178" data-start="2018" data-end="2022">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR302178.V1">National Neighborhood Data Archive (NaNDA): Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2018-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR302178.V1">10.3886/ICPSR302178.V1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2018-2022</span></summary>
@@ -354,9 +368,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Kate Duchowny, Robert Melendez, Grace Noppert, Philippa Clarke, Lindsay Gypin, William Milton Clary II</td>
   <td>2018–2022</td>
   <td><ul class="plain"><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC</td>
   <td>V1.0<br><time class="muted small" datetime="2026-01-29">2026-01-29</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): grocery and food stores by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 1990–2022 10.3886/icpsr209313.v2 209313" data-start="1990" data-end="2022">
+<tr data-search="national neighborhood data archive (nanda): grocery and food stores by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 1990–2022 10.3886/icpsr209313.v2 209313" data-start="1990" data-end="2022">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR209313.V2">National Neighborhood Data Archive (NaNDA): Grocery and Food Stores by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR209313.V2">10.3886/ICPSR209313.V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Grocery and Food Stores by Census Tract and ZCTA, United States, 1990-2022</span></summary>
@@ -368,9 +383,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V2.1<br><time class="muted small" datetime="2026-06-19">2026-06-19</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): healthcare services by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 1990–2022 10.3886/icpsr209050.v2 209050" data-start="1990" data-end="2022">
+<tr data-search="national neighborhood data archive (nanda): healthcare services by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 1990–2022 10.3886/icpsr209050.v2 209050" data-start="1990" data-end="2022">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR209050.V2">National Neighborhood Data Archive (NaNDA): Healthcare Services by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR209050.V2">10.3886/ICPSR209050.V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Healthcare Services by Census Tract and ZCTA, United States, 1990-2022</span></summary>
@@ -382,9 +398,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V2.1<br><time class="muted small" datetime="2026-03-31">2026-03-31</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): historic redlining indicator for 2000, 2010, and 2020 us census tracts helen c.s. meier bruce coffyn mitchell  2000–2020 10.3886/icpsr141121.v3 141121" data-start="2000" data-end="2020">
+<tr data-search="national neighborhood data archive (nanda): historic redlining indicator for 2000, 2010, and 2020 us census tracts helen c.s. meier bruce coffyn mitchell    2000–2020 10.3886/icpsr141121.v3 141121" data-start="2000" data-end="2020">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR141121.V3">National Neighborhood Data Archive (NaNDA): Historic Redlining Indicator for 2000, 2010, and 2020 US Census Tracts</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR141121.V3">10.3886/ICPSR141121.V3</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Historic Redlining Indicator for 2000, 2010, and 2020 US Census Tracts</span></summary>
@@ -396,9 +413,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Helen C.S. Meier, Bruce Coffyn Mitchell</td>
   <td>2000–2020</td>
   <td><span class="muted">Not listed</span></td>
+  <td><span class="muted">Not listed</span></td>
   <td>V3.6<br><time class="muted small" datetime="2023-09-25">2023-09-25</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): home mortgage disclosure act longitudinal dataset by census tract, united states, 1981-2021 jad edlebi bruce coffyn mitchell jason richardson helen c.s. meier liang chen grace noppert lindsay gypin census tract 2010 1981–2021 10.3886/icpsr39093.v2 39093" data-start="1981" data-end="2021">
+<tr data-search="national neighborhood data archive (nanda): home mortgage disclosure act longitudinal dataset by census tract, united states, 1981-2021 jad edlebi bruce coffyn mitchell jason richardson helen c.s. meier liang chen grace noppert lindsay gypin census tract 2010 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 1981–2021 10.3886/icpsr39093.v2 39093" data-start="1981" data-end="2021">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR39093.v2">National Neighborhood Data Archive (NaNDA): Home Mortgage Disclosure Act Longitudinal Dataset by Census Tract, United States, 1981-2021</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR39093.v2">10.3886/ICPSR39093.v2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Home Mortgage Disclosure Act Longitudinal Dataset by Census Tract, United States, 1981-2021</span></summary>
@@ -410,9 +428,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Jad Edlebi, Bruce Coffyn Mitchell, Jason Richardson, Helen C.S. Meier, Liang Chen, Grace Noppert, Lindsay Gypin</td>
   <td>1981–2021</td>
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V2<br><time class="muted small" datetime="2024-09-12">2024-09-12</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): hospitals by census tract and zcta, 2023 longrong pan robert melendez philippa clarke grace noppert lindsay gypin  2023 10.3886/e222901v1 222901" data-start="2023" data-end="2023">
+<tr data-search="national neighborhood data archive (nanda): hospitals by census tract and zcta, 2023 longrong pan robert melendez philippa clarke grace noppert lindsay gypin  48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 2023 10.3886/e222901v1 222901" data-start="2023" data-end="2023">
   <td class="title-cell"><a href="https://doi.org/10.3886/E222901V1">National Neighborhood Data Archive (NaNDA): Hospitals by Census Tract and ZCTA, 2023</a><p class="small">DOI: <a href="https://doi.org/10.3886/E222901V1">10.3886/E222901V1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Hospitals by Census Tract and ZCTA, 2023</span></summary>
@@ -424,9 +443,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Longrong Pan, Robert Melendez, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>2023</td>
   <td><span class="muted">Not listed</span></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V1.3<br><time class="muted small" datetime="2025-03-14">2025-03-14</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): hospitals by census tract and zip code tabulation area, united states, 2023 robert melendez longrong pan philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 zcta 2010 zcta 2020 2023 10.3886/icpsr39378.v1 39378" data-start="2023" data-end="2023">
+<tr data-search="national neighborhood data archive (nanda): hospitals by census tract and zip code tabulation area, united states, 2023 robert melendez longrong pan philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 2023 10.3886/icpsr39378.v1 39378" data-start="2023" data-end="2023">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR39378.v1">National Neighborhood Data Archive (NaNDA): Hospitals by Census Tract and ZIP Code Tabulation Area, United States, 2023</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR39378.v1">10.3886/ICPSR39378.v1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Hospitals by Census Tract and ZIP Code Tabulation Area, United States, 2023</span></summary>
@@ -438,9 +458,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, Longrong Pan, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>2023</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V1<br><time class="muted small" datetime="2025-05-22">2025-05-22</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): internet access by census tract and zip code tabulation area, united states, 2015-2019 mao li iris n. gomez-lopez anam mashaal khan philippa clarke megan chenoweth census tract 2010 zcta 2019 2015–2019 10.3886/icpsr38559.v1 38559" data-start="2015" data-end="2019">
+<tr data-search="national neighborhood data archive (nanda): internet access by census tract and zip code tabulation area, united states, 2015-2019 mao li iris n. gomez-lopez anam mashaal khan philippa clarke megan chenoweth census tract 2010 zcta 2019 48 states and dc alaska hawaii puerto rico 50 states and dc, puerto rico 2015–2019 10.3886/icpsr38559.v1 38559" data-start="2015" data-end="2019">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38559.v1">National Neighborhood Data Archive (NaNDA): Internet Access by Census Tract and ZIP Code Tabulation Area, United States, 2015-2019</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38559.v1">10.3886/ICPSR38559.v1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Internet Access by Census Tract and ZIP Code Tabulation Area, United States, 2015-2019</span></summary>
@@ -452,9 +473,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Mao Li, Iris N. Gomez-Lopez, Anam Mashaal Khan, Philippa Clarke, Megan Chenoweth</td>
   <td>2015–2019</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>ZCTA 2019</li></ul></td>
+  <td>50 states and DC, Puerto Rico</td>
   <td>V1<br><time class="muted small" datetime="2022-09-29">2022-09-29</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): land cover by census tract and zip code tabulation area, united states, 1985- 2023 robert melendez philippa clarke longrong pan mao li anam mashaal khan iris n. gomez-lopez grace noppert megan chenoweth lindsay gypin  1985–2023 10.3886/e220701v1 220701" data-start="1985" data-end="2023">
+<tr data-search="national neighborhood data archive (nanda): land cover by census tract and zip code tabulation area, united states, 1985- 2023 robert melendez philippa clarke longrong pan mao li anam mashaal khan iris n. gomez-lopez grace noppert megan chenoweth lindsay gypin  48 states and dc 48 states and dc 1985–2023 10.3886/e220701v1 220701" data-start="1985" data-end="2023">
   <td class="title-cell"><a href="https://doi.org/10.3886/E220701V1">National Neighborhood Data Archive (NaNDA): Land Cover by Census Tract and ZIP Code Tabulation Area, United States, 1985- 2023</a><p class="small">DOI: <a href="https://doi.org/10.3886/E220701V1">10.3886/E220701V1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Land Cover by Census Tract and ZIP Code Tabulation Area, United States, 1985- 2023</span></summary>
@@ -466,9 +488,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, Philippa Clarke, Longrong Pan, Mao Li, Anam Mashaal Khan, Iris N. Gomez-Lopez, Grace Noppert, Megan Chenoweth, Lindsay Gypin</td>
   <td>1985–2023</td>
   <td><span class="muted">Not listed</span></td>
+  <td>48 states and DC</td>
   <td>V1.4<br><time class="muted small" datetime="2025-02-25">2025-02-25</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): land cover by census tract and zip code tabulation area, united states, 1985-2023 robert melendez philippa clarke longrong pan mao li anam mashaal khan iris n. gomez-lopez grace noppert megan chenoweth lindsay gypin census tract 2010 census tract 2020 zcta 2010 zcta 2020 1985–2023 10.3886/icpsr38598.v2 38598" data-start="1985" data-end="2023">
+<tr data-search="national neighborhood data archive (nanda): land cover by census tract and zip code tabulation area, united states, 1985-2023 robert melendez philippa clarke longrong pan mao li anam mashaal khan iris n. gomez-lopez grace noppert megan chenoweth lindsay gypin census tract 2010 census tract 2020 zcta 2010 zcta 2020 48 states and dc 48 states and dc 1985–2023 10.3886/icpsr38598.v2 38598" data-start="1985" data-end="2023">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38598.v2">National Neighborhood Data Archive (NaNDA): Land Cover by Census Tract and ZIP Code Tabulation Area, United States, 1985-2023</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38598.v2">10.3886/ICPSR38598.v2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Land Cover by Census Tract and ZIP Code Tabulation Area, United States, 1985-2023</span></summary>
@@ -480,9 +503,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, Philippa Clarke, Longrong Pan, Mao Li, Anam Mashaal Khan, Iris N. Gomez-Lopez, Grace Noppert, Megan Chenoweth, Lindsay Gypin</td>
   <td>1985–2023</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
+  <td>48 states and DC</td>
   <td>V2<br><time class="muted small" datetime="2025-04-07">2025-04-07</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): law enforcement by census tract and zcta, united states, 1990-2022 robert melendez philippa clarke grace noppert lindsay gypin william milton clary ii census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 1990–2022 10.3886/icpsr208684.v2 208684" data-start="1990" data-end="2022">
+<tr data-search="national neighborhood data archive (nanda): law enforcement by census tract and zcta, united states, 1990-2022 robert melendez philippa clarke grace noppert lindsay gypin william milton clary ii census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 1990–2022 10.3886/icpsr208684.v2 208684" data-start="1990" data-end="2022">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208684.V2">National Neighborhood Data Archive (NaNDA): Law Enforcement by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208684.V2">10.3886/ICPSR208684.V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Law Enforcement by Census Tract and ZCTA, United States, 1990-2022</span></summary>
@@ -494,9 +518,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, Philippa Clarke, Grace Noppert, Lindsay Gypin, William Milton Clary II</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V2.2<br><time class="muted small" datetime="2026-04-07">2026-04-07</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): libraries by census tract and zip code tabulation area, united states, 1992-2021 robert melendez philippa clarke william milton clary ii grace noppert lindsay gypin census tract 2010 census tract 2020 zcta 2010 zcta 2020 1992–2021 10.3886/icpsr200038.v5 200038" data-start="1992" data-end="2021">
+<tr data-search="national neighborhood data archive (nanda): libraries by census tract and zip code tabulation area, united states, 1992-2021 robert melendez philippa clarke william milton clary ii grace noppert lindsay gypin census tract 2010 census tract 2020 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 1992–2021 10.3886/icpsr200038.v5 200038" data-start="1992" data-end="2021">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR200038.V5">National Neighborhood Data Archive (NaNDA): Libraries by Census Tract and ZIP Code Tabulation Area, United States, 1992-2021</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR200038.V5">10.3886/ICPSR200038.V5</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Libraries by Census Tract and ZIP Code Tabulation Area, United States, 1992-2021</span></summary>
@@ -508,9 +533,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, Philippa Clarke, William Milton Clary II, Grace Noppert, Lindsay Gypin</td>
   <td>1992–2021</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V5.0<br><time class="muted small" datetime="2025-11-05">2025-11-05</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): liquor, tobacco, cannabis, vape, and convenience stores by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 1990–2022 10.3886/icpsr208907.v2 208907" data-start="1990" data-end="2022">
+<tr data-search="national neighborhood data archive (nanda): liquor, tobacco, cannabis, vape, and convenience stores by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 1990–2022 10.3886/icpsr208907.v2 208907" data-start="1990" data-end="2022">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208907.V2">National Neighborhood Data Archive (NaNDA): Liquor, Tobacco, Cannabis, Vape, and Convenience Stores by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208907.V2">10.3886/ICPSR208907.V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Liquor, Tobacco, Cannabis, Vape, and Convenience Stores by Census Tract and ZCTA, United States, 1990-2022</span></summary>
@@ -522,9 +548,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V2.1<br><time class="muted small" datetime="2026-04-30">2026-04-30</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): neighborhood-school gap by census tract and zip code tabulation area, united states, 2009-2010 and 2015-2016 iris n. gomez-lopez min hee kim mao li dominique sylvers michael esposito philippa clarke megan chenoweth census tract 2010 zcta 2019 2009–2016 10.3886/icpsr38579.v2 38579" data-start="2009" data-end="2016">
+<tr data-search="national neighborhood data archive (nanda): neighborhood-school gap by census tract and zip code tabulation area, united states, 2009-2010 and 2015-2016 iris n. gomez-lopez min hee kim mao li dominique sylvers michael esposito philippa clarke megan chenoweth census tract 2010 zcta 2019 48 states and dc alaska hawaii 50 states and dc 2009–2016 10.3886/icpsr38579.v2 38579" data-start="2009" data-end="2016">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38579.v2">National Neighborhood Data Archive (NaNDA): Neighborhood-School Gap by Census Tract and ZIP Code Tabulation Area, United States, 2009-2010 and 2015-2016</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38579.v2">10.3886/ICPSR38579.v2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Neighborhood-School Gap by Census Tract and ZIP Code Tabulation Area, United States, 2009-2010 and 2015-2016</span></summary>
@@ -536,9 +563,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Iris N. Gomez-Lopez, Min Hee Kim, Mao Li, Dominique Sylvers, Michael Esposito, Philippa Clarke, Megan Chenoweth</td>
   <td>2009–2016</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>ZCTA 2019</li></ul></td>
+  <td>50 states and DC</td>
   <td>V2<br><time class="muted small" datetime="2022-11-14">2022-11-14</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): ophthalmologists by census tract and zcta, united states, 1990-2021 robert melendez philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 zcta 2010 zcta 2020 1990–2021 10.3886/e222263v1 222263" data-start="1990" data-end="2021">
+<tr data-search="national neighborhood data archive (nanda): ophthalmologists by census tract and zcta, united states, 1990-2021 robert melendez philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 1990–2021 10.3886/e222263v1 222263" data-start="1990" data-end="2021">
   <td class="title-cell"><a href="https://doi.org/10.3886/E222263V1">National Neighborhood Data Archive (NaNDA): Ophthalmologists by Census Tract and ZCTA, United States, 1990-2021</a><p class="small">DOI: <a href="https://doi.org/10.3886/E222263V1">10.3886/E222263V1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Ophthalmologists by Census Tract and ZCTA, United States, 1990-2021</span></summary>
@@ -550,9 +578,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2021</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V1.2<br><time class="muted small" datetime="2025-03-10">2025-03-10</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): parks and proximity to polluting sites by census tract and zip code tabulation area (zcta), united states, 2024 elliott m. chemberlin robert melendez kate duchowny philippa clarke grace noppert lindsay gypin census tract 2020 census tract 2022 zcta 2020 2024 10.3886/icpsr305511.v1 305511" data-start="2024" data-end="2024">
+<tr data-search="national neighborhood data archive (nanda): parks and proximity to polluting sites by census tract and zip code tabulation area (zcta), united states, 2024 elliott m. chemberlin robert melendez kate duchowny philippa clarke grace noppert lindsay gypin census tract 2020 census tract 2022 zcta 2020 48 states and dc alaska hawaii puerto rico 50 states and dc, puerto rico 2024 10.3886/icpsr305511.v1 305511" data-start="2024" data-end="2024">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR305511.v1">National Neighborhood Data Archive (NaNDA): Parks and Proximity to Polluting Sites by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2024</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR305511.v1">10.3886/ICPSR305511.v1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Parks and Proximity to Polluting Sites by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2024</span></summary>
@@ -564,9 +593,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Elliott M. Chemberlin, Robert Melendez, Kate Duchowny, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>2024</td>
   <td><ul class="plain"><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico</td>
   <td>V1<br><time class="muted small" datetime="2026-05-12">2026-05-12</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): parks by census tract and zip code tabulation area, united states, 2018 and 2022 robert melendez longrong pan mao li anam mashaal khan iris n. gomez-lopez philippa clarke megan chenoweth lindsay gypin elliott m. chemberlin census tract 2010 zcta 2019 2018–2022 10.3886/icpsr38586.v2 38586" data-start="2018" data-end="2022">
+<tr data-search="national neighborhood data archive (nanda): parks by census tract and zip code tabulation area, united states, 2018 and 2022 robert melendez longrong pan mao li anam mashaal khan iris n. gomez-lopez philippa clarke megan chenoweth lindsay gypin elliott m. chemberlin census tract 2010 zcta 2019 48 states and dc alaska hawaii 50 states and dc 2018–2022 10.3886/icpsr38586.v2 38586" data-start="2018" data-end="2022">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38586.v2">National Neighborhood Data Archive (NaNDA): Parks by Census Tract and ZIP Code Tabulation Area, United States, 2018 and 2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38586.v2">10.3886/ICPSR38586.v2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Parks by Census Tract and ZIP Code Tabulation Area, United States, 2018 and 2022</span></summary>
@@ -578,9 +608,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, Longrong Pan, Mao Li, Anam Mashaal Khan, Iris N. Gomez-Lopez, Philippa Clarke, Megan Chenoweth, Lindsay Gypin, Elliott M. Chemberlin</td>
   <td>2018–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>ZCTA 2019</li></ul></td>
+  <td>50 states and DC</td>
   <td>V2<br><time class="muted small" datetime="2023-11-29">2023-11-29</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): personal care services and laundry by census tract and zcta, united states, 1990-2022 robert melendez philippa clarke grace noppert lindsay gypin william milton clary ii census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 1990–2022 10.3886/icpsr208906.v2 208906" data-start="1990" data-end="2022">
+<tr data-search="national neighborhood data archive (nanda): personal care services and laundry by census tract and zcta, united states, 1990-2022 robert melendez philippa clarke grace noppert lindsay gypin william milton clary ii census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 1990–2022 10.3886/icpsr208906.v2 208906" data-start="1990" data-end="2022">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208906.V2">National Neighborhood Data Archive (NaNDA): Personal Care Services and Laundry by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208906.V2">10.3886/ICPSR208906.V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Personal Care Services and Laundry by Census Tract and ZCTA, United States, 1990-2022</span></summary>
@@ -592,9 +623,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, Philippa Clarke, Grace Noppert, Lindsay Gypin, William Milton Clary II</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V2.3<br><time class="muted small" datetime="2026-04-08">2026-04-08</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): polluting sites by census tract and zip code tabulation area, united states, 1987-2021 jessica m. finlay robert melendez longrong pan michael esposito anam mashaal khan mao li iris n. gomez-lopez philippa clarke grace noppert megan chenoweth lindsay gypin census tract 2020 zcta 2020 1987–2021 10.3886/icpsr38597.v2 38597" data-start="1987" data-end="2021">
+<tr data-search="national neighborhood data archive (nanda): polluting sites by census tract and zip code tabulation area, united states, 1987-2021 jessica m. finlay robert melendez longrong pan michael esposito anam mashaal khan mao li iris n. gomez-lopez philippa clarke grace noppert megan chenoweth lindsay gypin census tract 2020 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 1987–2021 10.3886/icpsr38597.v2 38597" data-start="1987" data-end="2021">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38597.v2">National Neighborhood Data Archive (NaNDA): Polluting Sites by Census Tract and ZIP Code Tabulation Area, United States, 1987-2021</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38597.v2">10.3886/ICPSR38597.v2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Polluting Sites by Census Tract and ZIP Code Tabulation Area, United States, 1987-2021</span></summary>
@@ -606,9 +638,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Jessica M. Finlay, Robert Melendez, Longrong Pan, Michael Esposito, Anam Mashaal Khan, Mao Li, Iris N. Gomez-Lopez, Philippa Clarke, Grace Noppert, Megan Chenoweth, Lindsay Gypin</td>
   <td>1987–2021</td>
   <td><ul class="plain"><li>Census Tract 2020</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V2<br><time class="muted small" datetime="2023-12-04">2023-12-04</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): post offices and banks by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 1990–2022 10.3886/icpsr208366.v2 208366" data-start="1990" data-end="2022">
+<tr data-search="national neighborhood data archive (nanda): post offices and banks by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 1990–2022 10.3886/icpsr208366.v2 208366" data-start="1990" data-end="2022">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208366.V2">National Neighborhood Data Archive (NaNDA): Post Offices and Banks by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208366.V2">10.3886/ICPSR208366.V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Post Offices and Banks by Census Tract and ZCTA, United States, 1990-2022</span></summary>
@@ -620,9 +653,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V2.2<br><time class="muted small" datetime="2026-02-11">2026-02-11</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): primary and secondary roads by census tract and zip code tabulation area, united states, 2010 and 2020 longrong pan robert melendez philippa clarke grace noppert lindsay gypin census tract 2010 zcta 2010–2020 10.3886/icpsr38585.v2 38585" data-start="2010" data-end="2020">
+<tr data-search="national neighborhood data archive (nanda): primary and secondary roads by census tract and zip code tabulation area, united states, 2010 and 2020 longrong pan robert melendez philippa clarke grace noppert lindsay gypin census tract 2010 zcta 48 states and dc alaska hawaii 50 states and dc 2010–2020 10.3886/icpsr38585.v2 38585" data-start="2010" data-end="2020">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38585.v2">National Neighborhood Data Archive (NaNDA): Primary and Secondary Roads by Census Tract and ZIP Code Tabulation Area, United States, 2010 and 2020</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38585.v2">10.3886/ICPSR38585.v2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Primary and Secondary Roads by Census Tract and ZIP Code Tabulation Area, United States, 2010 and 2020</span></summary>
@@ -634,9 +668,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Longrong Pan, Robert Melendez, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>2010–2020</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>ZCTA</li></ul></td>
+  <td>50 states and DC</td>
   <td>V2<br><time class="muted small" datetime="2024-05-20">2024-05-20</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): prism climate of census tracts, united states, 1981-2024 carina gronlund philippa clarke lindsay gypin census tract 2010 census tract 2020 1981–2024 10.3886/e230941v2 230941" data-start="1981" data-end="2024">
+<tr data-search="national neighborhood data archive (nanda): prism climate of census tracts, united states, 1981-2024 carina gronlund philippa clarke lindsay gypin census tract 2010 census tract 2020 48 states and dc 48 states and dc 1981–2024 10.3886/e230941v2 230941" data-start="1981" data-end="2024">
   <td class="title-cell"><a href="https://doi.org/10.3886/E230941V2">National Neighborhood Data Archive (NaNDA): PRISM Climate of Census Tracts, United States, 1981-2024</a><p class="small">DOI: <a href="https://doi.org/10.3886/E230941V2">10.3886/E230941V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): PRISM Climate of Census Tracts, United States, 1981-2024</span></summary>
@@ -648,9 +683,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Carina Gronlund, Philippa Clarke, Lindsay Gypin</td>
   <td>1981–2024</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li></ul></td>
+  <td>48 states and DC</td>
   <td>V2.5<br><time class="muted small" datetime="2025-08-04">2025-08-04</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): public transit stops by census tract and zip code tabulation area, united states, 2016-2018 and 2024 longrong pan robert melendez philippa clarke grace noppert iris n. gomez-lopez megan chenoweth anam mashaal khan mao li lindsay gypin census tract census tract 2020 zcta 2019 zcta 2020 2016–2024 10.3886/icpsr38605.v2 38605" data-start="2016" data-end="2024">
+<tr data-search="national neighborhood data archive (nanda): public transit stops by census tract and zip code tabulation area, united states, 2016-2018 and 2024 longrong pan robert melendez philippa clarke grace noppert iris n. gomez-lopez megan chenoweth anam mashaal khan mao li lindsay gypin census tract census tract 2020 zcta 2019 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 2016–2024 10.3886/icpsr38605.v2 38605" data-start="2016" data-end="2024">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38605.v2">National Neighborhood Data Archive (NaNDA): Public Transit Stops by Census Tract and ZIP Code Tabulation Area, United States, 2016-2018 and 2024</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38605.v2">10.3886/ICPSR38605.v2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Public Transit Stops by Census Tract and ZIP Code Tabulation Area, United States, 2016-2018 and 2024</span></summary>
@@ -662,9 +698,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Longrong Pan, Robert Melendez, Philippa Clarke, Grace Noppert, Iris N. Gomez-Lopez, Megan Chenoweth, Anam Mashaal Khan, Mao Li, Lindsay Gypin</td>
   <td>2016–2024</td>
   <td><ul class="plain"><li>Census Tract</li><li>Census Tract 2020</li><li>ZCTA 2019</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V2<br><time class="muted small" datetime="2024-12-11">2024-12-11</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): recreational establishments by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 1990–2022 10.3886/icpsr209164.v3 209164" data-start="1990" data-end="2022">
+<tr data-search="national neighborhood data archive (nanda): recreational establishments by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 1990–2022 10.3886/icpsr209164.v3 209164" data-start="1990" data-end="2022">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR209164.V3">National Neighborhood Data Archive (NaNDA): Recreational Establishments by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR209164.V3">10.3886/ICPSR209164.V3</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Recreational Establishments by Census Tract and ZCTA, United States, 1990-2022</span></summary>
@@ -676,9 +713,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V3.0<br><time class="muted small" datetime="2026-04-09">2026-04-09</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): retail establishments by census tract and zcta, united states, 1990-2022 robert melendez philippa clarke grace noppert lindsay gypin william milton clary ii census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 1990–2022 10.3886/icpsr208682.v2 208682" data-start="1990" data-end="2022">
+<tr data-search="national neighborhood data archive (nanda): retail establishments by census tract and zcta, united states, 1990-2022 robert melendez philippa clarke grace noppert lindsay gypin william milton clary ii census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 1990–2022 10.3886/icpsr208682.v2 208682" data-start="1990" data-end="2022">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208682.V2">National Neighborhood Data Archive (NaNDA): Retail Establishments by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208682.V2">10.3886/ICPSR208682.V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Retail Establishments by Census Tract and ZCTA, United States, 1990-2022</span></summary>
@@ -690,9 +728,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, Philippa Clarke, Grace Noppert, Lindsay Gypin, William Milton Clary II</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V2.0<br><time class="muted small" datetime="2026-04-09">2026-04-09</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): school district characteristics and school counts by census tract, zip code tabulation area, and school district, 2000-2018 min hee kim mao li dominique sylvers michael esposito iris n. gomez-lopez philippa clarke megan chenoweth census tract 2010 school district zcta 2019 2000–2018 10.3886/icpsr38569.v1 38569" data-start="2000" data-end="2018">
+<tr data-search="national neighborhood data archive (nanda): school district characteristics and school counts by census tract, zip code tabulation area, and school district, 2000-2018 min hee kim mao li dominique sylvers michael esposito iris n. gomez-lopez philippa clarke megan chenoweth census tract 2010 school district zcta 2019 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 2000–2018 10.3886/icpsr38569.v1 38569" data-start="2000" data-end="2018">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38569.v1">National Neighborhood Data Archive (NaNDA): School District Characteristics and School Counts by Census Tract, ZIP Code Tabulation Area, and School District, 2000-2018</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38569.v1">10.3886/ICPSR38569.v1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): School District Characteristics and School Counts by Census Tract, ZIP Code Tabulation Area, and School District, 2000-2018</span></summary>
@@ -704,9 +743,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Min Hee Kim, Mao Li, Dominique Sylvers, Michael Esposito, Iris N. Gomez-Lopez, Philippa Clarke, Megan Chenoweth</td>
   <td>2000–2018</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>School District</li><li>ZCTA 2019</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V1<br><time class="muted small" datetime="2022-10-10">2022-10-10</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): social services by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 1990–2022 10.3886/icpsr208207.v5 208207" data-start="1990" data-end="2022">
+<tr data-search="national neighborhood data archive (nanda): social services by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 1990–2022 10.3886/icpsr208207.v5 208207" data-start="1990" data-end="2022">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208207.V5">National Neighborhood Data Archive (NaNDA): Social Services by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208207.V5">10.3886/ICPSR208207.V5</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Social Services by Census Tract and ZCTA, United States, 1990-2022</span></summary>
@@ -718,9 +758,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V5.1<br><time class="muted small" datetime="2026-04-08">2026-04-08</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): socioeconomic status and demographic characteristics of census tracts and zip code tabulation areas, united states, 1990-2022 philippa clarke robert melendez grace noppert megan chenoweth lindsay gypin census tract 2010 census tract 2020 zcta 2020 1990–2022 10.3886/icpsr38528.v6 38528" data-start="1990" data-end="2022">
+<tr data-search="national neighborhood data archive (nanda): socioeconomic status and demographic characteristics of census tracts and zip code tabulation areas, united states, 1990-2022 philippa clarke robert melendez grace noppert megan chenoweth lindsay gypin census tract 2010 census tract 2020 zcta 2020 48 states and dc alaska hawaii puerto rico 50 states and dc, puerto rico 1990–2022 10.3886/icpsr38528.v6 38528" data-start="1990" data-end="2022">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38528.v6">National Neighborhood Data Archive (NaNDA): Socioeconomic Status and Demographic Characteristics of Census Tracts and ZIP Code Tabulation Areas, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38528.v6">10.3886/ICPSR38528.v6</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Socioeconomic Status and Demographic Characteristics of Census Tracts and ZIP Code Tabulation Areas, United States, 1990-2022</span></summary>
@@ -732,9 +773,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Philippa Clarke, Robert Melendez, Grace Noppert, Megan Chenoweth, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico</td>
   <td>V6<br><time class="muted small" datetime="2025-10-27">2025-10-27</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): standardized area deprivation index (adi) by census block group, united states, 2015, 2020 and 2022 kimberly rollings robert melendez philippa clarke clemens noelke robert w. ressler lindsay gypin block group 2010 block group 2020 2015–2022 10.3886/e210581v1 210581" data-start="2015" data-end="2022">
+<tr data-search="national neighborhood data archive (nanda): standardized area deprivation index (adi) by census block group, united states, 2015, 2020 and 2022 kimberly rollings robert melendez philippa clarke clemens noelke robert w. ressler lindsay gypin block group 2010 block group 2020 48 states and dc alaska hawaii puerto rico 50 states and dc, puerto rico 2015–2022 10.3886/e210581v1 210581" data-start="2015" data-end="2022">
   <td class="title-cell"><a href="https://doi.org/10.3886/E210581V1">National Neighborhood Data Archive (NaNDA): Standardized Area Deprivation Index (ADI) by Census Block Group, United States, 2015, 2020 and 2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/E210581V1">10.3886/E210581V1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Standardized Area Deprivation Index (ADI) by Census Block Group, United States, 2015, 2020 and 2022</span></summary>
@@ -746,9 +788,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Kimberly Rollings, Robert Melendez, Philippa Clarke, Clemens Noelke, Robert W. Ressler, Lindsay Gypin</td>
   <td>2015–2022</td>
   <td><ul class="plain"><li>Block Group 2010</li><li>Block Group 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico</td>
   <td>V1.9<br><time class="muted small" datetime="2024-11-08">2024-11-08</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): street connectivity by census tract and zip code tabulation area, united states, 2010 and 2020 jennifer ailshire robert melendez megan chenoweth lindsay gypin census tract 2010 census tract 2020 zcta 2010–2020 10.3886/icpsr38580.v3 38580" data-start="2010" data-end="2020">
+<tr data-search="national neighborhood data archive (nanda): street connectivity by census tract and zip code tabulation area, united states, 2010 and 2020 jennifer ailshire robert melendez megan chenoweth lindsay gypin census tract 2010 census tract 2020 zcta 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 2010–2020 10.3886/icpsr38580.v3 38580" data-start="2010" data-end="2020">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38580.v3">National Neighborhood Data Archive (NaNDA): Street Connectivity by Census Tract and ZIP Code Tabulation Area, United States, 2010 and 2020</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38580.v3">10.3886/ICPSR38580.v3</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Street Connectivity by Census Tract and ZIP Code Tabulation Area, United States, 2010 and 2020</span></summary>
@@ -760,9 +803,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Jennifer Ailshire, Robert Melendez, Megan Chenoweth, Lindsay Gypin</td>
   <td>2010–2020</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>ZCTA</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V3<br><time class="muted small" datetime="2025-11-19">2025-11-19</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): traffic volume by census tract and zip code tabulation area, united states, 1963-2019 jessica m. finlay robert melendez michael esposito anam mashaal khan mao li iris n. gomez-lopez philippa clarke megan chenoweth census tract 2010 zcta 2019 1963–2019 10.3886/icpsr38584.v2 38584" data-start="1963" data-end="2019">
+<tr data-search="national neighborhood data archive (nanda): traffic volume by census tract and zip code tabulation area, united states, 1963-2019 jessica m. finlay robert melendez michael esposito anam mashaal khan mao li iris n. gomez-lopez philippa clarke megan chenoweth census tract 2010 zcta 2019 48 states and dc alaska hawaii 50 states and dc 1963–2019 10.3886/icpsr38584.v2 38584" data-start="1963" data-end="2019">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38584.v2">National Neighborhood Data Archive (NaNDA): Traffic Volume by Census Tract and ZIP Code Tabulation Area, United States, 1963-2019</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38584.v2">10.3886/ICPSR38584.v2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Traffic Volume by Census Tract and ZIP Code Tabulation Area, United States, 1963-2019</span></summary>
@@ -774,9 +818,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Jessica M. Finlay, Robert Melendez, Michael Esposito, Anam Mashaal Khan, Mao Li, Iris N. Gomez-Lopez, Philippa Clarke, Megan Chenoweth</td>
   <td>1963–2019</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>ZCTA 2019</li></ul></td>
+  <td>50 states and DC</td>
   <td>V2<br><time class="muted small" datetime="2022-11-10">2022-11-10</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): training and vocation schools by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 1990–2022 10.3886/icpsr302343.v1 302343" data-start="1990" data-end="2022">
+<tr data-search="national neighborhood data archive (nanda): training and vocation schools by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories 1990–2022 10.3886/icpsr302343.v1 302343" data-start="1990" data-end="2022">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR302343.v1">National Neighborhood Data Archive (NaNDA): Training and Vocation Schools by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR302343.v1">10.3886/ICPSR302343.v1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Training and Vocation Schools by Census Tract and ZCTA, United States, 1990-2022</span></summary>
@@ -788,9 +833,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
+  <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>V1.3<br><time class="muted small" datetime="2026-03-30">2026-03-30</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): urbanicity by census tract, united states, 2010 stephanie miller robert melendez megan chenoweth census tract 2010 2010 10.3886/icpsr38606.v1 38606" data-start="2010" data-end="2010">
+<tr data-search="national neighborhood data archive (nanda): urbanicity by census tract, united states, 2010 stephanie miller robert melendez megan chenoweth census tract 2010 48 states and dc alaska hawaii puerto rico 50 states and dc, puerto rico 2010 10.3886/icpsr38606.v1 38606" data-start="2010" data-end="2010">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38606.v1">National Neighborhood Data Archive (NaNDA): Urbanicity by Census Tract, United States, 2010</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38606.v1">10.3886/ICPSR38606.v1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Urbanicity by Census Tract, United States, 2010</span></summary>
@@ -802,9 +848,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Stephanie Miller, Robert Melendez, Megan Chenoweth</td>
   <td>2010</td>
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
+  <td>50 states and DC, Puerto Rico</td>
   <td>V1<br><time class="muted small" datetime="2022-12-12">2022-12-12</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): voter registration, turnout, and partisanship by county, united states, 2004-2022 william milton clary ii iris n. gomez-lopez megan chenoweth lindsay gypin philippa clarke grace noppert mao li ken kollman  2004–2022 10.3886/icpsr38506.v2 38506" data-start="2004" data-end="2022">
+<tr data-search="national neighborhood data archive (nanda): voter registration, turnout, and partisanship by county, united states, 2004-2022 william milton clary ii iris n. gomez-lopez megan chenoweth lindsay gypin philippa clarke grace noppert mao li ken kollman  48 states and dc hawaii 48 states and dc, hawaii 2004–2022 10.3886/icpsr38506.v2 38506" data-start="2004" data-end="2022">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38506.v2">National Neighborhood Data Archive (NaNDA): Voter Registration, Turnout, and Partisanship by County, United States, 2004-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38506.v2">10.3886/ICPSR38506.v2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Voter Registration, Turnout, and Partisanship by County, United States, 2004-2022</span></summary>
@@ -816,9 +863,10 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>William Milton Clary II, Iris N. Gomez-Lopez, Megan Chenoweth, Lindsay Gypin, Philippa Clarke, Grace Noppert, Mao Li, Ken Kollman</td>
   <td>2004–2022</td>
   <td><span class="muted">Not listed</span></td>
+  <td>48 states and DC, Hawaii</td>
   <td>V2<br><time class="muted small" datetime="2024-10-14">2024-10-14</time></td>
 </tr>
-<tr data-search="national neighborhood data archive (nanda): weather by county, united states, 2003-2016 carina gronlund robert melendez lindsay gypin philippa clarke county 2010 2003–2016 10.3886/icpsr38858.v1 38858" data-start="2003" data-end="2016">
+<tr data-search="national neighborhood data archive (nanda): weather by county, united states, 2003-2016 carina gronlund robert melendez lindsay gypin philippa clarke county 2010 48 states and dc 48 states and dc 2003–2016 10.3886/icpsr38858.v1 38858" data-start="2003" data-end="2016">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38858.v1">National Neighborhood Data Archive (NaNDA): Weather by County, United States, 2003-2016</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38858.v1">10.3886/ICPSR38858.v1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Weather by County, United States, 2003-2016</span></summary>
@@ -830,6 +878,7 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
   <td>Carina Gronlund, Robert Melendez, Lindsay Gypin, Philippa Clarke</td>
   <td>2003–2016</td>
   <td><ul class="plain"><li>County 2010</li></ul></td>
+  <td>48 states and DC</td>
   <td>V1<br><time class="muted small" datetime="2023-09-14">2023-09-14</time></td>
 </tr>
       </tbody>
@@ -839,8 +888,8 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
 
 <section aria-labelledby="download-heading">
   <h2 id="download-heading">Download the inventory</h2>
-  <p>Three CSV files, joined on <code>study_id</code>, with one value per cell:</p>
-  <ul><li><a href="inventory-data/datasets.csv" download>datasets.csv</a></li><li><a href="inventory-data/authors.csv" download>authors.csv</a></li><li><a href="inventory-data/geographies.csv" download>geographies.csv</a></li></ul>
+  <p>Four CSV files, joined on <code>study_id</code>, with one value per cell:</p>
+  <ul><li><a href="inventory-data/datasets.csv" download>datasets.csv</a></li><li><a href="inventory-data/authors.csv" download>authors.csv</a></li><li><a href="inventory-data/geographies.csv" download>geographies.csv</a></li><li><a href="inventory-data/coverage.csv" download>coverage.csv</a></li></ul>
   <p class="muted small">ICPSR datasets are curated by ICPSR. openICPSR datasets are self-published by NaNDA through ICPSR's self-deposit system.</p>
 </section>
 </main>
