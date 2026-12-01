@@ -1,0 +1,71 @@
+"""The public inventory page is built from public_inventory/ (three tidy CSVs)."""
+
+from __future__ import annotations
+
+import csv
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT))
+
+import build_inventory_page as bip  # noqa: E402
+
+
+def write(path: Path, rows: list[dict]) -> None:
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+
+
+def make_input(tmp_path: Path) -> Path:
+    src = tmp_path / "public_inventory"
+    src.mkdir()
+    base = {"publication_route": "curated", "archive": "ICPSR", "version": "V1",
+            "version_date": "2024-10-14", "landing_url": "https://icpsr/x",
+            "years_start": "2004", "years_end": "2022"}
+    write(src / "datasets.csv", [
+        {**base, "study_id": "2", "title": bip.NANDA_PREFIX + "Zoning <test>", "doi": "10.3886/Z",
+         "doi_url": "https://doi.org/10.3886/Z", "citation": "Doe, Jane. Zoning."},
+        {**base, "study_id": "1", "title": bip.NANDA_PREFIX + "Air Quality", "doi": "10.3886/A",
+         "doi_url": "https://doi.org/10.3886/A", "citation": "Roe, Ann. Air.",
+         "archive": "openICPSR", "years_end": "2004"},
+    ])
+    write(src / "authors.csv", [
+        {"study_id": "2", "author_order": "2", "author": "Second Author"},
+        {"study_id": "2", "author_order": "1", "author": "First Author"},
+    ])
+    write(src / "geographies.csv", [
+        {"study_id": "2", "geography": "ZCTA", "vintage": "2020", "unique_id": "zcta20"},
+        {"study_id": "2", "geography": "Census Tract", "vintage": "2010", "unique_id": "tract_fips10"},
+    ])
+    return src
+
+
+def test_load_joins_and_sorts_by_title_without_prefix(tmp_path):
+    records = bip.load(make_input(tmp_path))
+    assert [r["study_id"] for r in records] == ["1", "2"]
+    assert records[1]["authors"] == ["First Author", "Second Author"]
+    assert records[1]["geographies"] == ["Census Tract 2010", "ZCTA 2020"]
+    assert records[0]["authors"] == [] and records[0]["geographies"] == []
+
+
+def test_build_writes_page_and_downloads(tmp_path):
+    out = tmp_path / "docs"
+    assert bip.build(make_input(tmp_path), out, built="2026-12-01") == 2
+    page = (out / "inventory.html").read_text(encoding="utf-8")
+    assert "2 published datasets" in page
+    assert "Zoning &lt;test&gt;" in page and "<test>" not in page
+    assert "First Author, Second Author" in page
+    assert "Doe, Jane. Zoning." in page
+    assert "2004–2022" in page and ">2004<" in page
+    assert '<option value="openICPSR">' in page
+    for t in bip.TABLES:
+        assert (out / bip.DOWNLOAD_DIR_NAME / f"{t}.csv").exists()
+
+
+def test_years_text():
+    assert bip.years_text("2004", "2022") == "2004–2022"
+    assert bip.years_text("2004", "2004") == "2004"
+    assert bip.years_text("", "") == ""
