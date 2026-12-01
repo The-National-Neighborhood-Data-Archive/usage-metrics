@@ -40,6 +40,12 @@ def make_input(tmp_path: Path) -> Path:
         {"study_id": "2", "geography": "ZCTA", "vintage": "2020", "unique_id": "zcta20"},
         {"study_id": "2", "geography": "Census Tract", "vintage": "2010", "unique_id": "tract_fips10"},
     ])
+    write(src / "coverage.csv", [
+        {"study_id": "2", "area": "Puerto Rico"},
+        {"study_id": "2", "area": "48 states and DC"},
+        {"study_id": "2", "area": "Alaska"},
+        {"study_id": "2", "area": "Hawaii"},
+    ])
     return src
 
 
@@ -49,6 +55,8 @@ def test_load_joins_and_sorts_by_title_without_prefix(tmp_path):
     assert records[1]["authors"] == ["First Author", "Second Author"]
     assert records[1]["geographies"] == ["Census Tract 2010", "ZCTA 2020"]
     assert records[0]["authors"] == [] and records[0]["geographies"] == []
+    assert records[1]["areas"] == ["48 states and DC", "Alaska", "Hawaii", "Puerto Rico"]
+    assert records[0]["areas"] == []
 
 
 def test_build_writes_page_and_downloads(tmp_path):
@@ -70,3 +78,28 @@ def test_years_text():
     assert bip.years_text("2004", "2022") == "2004–2022"
     assert bip.years_text("2004", "2004") == "2004"
     assert bip.years_text("", "") == ""
+
+
+def test_coverage_text_folds_fifty_states():
+    assert bip.coverage_text(["48 states and DC", "Alaska", "Hawaii", "Puerto Rico",
+                              "Other US territories"]) == \
+        "50 states and DC, Puerto Rico, other US territories"
+    assert bip.coverage_text(["48 states and DC", "Hawaii"]) == "48 states and DC, Hawaii"
+    assert bip.coverage_text(["48 states and DC"]) == "48 states and DC"
+    assert bip.coverage_text([]) == ""
+
+
+def test_coverage_shown_and_searchable(tmp_path):
+    out = tmp_path / "docs"
+    bip.build(make_input(tmp_path), out, built="2026-12-01")
+    page = (out / "inventory.html").read_text(encoding="utf-8")
+    assert '<th scope="col">Coverage</th>' in page
+    assert "<td>50 states and DC, Puerto Rico</td>" in page
+    zoning = next(line for line in page.splitlines() if "data-search=" in line and "zoning" in line)
+    assert "puerto rico" in zoning and "alaska" in zoning and "50 states" in zoning
+
+
+def test_load_without_coverage_file(tmp_path):
+    src = make_input(tmp_path)
+    (src / "coverage.csv").unlink()
+    assert all(r["areas"] == [] for r in bip.load(src))
