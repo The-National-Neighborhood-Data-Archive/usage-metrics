@@ -32,6 +32,16 @@ from build_inventory_page import (DOWNLOAD_DIR_NAME, GITHUB_REPO, INPUT_DIR, NAN
 TABLES = ("variables", "variable_files")
 HIDDEN_ROLES = ("geography id", "time")
 
+# Why a published dataset has no variables here, by study_id. Any other dataset without
+# variables is listed as not having its dictionary on file yet.
+NO_VARIABLES_REASON = {
+    "120088": "Code only, with no data file.",
+    "141121": "Made by colleagues outside NaNDA and cross-listed here. It has no data dictionary.",
+    "220701": "A second copy of the ICPSR Land Cover dataset (study 38598). Its variables are listed there.",
+    "222901": "A second copy of the ICPSR Hospitals dataset (study 39378). Its variables are listed there.",
+}
+NOT_ON_FILE = "Its data dictionary isn't on file yet."
+
 EXTRA_STYLE = """
 td code { font-size: 0.9rem; overflow-wrap: anywhere; }
 .var-notes { margin-top: 0.3rem; }
@@ -103,7 +113,17 @@ def row_html(r: dict) -> str:
 </tr>"""
 
 
-def page_html(records: list[dict], n_datasets: int, built: str, n_published: int | None = None) -> str:
+def without_variables(input_dir: Path, records: list[dict]) -> list[tuple[str, str, str]]:
+    """(study_id, title, reason) for each published dataset with no variables, by title."""
+    have = {r["study_id"] for r in records}
+    out = [(d["study_id"], d["title"].removeprefix(NANDA_PREFIX),
+            NO_VARIABLES_REASON.get(d["study_id"], NOT_ON_FILE))
+           for d in read_csv(input_dir / "datasets.csv") if d["study_id"] not in have]
+    return sorted(out, key=lambda x: x[1].casefold())
+
+
+def page_html(records: list[dict], n_datasets: int, built: str, n_published: int | None = None,
+              missing: list[tuple[str, str, str]] | None = None) -> str:
     e = html.escape
     rows = "\n".join(row_html(r) for r in records)
     n = len(records)
@@ -111,6 +131,12 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
     geo_names = sorted({g[0] for r in records for g in r["geographies"]},
                        key=lambda g: geo_sort_key((g, "")))
     options = "".join(f'<option value="{e(g)}">{e(g)}</option>' for g in geo_names)
+    missing_html = ""
+    if missing:
+        items = "".join(f"<li><strong>{e(t)}</strong> (study {e(sid)}). {e(why)}</li>"
+                        for sid, t, why in missing)
+        missing_html = ("\n  <p>These published datasets have no variables listed:</p>"
+                        f'\n  <ul>{items}</ul>')
     stats = stats_html([
         ("Variables", f"{n:,}", ""),
         ("Datasets with variables", f"{n_datasets:,}",
@@ -181,7 +207,7 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
 
 <section aria-labelledby="about-heading">
   <h2 id="about-heading">About this list</h2>
-  <p>Each row is one variable in one dataset, taken from that dataset's data dictionary. Geographies list every data file the variable appears in, with its boundary year where the file states one. Datasets whose dictionaries aren't on file yet are not listed; see the <a href="inventory.html">dataset inventory</a> for every published dataset.</p>
+  <p>Each row is one variable in one dataset, taken from that dataset's data dictionary. Geographies list every data file the variable appears in, with its boundary year where the file states one. See the <a href="inventory.html">dataset inventory</a> for every published dataset.</p>{missing_html}
   <p>Download the variable tables. They join to the inventory files on <code>study_id</code>:</p>
   <ul>{downloads}</ul>
 </section>
@@ -239,7 +265,8 @@ def build(input_dir: Path = INPUT_DIR, output_dir: Path = OUTPUT_DIR,
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "variables.html").write_text(
         page_html(records, n_datasets, built or date.today().isoformat(),
-                  len(read_csv(input_dir / "datasets.csv"))), encoding="utf-8")
+                  len(read_csv(input_dir / "datasets.csv")),
+                  without_variables(input_dir, records)), encoding="utf-8")
     dl = output_dir / DOWNLOAD_DIR_NAME
     dl.mkdir(exist_ok=True)
     for t in TABLES:

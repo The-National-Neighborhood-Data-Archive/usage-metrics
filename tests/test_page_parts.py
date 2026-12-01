@@ -42,3 +42,16 @@ def test_inventory_summary_tiles():
     assert tiles["Geography levels"] == ("2", "Census Tract, County")
     assert tiles["Years covered"][0] == "1990–2022"
     assert "ICPSR / openICPSR" not in tiles
+
+
+def test_variable_page_lists_datasets_without_variables(tmp_path):
+    import csv
+    import build_variables_page as bvp
+    with open(tmp_path / "datasets.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["study_id", "title"])
+        w.writeheader()
+        w.writerows([{"study_id": "1", "title": "Parks"}, {"study_id": "120088", "title": "Code"},
+                     {"study_id": "9", "title": "Voting"}])
+    missing = bvp.without_variables(tmp_path, [{"study_id": "1"}])
+    assert missing == [("120088", "Code", bvp.NO_VARIABLES_REASON["120088"]),
+                       ("9", "Voting", bvp.NOT_ON_FILE)]
