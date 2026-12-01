@@ -41,9 +41,6 @@ header { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 1.5r
 .header-logo .logo { height: 120px; width: auto; max-width: 100%; display: block; }
 h1 { margin: 0; font-size: clamp(1.4rem, 2.5vw, 1.8rem); line-height: 1.2; }
 .tagline { margin: 0.35rem 0 0; color: var(--muted); max-width: 70ch; }
-nav.site-nav ul { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; gap: 1.5rem; flex-wrap: wrap; }
-nav.site-nav a { font-weight: 700; }
-nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text); }
 section { border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; background: var(--surface); }
 section h2 { margin: 0 0 1rem; font-size: 1.15rem; }
 .filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1rem; margin-bottom: 0.75rem; }
@@ -85,6 +82,18 @@ footer p { margin: 0; }
   section { padding: 1.1rem; }
   th, td { padding: 0.5rem 0.55rem; }
 }
+nav.site-nav ul { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+nav.site-nav a { font-weight: 700; }
+nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 0 0 1.5rem;
+  padding: 0; border: 0; background: transparent; box-shadow: none; }
+.kpi { border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; background: #fff; }
+.kpi dl { margin: 0; }
+.kpi dt { margin: 0; color: var(--muted); font-size: 0.9rem; font-weight: 700; }
+.kpi .kpi-value { margin: 0.35rem 0 0; font-size: 2rem; font-weight: 700; color: var(--text);
+  font-variant-numeric: tabular-nums; line-height: 1.1; }
+.kpi .kpi-note { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--muted); }
+@media (max-width: 640px) { .kpi { padding: 1rem 1.1rem; } .kpi .kpi-value { font-size: 1.4rem; } }
 </style>
 </head>
 <body>
@@ -99,23 +108,45 @@ footer p { margin: 0; }
     <p class="tagline">Every published National Neighborhood Data Archive dataset, with its authors, years, geographies, and a ready-made citation.</p>
     <nav class="site-nav" aria-label="NaNDA pages">
       <ul>
+        <li><a href="index.html">Usage dashboard</a></li>
         <li><a href="inventory.html" aria-current="page">Dataset inventory</a></li>
         <li><a href="variables.html">Variable search</a></li>
-        <li><a href="index.html">Usage dashboard</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main id="main">
+<section class="kpis" aria-label="Summary">
+  <div class="kpi">
+    <dl>
+      <dt>Published datasets</dt>
+      <dd class="kpi-value">48</dd>
+    </dl>
+  </div>
+  <div class="kpi">
+    <dl>
+      <dt>Geography levels</dt>
+      <dd class="kpi-value">5</dd>
+      <dd class="kpi-note">Block Group, Census Tract, ZCTA, School District, County</dd>
+    </dl>
+  </div>
+  <div class="kpi">
+    <dl>
+      <dt>Years covered</dt>
+      <dd class="kpi-value">1963–2025</dd>
+      <dd class="kpi-note">earliest to latest data year</dd>
+    </dl>
+  </div>
+</section>
 <section aria-labelledby="datasets-heading">
-  <h2 id="datasets-heading">49 published datasets</h2>
+  <h2 id="datasets-heading">48 published datasets</h2>
   <div class="filter-row">
     <label for="inv-search">Search</label>
     <input type="search" id="inv-search" placeholder="Title, author, geography, or DOI" aria-describedby="inv-count">
     <label for="inv-archive">Archive</label>
     <select id="inv-archive"><option value="">All</option><option value="ICPSR">ICPSR</option><option value="openICPSR">openICPSR</option></select>
-    <p class="filter-count" id="inv-count" aria-live="polite">Showing all 49 datasets</p>
+    <p class="filter-count" id="inv-count" aria-live="polite">Showing all 48 datasets</p>
   </div>
   <div class="table-scroll">
     <table>
@@ -132,31 +163,31 @@ footer p { margin: 0; }
         </tr>
       </thead>
       <tbody>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): air conditioning probability by census tract, united states, 2016 carina j. gronlund robert melendez philippa j. clarke lindsay gypin census tract 2010 openicpsr 10.3886/e237305v1 237305">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): air conditioning probability by census tract, united states, 2016 carina gronlund robert melendez philippa clarke lindsay gypin census tract 2010 openicpsr 10.3886/e237305v1 237305">
   <td class="title-cell"><a href="https://doi.org/10.3886/E237305V1">National Neighborhood Data Archive (NaNDA): Air Conditioning Probability by Census Tract, United States, 2016</a><p class="small">DOI: <a href="https://doi.org/10.3886/E237305V1">10.3886/E237305V1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Air Conditioning Probability by Census Tract, United States, 2016</span></summary>
-      <p id="cite-237305" class="citation">Gronlund, Carina J., Melendez, Robert, Clarke, Philippa J., and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Air Conditioning Probability by Census Tract, United States, 2016. Inter-university Consortium for Political and Social Research [distributor], 2025-08-21. https://doi.org/10.3886/E237305V1</p>
+      <p id="cite-237305" class="citation">Gronlund, Carina, Melendez, Robert, Clarke, Philippa, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Air Conditioning Probability by Census Tract, United States, 2016. Inter-university Consortium for Political and Social Research [distributor], 2025-08-21. https://doi.org/10.3886/E237305V1</p>
       <button type="button" class="copy-btn" data-target="cite-237305">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Carina J. Gronlund, Robert Melendez, Philippa J. Clarke, Lindsay Gypin</td>
+  <td>Carina Gronlund, Robert Melendez, Philippa Clarke, Lindsay Gypin</td>
   <td>2016</td>
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
   <td>V1.1<br><time class="muted small" datetime="2025-08-21">2025-08-21</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): arts, entertainment, and leisure establishments by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa j. clarke grace a. noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr209163.v4 209163">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): arts, entertainment, and leisure establishments by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr209163.v4 209163">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR209163.V4">National Neighborhood Data Archive (NaNDA): Arts, Entertainment, and Leisure Establishments by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR209163.V4">10.3886/ICPSR209163.V4</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Arts, Entertainment, and Leisure Establishments by Census Tract and ZCTA, United States, 1990-2022</span></summary>
-      <p id="cite-209163" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa J., Noppert, Grace A., and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Arts, Entertainment, and Leisure Establishments by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-07-16. https://doi.org/10.3886/ICPSR209163.V4</p>
+      <p id="cite-209163" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Arts, Entertainment, and Leisure Establishments by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-07-16. https://doi.org/10.3886/ICPSR209163.V4</p>
       <button type="button" class="copy-btn" data-target="cite-209163">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Robert Melendez, William Milton Clary II, Philippa J. Clarke, Grace A. Noppert, Lindsay Gypin</td>
+  <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
@@ -177,46 +208,46 @@ footer p { margin: 0; }
   <td>openICPSR<br><span class="muted small">self-published</span></td>
   <td>V1.1<br><time class="muted small" datetime="2026-02-23">2026-02-23</time></td>
 </tr>
-<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): broadband internet availability, speed, and adoption by census tract and zip code tabulation area, united states, 2014-2020 mao li iris gomez-lopez anam khan philippa clarke megan chenoweth census tract 2010 zcta icpsr 10.3886/icpsr38567.v1 38567">
+<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): broadband internet availability, speed, and adoption by census tract and zip code tabulation area, united states, 2014-2020 mao li iris n. gomez-lopez anam mashaal khan philippa clarke megan chenoweth census tract 2010 zcta icpsr 10.3886/icpsr38567.v1 38567">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38567.v1">National Neighborhood Data Archive (NaNDA): Broadband Internet Availability, Speed, and Adoption by Census Tract and ZIP Code Tabulation Area, United States, 2014-2020</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38567.v1">10.3886/ICPSR38567.v1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Broadband Internet Availability, Speed, and Adoption by Census Tract and ZIP Code Tabulation Area, United States, 2014-2020</span></summary>
-      <p id="cite-38567" class="citation">Li, Mao, Gomez-Lopez, Iris, Khan, Anam, Clarke, Philippa, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): Broadband Internet Availability, Speed, and Adoption by Census Tract and ZIP Code Tabulation Area, United States, 2014-2020. Inter-university Consortium for Political and Social Research [distributor], 2022-11-14. https://doi.org/10.3886/ICPSR38567.v1</p>
+      <p id="cite-38567" class="citation">Li, Mao, Gomez-Lopez, Iris N., Khan, Anam Mashaal, Clarke, Philippa, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): Broadband Internet Availability, Speed, and Adoption by Census Tract and ZIP Code Tabulation Area, United States, 2014-2020. Inter-university Consortium for Political and Social Research [distributor], 2022-11-14. https://doi.org/10.3886/ICPSR38567.v1</p>
       <button type="button" class="copy-btn" data-target="cite-38567">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Mao Li, Iris Gomez-Lopez, Anam Khan, Philippa Clarke, Megan Chenoweth</td>
+  <td>Mao Li, Iris N. Gomez-Lopez, Anam Mashaal Khan, Philippa Clarke, Megan Chenoweth</td>
   <td>2014–2020</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>ZCTA</li></ul></td>
   <td>ICPSR<br><span class="muted small">curated by ICPSR</span></td>
   <td>V1<br><time class="muted small" datetime="2022-11-14">2022-11-14</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): civic, social, and religious organizations by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa j. clarke grace a. noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr207966.v2 207966">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): civic, social, and religious organizations by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr207966.v2 207966">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR207966.V2">National Neighborhood Data Archive (NaNDA): Civic, Social, and Religious Organizations by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR207966.V2">10.3886/ICPSR207966.V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Civic, Social, and Religious Organizations by Census Tract and ZCTA, United States, 1990-2022</span></summary>
-      <p id="cite-207966" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa J., Noppert, Grace A., and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Civic, Social, and Religious Organizations by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-07. https://doi.org/10.3886/ICPSR207966.V2</p>
+      <p id="cite-207966" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Civic, Social, and Religious Organizations by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-07. https://doi.org/10.3886/ICPSR207966.V2</p>
       <button type="button" class="copy-btn" data-target="cite-207966">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Robert Melendez, William Milton Clary II, Philippa J. Clarke, Grace A. Noppert, Lindsay Gypin</td>
+  <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
   <td>V2.2<br><time class="muted small" datetime="2026-04-07">2026-04-07</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): code for merging zcta level datasets with the uds mapper zip code to zcta crosswalk megan m. chenoweth anam khan  openicpsr 10.3886/e120088v2 120088">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): code for merging zcta level datasets with the uds mapper zip code to zcta crosswalk megan chenoweth anam mashaal khan  openicpsr 10.3886/e120088v2 120088">
   <td class="title-cell"><a href="https://doi.org/10.3886/E120088V2">National Neighborhood Data Archive (NaNDA): Code for merging ZCTA level datasets with the UDS Mapper ZIP code to ZCTA crosswalk</a><p class="small">DOI: <a href="https://doi.org/10.3886/E120088V2">10.3886/E120088V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Code for merging ZCTA level datasets with the UDS Mapper ZIP code to ZCTA crosswalk</span></summary>
-      <p id="cite-120088" class="citation">Chenoweth, Megan M., and Khan, Anam. National Neighborhood Data Archive (NaNDA): Code for merging ZCTA level datasets with the UDS Mapper ZIP code to ZCTA crosswalk. Inter-university Consortium for Political and Social Research [distributor], 2021-03-10. https://doi.org/10.3886/E120088V2</p>
+      <p id="cite-120088" class="citation">Chenoweth, Megan, and Khan, Anam Mashaal. National Neighborhood Data Archive (NaNDA): Code for merging ZCTA level datasets with the UDS Mapper ZIP code to ZCTA crosswalk. Inter-university Consortium for Political and Social Research [distributor], 2021-03-10. https://doi.org/10.3886/E120088V2</p>
       <button type="button" class="copy-btn" data-target="cite-120088">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Megan M. Chenoweth, Anam Khan</td>
+  <td>Megan Chenoweth, Anam Mashaal Khan</td>
   <td><span class="muted">Not listed</span></td>
   <td><span class="muted">Not listed</span></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
@@ -237,61 +268,61 @@ footer p { margin: 0; }
   <td>ICPSR<br><span class="muted small">curated by ICPSR</span></td>
   <td>V1<br><time class="muted small" datetime="2023-01-30">2023-01-30</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): dollar stores by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa j. clarke grace a. noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr209324.v2 209324">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): dollar stores by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr209324.v2 209324">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR209324.V2">National Neighborhood Data Archive (NaNDA): Dollar Stores by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR209324.V2">10.3886/ICPSR209324.V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Dollar Stores by Census Tract and ZCTA, United States, 1990-2022</span></summary>
-      <p id="cite-209324" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa J., Noppert, Grace A., and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Dollar Stores by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-03-31. https://doi.org/10.3886/ICPSR209324.V2</p>
+      <p id="cite-209324" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Dollar Stores by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-03-31. https://doi.org/10.3886/ICPSR209324.V2</p>
       <button type="button" class="copy-btn" data-target="cite-209324">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Robert Melendez, William Milton Clary II, Philippa J. Clarke, Grace A. Noppert, Lindsay Gypin</td>
+  <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
   <td>V2.1<br><time class="muted small" datetime="2026-03-31">2026-03-31</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): eating and drinking places by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa j. clarke grace a. noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr208751.v3 208751">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): eating and drinking places by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr208751.v3 208751">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208751.V3">National Neighborhood Data Archive (NaNDA): Eating and Drinking Places by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208751.V3">10.3886/ICPSR208751.V3</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Eating and Drinking Places by Census Tract and ZCTA, United States, 1990-2022</span></summary>
-      <p id="cite-208751" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa J., Noppert, Grace A., and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Eating and Drinking Places by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-08-24. https://doi.org/10.3886/ICPSR208751.V3</p>
+      <p id="cite-208751" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Eating and Drinking Places by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-08-24. https://doi.org/10.3886/ICPSR208751.V3</p>
       <button type="button" class="copy-btn" data-target="cite-208751">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Robert Melendez, William Milton Clary II, Philippa J. Clarke, Grace A. Noppert, Lindsay Gypin</td>
+  <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
   <td>V3.0<br><time class="muted small" datetime="2026-08-24">2026-08-24</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): education and training services by census tract, united states, 2003-2017 jessica m. finlay mao li michael h. esposito iris n. gomez-lopez anam khan philippa j. clarke megan m. chenoweth census tract 2010 openicpsr 10.3886/e127681v1 127681">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): education and training services by census tract, united states, 2003-2017 jessica m. finlay mao li michael esposito iris n. gomez-lopez anam mashaal khan philippa clarke megan chenoweth census tract 2010 openicpsr 10.3886/e127681v1 127681">
   <td class="title-cell"><a href="https://doi.org/10.3886/E127681V1">National Neighborhood Data Archive (NaNDA): Education and Training Services by Census Tract, United States, 2003-2017</a><p class="small">DOI: <a href="https://doi.org/10.3886/E127681V1">10.3886/E127681V1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Education and Training Services by Census Tract, United States, 2003-2017</span></summary>
-      <p id="cite-127681" class="citation">Finlay, Jessica M., Li, Mao, Esposito, Michael H., Gomez-Lopez, Iris N., Khan, Anam, Clarke, Philippa J., and Chenoweth, Megan M. National Neighborhood Data Archive (NaNDA): Education and Training Services by Census Tract, United States, 2003-2017. Inter-university Consortium for Political and Social Research [distributor], 2020-12-07. https://doi.org/10.3886/E127681V1</p>
+      <p id="cite-127681" class="citation">Finlay, Jessica M., Li, Mao, Esposito, Michael, Gomez-Lopez, Iris N., Khan, Anam Mashaal, Clarke, Philippa, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): Education and Training Services by Census Tract, United States, 2003-2017. Inter-university Consortium for Political and Social Research [distributor], 2020-12-07. https://doi.org/10.3886/E127681V1</p>
       <button type="button" class="copy-btn" data-target="cite-127681">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Jessica M. Finlay, Mao Li, Michael H. Esposito, Iris N. Gomez-Lopez, Anam Khan, Philippa J. Clarke, Megan M. Chenoweth</td>
+  <td>Jessica M. Finlay, Mao Li, Michael Esposito, Iris N. Gomez-Lopez, Anam Mashaal Khan, Philippa Clarke, Megan Chenoweth</td>
   <td>2003–2017</td>
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
   <td>V1.4<br><time class="muted small" datetime="2020-12-07">2020-12-07</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): education and training services by zip code tabulation area, united states, 2003-2017 jessica m. finlay mao li michael h. esposito iris n. gomez-lopez anam khan philippa j. clarke megan m. chenoweth zcta 2019 openicpsr 10.3886/e127682v1 127682">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): education and training services by zip code tabulation area, united states, 2003-2017 jessica m. finlay mao li michael esposito iris n. gomez-lopez anam mashaal khan philippa clarke megan chenoweth zcta 2019 openicpsr 10.3886/e127682v1 127682">
   <td class="title-cell"><a href="https://doi.org/10.3886/E127682V1">National Neighborhood Data Archive (NaNDA): Education and Training Services by ZIP Code Tabulation Area, United States, 2003-2017</a><p class="small">DOI: <a href="https://doi.org/10.3886/E127682V1">10.3886/E127682V1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Education and Training Services by ZIP Code Tabulation Area, United States, 2003-2017</span></summary>
-      <p id="cite-127682" class="citation">Finlay, Jessica M., Li, Mao, Esposito, Michael H., Gomez-Lopez, Iris N., Khan, Anam, Clarke, Philippa J., and Chenoweth, Megan M. National Neighborhood Data Archive (NaNDA): Education and Training Services by ZIP Code Tabulation Area, United States, 2003-2017. Inter-university Consortium for Political and Social Research [distributor], 2020-12-07. https://doi.org/10.3886/E127682V1</p>
+      <p id="cite-127682" class="citation">Finlay, Jessica M., Li, Mao, Esposito, Michael, Gomez-Lopez, Iris N., Khan, Anam Mashaal, Clarke, Philippa, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): Education and Training Services by ZIP Code Tabulation Area, United States, 2003-2017. Inter-university Consortium for Political and Social Research [distributor], 2020-12-07. https://doi.org/10.3886/E127682V1</p>
       <button type="button" class="copy-btn" data-target="cite-127682">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Jessica M. Finlay, Mao Li, Michael H. Esposito, Iris N. Gomez-Lopez, Anam Khan, Philippa J. Clarke, Megan M. Chenoweth</td>
+  <td>Jessica M. Finlay, Mao Li, Michael Esposito, Iris N. Gomez-Lopez, Anam Mashaal Khan, Philippa Clarke, Megan Chenoweth</td>
   <td>2003–2017</td>
   <td><ul class="plain"><li>ZCTA 2019</li></ul></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
@@ -342,76 +373,76 @@ footer p { margin: 0; }
   <td>openICPSR<br><span class="muted small">self-published</span></td>
   <td>V1.0<br><time class="muted small" datetime="2026-01-29">2026-01-29</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): grocery and food stores by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa j. clarke grace a. noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr209313.v2 209313">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): grocery and food stores by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr209313.v2 209313">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR209313.V2">National Neighborhood Data Archive (NaNDA): Grocery and Food Stores by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR209313.V2">10.3886/ICPSR209313.V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Grocery and Food Stores by Census Tract and ZCTA, United States, 1990-2022</span></summary>
-      <p id="cite-209313" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa J., Noppert, Grace A., and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Grocery and Food Stores by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-06-19. https://doi.org/10.3886/ICPSR209313.V2</p>
+      <p id="cite-209313" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Grocery and Food Stores by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-06-19. https://doi.org/10.3886/ICPSR209313.V2</p>
       <button type="button" class="copy-btn" data-target="cite-209313">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Robert Melendez, William Milton Clary II, Philippa J. Clarke, Grace A. Noppert, Lindsay Gypin</td>
+  <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
   <td>V2.1<br><time class="muted small" datetime="2026-06-19">2026-06-19</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): healthcare services by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa j. clarke grace a. noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr209050.v2 209050">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): healthcare services by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr209050.v2 209050">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR209050.V2">National Neighborhood Data Archive (NaNDA): Healthcare Services by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR209050.V2">10.3886/ICPSR209050.V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Healthcare Services by Census Tract and ZCTA, United States, 1990-2022</span></summary>
-      <p id="cite-209050" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa J., Noppert, Grace A., and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Healthcare Services by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-03-31. https://doi.org/10.3886/ICPSR209050.V2</p>
+      <p id="cite-209050" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Healthcare Services by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-03-31. https://doi.org/10.3886/ICPSR209050.V2</p>
       <button type="button" class="copy-btn" data-target="cite-209050">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Robert Melendez, William Milton Clary II, Philippa J. Clarke, Grace A. Noppert, Lindsay Gypin</td>
+  <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
   <td>V2.1<br><time class="muted small" datetime="2026-03-31">2026-03-31</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): historic redlining indicator for 2000, 2010, and 2020 us census tracts helen c.s. meier bruce c. mitchell  openicpsr 10.3886/icpsr141121.v3 141121">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): historic redlining indicator for 2000, 2010, and 2020 us census tracts helen c.s. meier bruce coffyn mitchell  openicpsr 10.3886/icpsr141121.v3 141121">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR141121.V3">National Neighborhood Data Archive (NaNDA): Historic Redlining Indicator for 2000, 2010, and 2020 US Census Tracts</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR141121.V3">10.3886/ICPSR141121.V3</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Historic Redlining Indicator for 2000, 2010, and 2020 US Census Tracts</span></summary>
-      <p id="cite-141121" class="citation">Meier, Helen C.S., and Mitchell, Bruce C. National Neighborhood Data Archive (NaNDA): Historic Redlining Indicator for 2000, 2010, and 2020 US Census Tracts. Inter-university Consortium for Political and Social Research [distributor], 2023-09-25. https://doi.org/10.3886/ICPSR141121.V3</p>
+      <p id="cite-141121" class="citation">Meier, Helen C.S., and Mitchell, Bruce Coffyn. National Neighborhood Data Archive (NaNDA): Historic Redlining Indicator for 2000, 2010, and 2020 US Census Tracts. Inter-university Consortium for Political and Social Research [distributor], 2023-09-25. https://doi.org/10.3886/ICPSR141121.V3</p>
       <button type="button" class="copy-btn" data-target="cite-141121">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Helen C.S. Meier, Bruce C. Mitchell</td>
+  <td>Helen C.S. Meier, Bruce Coffyn Mitchell</td>
   <td>2000–2020</td>
   <td><span class="muted">Not listed</span></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
   <td>V3.6<br><time class="muted small" datetime="2023-09-25">2023-09-25</time></td>
 </tr>
-<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): home mortgage disclosure act longitudinal dataset by census tract, united states, 1981-2021 jad edlebi bruce mitchell jason richardson helen meier liang chen grace noppert lindsay gypin census tract 2010 icpsr 10.3886/icpsr39093.v2 39093">
+<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): home mortgage disclosure act longitudinal dataset by census tract, united states, 1981-2021 jad edlebi bruce coffyn mitchell jason richardson helen c.s. meier liang chen grace noppert lindsay gypin census tract 2010 icpsr 10.3886/icpsr39093.v2 39093">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR39093.v2">National Neighborhood Data Archive (NaNDA): Home Mortgage Disclosure Act Longitudinal Dataset by Census Tract, United States, 1981-2021</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR39093.v2">10.3886/ICPSR39093.v2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Home Mortgage Disclosure Act Longitudinal Dataset by Census Tract, United States, 1981-2021</span></summary>
-      <p id="cite-39093" class="citation">Edlebi, Jad, Mitchell, Bruce, Richardson, Jason, Meier, Helen, Chen, Liang, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Home Mortgage Disclosure Act Longitudinal Dataset by Census Tract, United States, 1981-2021. Inter-university Consortium for Political and Social Research [distributor], 2024-09-12. https://doi.org/10.3886/ICPSR39093.v2</p>
+      <p id="cite-39093" class="citation">Edlebi, Jad, Mitchell, Bruce Coffyn, Richardson, Jason, Meier, Helen C.S., Chen, Liang, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Home Mortgage Disclosure Act Longitudinal Dataset by Census Tract, United States, 1981-2021. Inter-university Consortium for Political and Social Research [distributor], 2024-09-12. https://doi.org/10.3886/ICPSR39093.v2</p>
       <button type="button" class="copy-btn" data-target="cite-39093">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Jad Edlebi, Bruce Mitchell, Jason Richardson, Helen Meier, Liang Chen, Grace Noppert, Lindsay Gypin</td>
+  <td>Jad Edlebi, Bruce Coffyn Mitchell, Jason Richardson, Helen C.S. Meier, Liang Chen, Grace Noppert, Lindsay Gypin</td>
   <td>1981–2021</td>
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
   <td>ICPSR<br><span class="muted small">curated by ICPSR</span></td>
   <td>V2<br><time class="muted small" datetime="2024-09-12">2024-09-12</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): hospitals by census tract and zcta, 2023 longrong pan robert melendez philippa j. clarke grace a. noppert lindsay gypin  openicpsr 10.3886/e222901v1 222901">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): hospitals by census tract and zcta, 2023 longrong pan robert melendez philippa clarke grace noppert lindsay gypin  openicpsr 10.3886/e222901v1 222901">
   <td class="title-cell"><a href="https://doi.org/10.3886/E222901V1">National Neighborhood Data Archive (NaNDA): Hospitals by Census Tract and ZCTA, 2023</a><p class="small">DOI: <a href="https://doi.org/10.3886/E222901V1">10.3886/E222901V1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Hospitals by Census Tract and ZCTA, 2023</span></summary>
-      <p id="cite-222901" class="citation">Pan, Longrong, Melendez, Robert, Clarke, Philippa J., Noppert, Grace A., and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Hospitals by Census Tract and ZCTA, 2023. Inter-university Consortium for Political and Social Research [distributor], 2025-03-14. https://doi.org/10.3886/E222901V1</p>
+      <p id="cite-222901" class="citation">Pan, Longrong, Melendez, Robert, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Hospitals by Census Tract and ZCTA, 2023. Inter-university Consortium for Political and Social Research [distributor], 2025-03-14. https://doi.org/10.3886/E222901V1</p>
       <button type="button" class="copy-btn" data-target="cite-222901">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Longrong Pan, Robert Melendez, Philippa J. Clarke, Grace A. Noppert, Lindsay Gypin</td>
+  <td>Longrong Pan, Robert Melendez, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>2023</td>
   <td><span class="muted">Not listed</span></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
@@ -432,61 +463,61 @@ footer p { margin: 0; }
   <td>ICPSR<br><span class="muted small">curated by ICPSR</span></td>
   <td>V1<br><time class="muted small" datetime="2025-05-22">2025-05-22</time></td>
 </tr>
-<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): internet access by census tract and zip code tabulation area, united states, 2015-2019 mao li iris gomez-lopez anam khan philippa clarke megan chenoweth census tract 2010 zcta 2019 icpsr 10.3886/icpsr38559.v1 38559">
+<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): internet access by census tract and zip code tabulation area, united states, 2015-2019 mao li iris n. gomez-lopez anam mashaal khan philippa clarke megan chenoweth census tract 2010 zcta 2019 icpsr 10.3886/icpsr38559.v1 38559">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38559.v1">National Neighborhood Data Archive (NaNDA): Internet Access by Census Tract and ZIP Code Tabulation Area, United States, 2015-2019</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38559.v1">10.3886/ICPSR38559.v1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Internet Access by Census Tract and ZIP Code Tabulation Area, United States, 2015-2019</span></summary>
-      <p id="cite-38559" class="citation">Li, Mao, Gomez-Lopez, Iris, Khan, Anam, Clarke, Philippa, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): Internet Access by Census Tract and ZIP Code Tabulation Area, United States, 2015-2019. Inter-university Consortium for Political and Social Research [distributor], 2022-09-29. https://doi.org/10.3886/ICPSR38559.v1</p>
+      <p id="cite-38559" class="citation">Li, Mao, Gomez-Lopez, Iris N., Khan, Anam Mashaal, Clarke, Philippa, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): Internet Access by Census Tract and ZIP Code Tabulation Area, United States, 2015-2019. Inter-university Consortium for Political and Social Research [distributor], 2022-09-29. https://doi.org/10.3886/ICPSR38559.v1</p>
       <button type="button" class="copy-btn" data-target="cite-38559">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Mao Li, Iris Gomez-Lopez, Anam Khan, Philippa Clarke, Megan Chenoweth</td>
+  <td>Mao Li, Iris N. Gomez-Lopez, Anam Mashaal Khan, Philippa Clarke, Megan Chenoweth</td>
   <td>2015–2019</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>ZCTA 2019</li></ul></td>
   <td>ICPSR<br><span class="muted small">curated by ICPSR</span></td>
   <td>V1<br><time class="muted small" datetime="2022-09-29">2022-09-29</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): land cover by census tract and zip code tabulation area, united states, 1985- 2023 robert melendez philippa j. clarke longrong pan mao li anam khan iris n. gomez-lopez grace a. noppert megan m. chenoweth lindsay gypin  openicpsr 10.3886/e220701v1 220701">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): land cover by census tract and zip code tabulation area, united states, 1985- 2023 robert melendez philippa clarke longrong pan mao li anam mashaal khan iris n. gomez-lopez grace noppert megan chenoweth lindsay gypin  openicpsr 10.3886/e220701v1 220701">
   <td class="title-cell"><a href="https://doi.org/10.3886/E220701V1">National Neighborhood Data Archive (NaNDA): Land Cover by Census Tract and ZIP Code Tabulation Area, United States, 1985- 2023</a><p class="small">DOI: <a href="https://doi.org/10.3886/E220701V1">10.3886/E220701V1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Land Cover by Census Tract and ZIP Code Tabulation Area, United States, 1985- 2023</span></summary>
-      <p id="cite-220701" class="citation">Melendez, Robert, Clarke, Philippa J., Pan, Longrong, Li, Mao, Khan, Anam, Gomez-Lopez, Iris N., Noppert, Grace A., Chenoweth, Megan M., and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Land Cover by Census Tract and ZIP Code Tabulation Area, United States, 1985- 2023. Inter-university Consortium for Political and Social Research [distributor], 2025-02-25. https://doi.org/10.3886/E220701V1</p>
+      <p id="cite-220701" class="citation">Melendez, Robert, Clarke, Philippa, Pan, Longrong, Li, Mao, Khan, Anam Mashaal, Gomez-Lopez, Iris N., Noppert, Grace, Chenoweth, Megan, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Land Cover by Census Tract and ZIP Code Tabulation Area, United States, 1985- 2023. Inter-university Consortium for Political and Social Research [distributor], 2025-02-25. https://doi.org/10.3886/E220701V1</p>
       <button type="button" class="copy-btn" data-target="cite-220701">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Robert Melendez, Philippa J. Clarke, Longrong Pan, Mao Li, Anam Khan, Iris N. Gomez-Lopez, Grace A. Noppert, Megan M. Chenoweth, Lindsay Gypin</td>
+  <td>Robert Melendez, Philippa Clarke, Longrong Pan, Mao Li, Anam Mashaal Khan, Iris N. Gomez-Lopez, Grace Noppert, Megan Chenoweth, Lindsay Gypin</td>
   <td>1985–2023</td>
   <td><span class="muted">Not listed</span></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
   <td>V1.4<br><time class="muted small" datetime="2025-02-25">2025-02-25</time></td>
 </tr>
-<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): land cover by census tract and zip code tabulation area, united states, 1985-2023 robert melendez philippa clarke longrong pan mao li anam khan iris gomez-lopez grace noppert megan chenoweth lindsay gypin census tract 2010 census tract 2020 zcta 2010 zcta 2020 icpsr 10.3886/icpsr38598.v2 38598">
+<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): land cover by census tract and zip code tabulation area, united states, 1985-2023 robert melendez philippa clarke longrong pan mao li anam mashaal khan iris n. gomez-lopez grace noppert megan chenoweth lindsay gypin census tract 2010 census tract 2020 zcta 2010 zcta 2020 icpsr 10.3886/icpsr38598.v2 38598">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38598.v2">National Neighborhood Data Archive (NaNDA): Land Cover by Census Tract and ZIP Code Tabulation Area, United States, 1985-2023</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38598.v2">10.3886/ICPSR38598.v2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Land Cover by Census Tract and ZIP Code Tabulation Area, United States, 1985-2023</span></summary>
-      <p id="cite-38598" class="citation">Melendez, Robert, Clarke, Philippa, Pan, Longrong, Li, Mao, Khan, Anam, Gomez-Lopez, Iris, Noppert, Grace, Chenoweth, Megan, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Land Cover by Census Tract and ZIP Code Tabulation Area, United States, 1985-2023. Inter-university Consortium for Political and Social Research [distributor], 2025-04-07. https://doi.org/10.3886/ICPSR38598.v2</p>
+      <p id="cite-38598" class="citation">Melendez, Robert, Clarke, Philippa, Pan, Longrong, Li, Mao, Khan, Anam Mashaal, Gomez-Lopez, Iris N., Noppert, Grace, Chenoweth, Megan, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Land Cover by Census Tract and ZIP Code Tabulation Area, United States, 1985-2023. Inter-university Consortium for Political and Social Research [distributor], 2025-04-07. https://doi.org/10.3886/ICPSR38598.v2</p>
       <button type="button" class="copy-btn" data-target="cite-38598">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Robert Melendez, Philippa Clarke, Longrong Pan, Mao Li, Anam Khan, Iris Gomez-Lopez, Grace Noppert, Megan Chenoweth, Lindsay Gypin</td>
+  <td>Robert Melendez, Philippa Clarke, Longrong Pan, Mao Li, Anam Mashaal Khan, Iris N. Gomez-Lopez, Grace Noppert, Megan Chenoweth, Lindsay Gypin</td>
   <td>1985–2023</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>ICPSR<br><span class="muted small">curated by ICPSR</span></td>
   <td>V2<br><time class="muted small" datetime="2025-04-07">2025-04-07</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): law enforcement by census tract and zcta, united states, 1990-2022 robert melendez philippa j. clarke grace a. noppert lindsay gypin william milton clary ii census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr208684.v2 208684">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): law enforcement by census tract and zcta, united states, 1990-2022 robert melendez philippa clarke grace noppert lindsay gypin william milton clary ii census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr208684.v2 208684">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208684.V2">National Neighborhood Data Archive (NaNDA): Law Enforcement by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208684.V2">10.3886/ICPSR208684.V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Law Enforcement by Census Tract and ZCTA, United States, 1990-2022</span></summary>
-      <p id="cite-208684" class="citation">Melendez, Robert, Clarke, Philippa J., Noppert, Grace A., Gypin, Lindsay, and Clary, William Milton, II. National Neighborhood Data Archive (NaNDA): Law Enforcement by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-07. https://doi.org/10.3886/ICPSR208684.V2</p>
+      <p id="cite-208684" class="citation">Melendez, Robert, Clarke, Philippa, Noppert, Grace, Gypin, Lindsay, and Clary, William Milton, II. National Neighborhood Data Archive (NaNDA): Law Enforcement by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-07. https://doi.org/10.3886/ICPSR208684.V2</p>
       <button type="button" class="copy-btn" data-target="cite-208684">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Robert Melendez, Philippa J. Clarke, Grace A. Noppert, Lindsay Gypin, William Milton Clary II</td>
+  <td>Robert Melendez, Philippa Clarke, Grace Noppert, Lindsay Gypin, William Milton Clary II</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
@@ -507,121 +538,121 @@ footer p { margin: 0; }
   <td>openICPSR<br><span class="muted small">self-published</span></td>
   <td>V5.0<br><time class="muted small" datetime="2025-11-05">2025-11-05</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): liquor, tobacco, cannabis, vape, and convenience stores by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa j. clarke grace a. noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr208907.v2 208907">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): liquor, tobacco, cannabis, vape, and convenience stores by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr208907.v2 208907">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208907.V2">National Neighborhood Data Archive (NaNDA): Liquor, Tobacco, Cannabis, Vape, and Convenience Stores by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208907.V2">10.3886/ICPSR208907.V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Liquor, Tobacco, Cannabis, Vape, and Convenience Stores by Census Tract and ZCTA, United States, 1990-2022</span></summary>
-      <p id="cite-208907" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa J., Noppert, Grace A., and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Liquor, Tobacco, Cannabis, Vape, and Convenience Stores by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-30. https://doi.org/10.3886/ICPSR208907.V2</p>
+      <p id="cite-208907" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Liquor, Tobacco, Cannabis, Vape, and Convenience Stores by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-30. https://doi.org/10.3886/ICPSR208907.V2</p>
       <button type="button" class="copy-btn" data-target="cite-208907">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Robert Melendez, William Milton Clary II, Philippa J. Clarke, Grace A. Noppert, Lindsay Gypin</td>
+  <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
   <td>V2.1<br><time class="muted small" datetime="2026-04-30">2026-04-30</time></td>
 </tr>
-<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): neighborhood-school gap by census tract and zip code tabulation area, united states, 2009-2010 and 2015-2016 iris gomez-lopez min hee kim mao li dominique sylvers michael esposito philippa clarke megan chenoweth census tract 2010 zcta 2019 icpsr 10.3886/icpsr38579.v2 38579">
+<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): neighborhood-school gap by census tract and zip code tabulation area, united states, 2009-2010 and 2015-2016 iris n. gomez-lopez min hee kim mao li dominique sylvers michael esposito philippa clarke megan chenoweth census tract 2010 zcta 2019 icpsr 10.3886/icpsr38579.v2 38579">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38579.v2">National Neighborhood Data Archive (NaNDA): Neighborhood-School Gap by Census Tract and ZIP Code Tabulation Area, United States, 2009-2010 and 2015-2016</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38579.v2">10.3886/ICPSR38579.v2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Neighborhood-School Gap by Census Tract and ZIP Code Tabulation Area, United States, 2009-2010 and 2015-2016</span></summary>
-      <p id="cite-38579" class="citation">Gomez-Lopez, Iris, Kim, Min Hee, Li, Mao, Sylvers, Dominique, Esposito, Michael, Clarke, Philippa, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): Neighborhood-School Gap by Census Tract and ZIP Code Tabulation Area, United States, 2009-2010 and 2015-2016. Inter-university Consortium for Political and Social Research [distributor], 2022-11-14. https://doi.org/10.3886/ICPSR38579.v2</p>
+      <p id="cite-38579" class="citation">Gomez-Lopez, Iris N., Kim, Min Hee, Li, Mao, Sylvers, Dominique, Esposito, Michael, Clarke, Philippa, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): Neighborhood-School Gap by Census Tract and ZIP Code Tabulation Area, United States, 2009-2010 and 2015-2016. Inter-university Consortium for Political and Social Research [distributor], 2022-11-14. https://doi.org/10.3886/ICPSR38579.v2</p>
       <button type="button" class="copy-btn" data-target="cite-38579">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Iris Gomez-Lopez, Min Hee Kim, Mao Li, Dominique Sylvers, Michael Esposito, Philippa Clarke, Megan Chenoweth</td>
+  <td>Iris N. Gomez-Lopez, Min Hee Kim, Mao Li, Dominique Sylvers, Michael Esposito, Philippa Clarke, Megan Chenoweth</td>
   <td>2009–2016</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>ZCTA 2019</li></ul></td>
   <td>ICPSR<br><span class="muted small">curated by ICPSR</span></td>
   <td>V2<br><time class="muted small" datetime="2022-11-14">2022-11-14</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): ophthalmologists by census tract and zcta, united states, 1990-2021 robert melendez philippa j. clarke grace a. noppert lindsay gypin census tract 2010 census tract 2020 zcta 2010 zcta 2020 openicpsr 10.3886/e222263v1 222263">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): ophthalmologists by census tract and zcta, united states, 1990-2021 robert melendez philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 zcta 2010 zcta 2020 openicpsr 10.3886/e222263v1 222263">
   <td class="title-cell"><a href="https://doi.org/10.3886/E222263V1">National Neighborhood Data Archive (NaNDA): Ophthalmologists by Census Tract and ZCTA, United States, 1990-2021</a><p class="small">DOI: <a href="https://doi.org/10.3886/E222263V1">10.3886/E222263V1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Ophthalmologists by Census Tract and ZCTA, United States, 1990-2021</span></summary>
-      <p id="cite-222263" class="citation">Melendez, Robert, Clarke, Philippa J., Noppert, Grace A., and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Ophthalmologists by Census Tract and ZCTA, United States, 1990-2021. Inter-university Consortium for Political and Social Research [distributor], 2025-03-10. https://doi.org/10.3886/E222263V1</p>
+      <p id="cite-222263" class="citation">Melendez, Robert, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Ophthalmologists by Census Tract and ZCTA, United States, 1990-2021. Inter-university Consortium for Political and Social Research [distributor], 2025-03-10. https://doi.org/10.3886/E222263V1</p>
       <button type="button" class="copy-btn" data-target="cite-222263">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Robert Melendez, Philippa J. Clarke, Grace A. Noppert, Lindsay Gypin</td>
+  <td>Robert Melendez, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2021</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
   <td>V1.2<br><time class="muted small" datetime="2025-03-10">2025-03-10</time></td>
 </tr>
-<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): parks and proximity to polluting sites by census tract and zip code tabulation area (zcta), united states, 2024 elliott chemberlin robert melendez kate duchowny philippa clarke grace noppert lindsay gypin census tract 2020 census tract 2022 zcta 2020 icpsr 10.3886/icpsr305511.v1 305511">
+<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): parks and proximity to polluting sites by census tract and zip code tabulation area (zcta), united states, 2024 elliott m. chemberlin robert melendez kate duchowny philippa clarke grace noppert lindsay gypin census tract 2020 census tract 2022 zcta 2020 icpsr 10.3886/icpsr305511.v1 305511">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR305511.v1">National Neighborhood Data Archive (NaNDA): Parks and Proximity to Polluting Sites by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2024</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR305511.v1">10.3886/ICPSR305511.v1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Parks and Proximity to Polluting Sites by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2024</span></summary>
-      <p id="cite-305511" class="citation">Chemberlin, Elliott, Melendez, Robert, Duchowny, Kate, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Parks and Proximity to Polluting Sites by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2024. Inter-university Consortium for Political and Social Research [distributor], 2026-05-12. https://doi.org/10.3886/ICPSR305511.v1</p>
+      <p id="cite-305511" class="citation">Chemberlin, Elliott M., Melendez, Robert, Duchowny, Kate, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Parks and Proximity to Polluting Sites by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2024. Inter-university Consortium for Political and Social Research [distributor], 2026-05-12. https://doi.org/10.3886/ICPSR305511.v1</p>
       <button type="button" class="copy-btn" data-target="cite-305511">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Elliott Chemberlin, Robert Melendez, Kate Duchowny, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
+  <td>Elliott M. Chemberlin, Robert Melendez, Kate Duchowny, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>2024</td>
   <td><ul class="plain"><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2020</li></ul></td>
   <td>ICPSR<br><span class="muted small">curated by ICPSR</span></td>
   <td>V1<br><time class="muted small" datetime="2026-05-12">2026-05-12</time></td>
 </tr>
-<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): parks by census tract and zip code tabulation area, united states, 2018 and 2022 robert melendez longrong pan mao li anam khan iris gomez-lopez philippa clarke megan chenoweth lindsay gypin birch chemberlin census tract 2010 zcta 2019 icpsr 10.3886/icpsr38586.v2 38586">
+<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): parks by census tract and zip code tabulation area, united states, 2018 and 2022 robert melendez longrong pan mao li anam mashaal khan iris n. gomez-lopez philippa clarke megan chenoweth lindsay gypin elliott m. chemberlin census tract 2010 zcta 2019 icpsr 10.3886/icpsr38586.v2 38586">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38586.v2">National Neighborhood Data Archive (NaNDA): Parks by Census Tract and ZIP Code Tabulation Area, United States, 2018 and 2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38586.v2">10.3886/ICPSR38586.v2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Parks by Census Tract and ZIP Code Tabulation Area, United States, 2018 and 2022</span></summary>
-      <p id="cite-38586" class="citation">Melendez, Robert, Pan, Longrong, Li, Mao, Khan, Anam, Gomez-Lopez, Iris, Clarke, Philippa, Chenoweth, Megan, Gypin, Lindsay, and Chemberlin, Birch. National Neighborhood Data Archive (NaNDA): Parks by Census Tract and ZIP Code Tabulation Area, United States, 2018 and 2022. Inter-university Consortium for Political and Social Research [distributor], 2023-11-29. https://doi.org/10.3886/ICPSR38586.v2</p>
+      <p id="cite-38586" class="citation">Melendez, Robert, Pan, Longrong, Li, Mao, Khan, Anam Mashaal, Gomez-Lopez, Iris N., Clarke, Philippa, Chenoweth, Megan, Gypin, Lindsay, and Chemberlin, Elliott M. National Neighborhood Data Archive (NaNDA): Parks by Census Tract and ZIP Code Tabulation Area, United States, 2018 and 2022. Inter-university Consortium for Political and Social Research [distributor], 2023-11-29. https://doi.org/10.3886/ICPSR38586.v2</p>
       <button type="button" class="copy-btn" data-target="cite-38586">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Robert Melendez, Longrong Pan, Mao Li, Anam Khan, Iris Gomez-Lopez, Philippa Clarke, Megan Chenoweth, Lindsay Gypin, Birch Chemberlin</td>
+  <td>Robert Melendez, Longrong Pan, Mao Li, Anam Mashaal Khan, Iris N. Gomez-Lopez, Philippa Clarke, Megan Chenoweth, Lindsay Gypin, Elliott M. Chemberlin</td>
   <td>2018–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>ZCTA 2019</li></ul></td>
   <td>ICPSR<br><span class="muted small">curated by ICPSR</span></td>
   <td>V2<br><time class="muted small" datetime="2023-11-29">2023-11-29</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): personal care services and laundry by census tract and zcta, united states, 1990-2022 robert melendez philippa j. clarke grace a. noppert lindsay gypin william milton clary ii census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr208906.v2 208906">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): personal care services and laundry by census tract and zcta, united states, 1990-2022 robert melendez philippa clarke grace noppert lindsay gypin william milton clary ii census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr208906.v2 208906">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208906.V2">National Neighborhood Data Archive (NaNDA): Personal Care Services and Laundry by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208906.V2">10.3886/ICPSR208906.V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Personal Care Services and Laundry by Census Tract and ZCTA, United States, 1990-2022</span></summary>
-      <p id="cite-208906" class="citation">Melendez, Robert, Clarke, Philippa J., Noppert, Grace A., Gypin, Lindsay, and Clary, William Milton, II. National Neighborhood Data Archive (NaNDA): Personal Care Services and Laundry by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-08. https://doi.org/10.3886/ICPSR208906.V2</p>
+      <p id="cite-208906" class="citation">Melendez, Robert, Clarke, Philippa, Noppert, Grace, Gypin, Lindsay, and Clary, William Milton, II. National Neighborhood Data Archive (NaNDA): Personal Care Services and Laundry by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-08. https://doi.org/10.3886/ICPSR208906.V2</p>
       <button type="button" class="copy-btn" data-target="cite-208906">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Robert Melendez, Philippa J. Clarke, Grace A. Noppert, Lindsay Gypin, William Milton Clary II</td>
+  <td>Robert Melendez, Philippa Clarke, Grace Noppert, Lindsay Gypin, William Milton Clary II</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
   <td>V2.3<br><time class="muted small" datetime="2026-04-08">2026-04-08</time></td>
 </tr>
-<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): polluting sites by census tract and zip code tabulation area, united states, 1987-2021 jessica m. finlay robert melendez longrong pan michael esposito anam khan mao li iris gomez-lopez philippa clarke grace a. noppert megan chenoweth lindsay gypin census tract 2020 zcta 2020 icpsr 10.3886/icpsr38597.v2 38597">
+<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): polluting sites by census tract and zip code tabulation area, united states, 1987-2021 jessica m. finlay robert melendez longrong pan michael esposito anam mashaal khan mao li iris n. gomez-lopez philippa clarke grace noppert megan chenoweth lindsay gypin census tract 2020 zcta 2020 icpsr 10.3886/icpsr38597.v2 38597">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38597.v2">National Neighborhood Data Archive (NaNDA): Polluting Sites by Census Tract and ZIP Code Tabulation Area, United States, 1987-2021</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38597.v2">10.3886/ICPSR38597.v2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Polluting Sites by Census Tract and ZIP Code Tabulation Area, United States, 1987-2021</span></summary>
-      <p id="cite-38597" class="citation">Finlay, Jessica M., Melendez, Robert, Pan, Longrong, Esposito, Michael, Khan, Anam, Li, Mao, Gomez-Lopez, Iris, Clarke, Philippa, Noppert, Grace A., Chenoweth, Megan, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Polluting Sites by Census Tract and ZIP Code Tabulation Area, United States, 1987-2021. Inter-university Consortium for Political and Social Research [distributor], 2023-12-04. https://doi.org/10.3886/ICPSR38597.v2</p>
+      <p id="cite-38597" class="citation">Finlay, Jessica M., Melendez, Robert, Pan, Longrong, Esposito, Michael, Khan, Anam Mashaal, Li, Mao, Gomez-Lopez, Iris N., Clarke, Philippa, Noppert, Grace, Chenoweth, Megan, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Polluting Sites by Census Tract and ZIP Code Tabulation Area, United States, 1987-2021. Inter-university Consortium for Political and Social Research [distributor], 2023-12-04. https://doi.org/10.3886/ICPSR38597.v2</p>
       <button type="button" class="copy-btn" data-target="cite-38597">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Jessica M. Finlay, Robert Melendez, Longrong Pan, Michael Esposito, Anam Khan, Mao Li, Iris Gomez-Lopez, Philippa Clarke, Grace A. Noppert, Megan Chenoweth, Lindsay Gypin</td>
+  <td>Jessica M. Finlay, Robert Melendez, Longrong Pan, Michael Esposito, Anam Mashaal Khan, Mao Li, Iris N. Gomez-Lopez, Philippa Clarke, Grace Noppert, Megan Chenoweth, Lindsay Gypin</td>
   <td>1987–2021</td>
   <td><ul class="plain"><li>Census Tract 2020</li><li>ZCTA 2020</li></ul></td>
   <td>ICPSR<br><span class="muted small">curated by ICPSR</span></td>
   <td>V2<br><time class="muted small" datetime="2023-12-04">2023-12-04</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): post offices and banks by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa j. clarke grace a. noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr208366.v2 208366">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): post offices and banks by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr208366.v2 208366">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208366.V2">National Neighborhood Data Archive (NaNDA): Post Offices and Banks by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208366.V2">10.3886/ICPSR208366.V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Post Offices and Banks by Census Tract and ZCTA, United States, 1990-2022</span></summary>
-      <p id="cite-208366" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa J., Noppert, Grace A., and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Post Offices and Banks by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-02-11. https://doi.org/10.3886/ICPSR208366.V2</p>
+      <p id="cite-208366" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Post Offices and Banks by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-02-11. https://doi.org/10.3886/ICPSR208366.V2</p>
       <button type="button" class="copy-btn" data-target="cite-208366">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Robert Melendez, William Milton Clary II, Philippa J. Clarke, Grace A. Noppert, Lindsay Gypin</td>
+  <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
@@ -642,91 +673,91 @@ footer p { margin: 0; }
   <td>ICPSR<br><span class="muted small">curated by ICPSR</span></td>
   <td>V2<br><time class="muted small" datetime="2024-05-20">2024-05-20</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): prism climate of census tracts, united states, 1981-2024 carina j. gronlund philippa j. clarke lindsay gypin census tract 2010 census tract 2020 openicpsr 10.3886/e230941v2 230941">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): prism climate of census tracts, united states, 1981-2024 carina gronlund philippa clarke lindsay gypin census tract 2010 census tract 2020 openicpsr 10.3886/e230941v2 230941">
   <td class="title-cell"><a href="https://doi.org/10.3886/E230941V2">National Neighborhood Data Archive (NaNDA): PRISM Climate of Census Tracts, United States, 1981-2024</a><p class="small">DOI: <a href="https://doi.org/10.3886/E230941V2">10.3886/E230941V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): PRISM Climate of Census Tracts, United States, 1981-2024</span></summary>
-      <p id="cite-230941" class="citation">Gronlund, Carina J., Clarke, Philippa J., and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): PRISM Climate of Census Tracts, United States, 1981-2024. Inter-university Consortium for Political and Social Research [distributor], 2025-08-04. https://doi.org/10.3886/E230941V2</p>
+      <p id="cite-230941" class="citation">Gronlund, Carina, Clarke, Philippa, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): PRISM Climate of Census Tracts, United States, 1981-2024. Inter-university Consortium for Political and Social Research [distributor], 2025-08-04. https://doi.org/10.3886/E230941V2</p>
       <button type="button" class="copy-btn" data-target="cite-230941">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Carina J. Gronlund, Philippa J. Clarke, Lindsay Gypin</td>
+  <td>Carina Gronlund, Philippa Clarke, Lindsay Gypin</td>
   <td>1981–2024</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li></ul></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
   <td>V2.5<br><time class="muted small" datetime="2025-08-04">2025-08-04</time></td>
 </tr>
-<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): public transit stops by census tract and zip code tabulation area, united states, 2016-2018 and 2024 longrong pan robert melendez philippa clarke grace noppert iris gomez-lopez megan chenoweth anam khan mao li lindsay gypin census tract census tract 2020 zcta 2019 zcta 2020 icpsr 10.3886/icpsr38605.v2 38605">
+<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): public transit stops by census tract and zip code tabulation area, united states, 2016-2018 and 2024 longrong pan robert melendez philippa clarke grace noppert iris n. gomez-lopez megan chenoweth anam mashaal khan mao li lindsay gypin census tract census tract 2020 zcta 2019 zcta 2020 icpsr 10.3886/icpsr38605.v2 38605">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38605.v2">National Neighborhood Data Archive (NaNDA): Public Transit Stops by Census Tract and ZIP Code Tabulation Area, United States, 2016-2018 and 2024</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38605.v2">10.3886/ICPSR38605.v2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Public Transit Stops by Census Tract and ZIP Code Tabulation Area, United States, 2016-2018 and 2024</span></summary>
-      <p id="cite-38605" class="citation">Pan, Longrong, Melendez, Robert, Clarke, Philippa, Noppert, Grace, Gomez-Lopez, Iris, Chenoweth, Megan, Khan, Anam, Li, Mao, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Public Transit Stops by Census Tract and ZIP Code Tabulation Area, United States, 2016-2018 and 2024. Inter-university Consortium for Political and Social Research [distributor], 2024-12-11. https://doi.org/10.3886/ICPSR38605.v2</p>
+      <p id="cite-38605" class="citation">Pan, Longrong, Melendez, Robert, Clarke, Philippa, Noppert, Grace, Gomez-Lopez, Iris N., Chenoweth, Megan, Khan, Anam Mashaal, Li, Mao, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Public Transit Stops by Census Tract and ZIP Code Tabulation Area, United States, 2016-2018 and 2024. Inter-university Consortium for Political and Social Research [distributor], 2024-12-11. https://doi.org/10.3886/ICPSR38605.v2</p>
       <button type="button" class="copy-btn" data-target="cite-38605">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Longrong Pan, Robert Melendez, Philippa Clarke, Grace Noppert, Iris Gomez-Lopez, Megan Chenoweth, Anam Khan, Mao Li, Lindsay Gypin</td>
+  <td>Longrong Pan, Robert Melendez, Philippa Clarke, Grace Noppert, Iris N. Gomez-Lopez, Megan Chenoweth, Anam Mashaal Khan, Mao Li, Lindsay Gypin</td>
   <td>2016–2024</td>
   <td><ul class="plain"><li>Census Tract</li><li>Census Tract 2020</li><li>ZCTA 2019</li><li>ZCTA 2020</li></ul></td>
   <td>ICPSR<br><span class="muted small">curated by ICPSR</span></td>
   <td>V2<br><time class="muted small" datetime="2024-12-11">2024-12-11</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): recreational establishments by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa j. clarke grace a. noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr209164.v3 209164">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): recreational establishments by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr209164.v3 209164">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR209164.V3">National Neighborhood Data Archive (NaNDA): Recreational Establishments by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR209164.V3">10.3886/ICPSR209164.V3</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Recreational Establishments by Census Tract and ZCTA, United States, 1990-2022</span></summary>
-      <p id="cite-209164" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa J., Noppert, Grace A., and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Recreational Establishments by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-09. https://doi.org/10.3886/ICPSR209164.V3</p>
+      <p id="cite-209164" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Recreational Establishments by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-09. https://doi.org/10.3886/ICPSR209164.V3</p>
       <button type="button" class="copy-btn" data-target="cite-209164">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Robert Melendez, William Milton Clary II, Philippa J. Clarke, Grace A. Noppert, Lindsay Gypin</td>
+  <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
   <td>V3.0<br><time class="muted small" datetime="2026-04-09">2026-04-09</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): retail establishments by census tract and zcta, united states, 1990-2022 robert melendez philippa j. clarke grace a. noppert lindsay gypin william milton clary ii census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr208682.v2 208682">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): retail establishments by census tract and zcta, united states, 1990-2022 robert melendez philippa clarke grace noppert lindsay gypin william milton clary ii census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr208682.v2 208682">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208682.V2">National Neighborhood Data Archive (NaNDA): Retail Establishments by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208682.V2">10.3886/ICPSR208682.V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Retail Establishments by Census Tract and ZCTA, United States, 1990-2022</span></summary>
-      <p id="cite-208682" class="citation">Melendez, Robert, Clarke, Philippa J., Noppert, Grace A., Gypin, Lindsay, and Clary, William Milton, II. National Neighborhood Data Archive (NaNDA): Retail Establishments by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-09. https://doi.org/10.3886/ICPSR208682.V2</p>
+      <p id="cite-208682" class="citation">Melendez, Robert, Clarke, Philippa, Noppert, Grace, Gypin, Lindsay, and Clary, William Milton, II. National Neighborhood Data Archive (NaNDA): Retail Establishments by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-09. https://doi.org/10.3886/ICPSR208682.V2</p>
       <button type="button" class="copy-btn" data-target="cite-208682">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Robert Melendez, Philippa J. Clarke, Grace A. Noppert, Lindsay Gypin, William Milton Clary II</td>
+  <td>Robert Melendez, Philippa Clarke, Grace Noppert, Lindsay Gypin, William Milton Clary II</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
   <td>V2.0<br><time class="muted small" datetime="2026-04-09">2026-04-09</time></td>
 </tr>
-<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): school district characteristics and school counts by census tract, zip code tabulation area, and school district, 2000-2018 min hee kim mao li dominique sylvers michael esposito iris gomez-lopez philippa clarke megan chenoweth census tract 2010 school district zcta 2019 icpsr 10.3886/icpsr38569.v1 38569">
+<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): school district characteristics and school counts by census tract, zip code tabulation area, and school district, 2000-2018 min hee kim mao li dominique sylvers michael esposito iris n. gomez-lopez philippa clarke megan chenoweth census tract 2010 school district zcta 2019 icpsr 10.3886/icpsr38569.v1 38569">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38569.v1">National Neighborhood Data Archive (NaNDA): School District Characteristics and School Counts by Census Tract, ZIP Code Tabulation Area, and School District, 2000-2018</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38569.v1">10.3886/ICPSR38569.v1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): School District Characteristics and School Counts by Census Tract, ZIP Code Tabulation Area, and School District, 2000-2018</span></summary>
-      <p id="cite-38569" class="citation">Kim, Min Hee, Li, Mao, Sylvers, Dominique, Esposito, Michael, Gomez-Lopez, Iris, Clarke, Philippa, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): School District Characteristics and School Counts by Census Tract, ZIP Code Tabulation Area, and School District, 2000-2018. Inter-university Consortium for Political and Social Research [distributor], 2022-10-10. https://doi.org/10.3886/ICPSR38569.v1</p>
+      <p id="cite-38569" class="citation">Kim, Min Hee, Li, Mao, Sylvers, Dominique, Esposito, Michael, Gomez-Lopez, Iris N., Clarke, Philippa, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): School District Characteristics and School Counts by Census Tract, ZIP Code Tabulation Area, and School District, 2000-2018. Inter-university Consortium for Political and Social Research [distributor], 2022-10-10. https://doi.org/10.3886/ICPSR38569.v1</p>
       <button type="button" class="copy-btn" data-target="cite-38569">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Min Hee Kim, Mao Li, Dominique Sylvers, Michael Esposito, Iris Gomez-Lopez, Philippa Clarke, Megan Chenoweth</td>
+  <td>Min Hee Kim, Mao Li, Dominique Sylvers, Michael Esposito, Iris N. Gomez-Lopez, Philippa Clarke, Megan Chenoweth</td>
   <td>2000–2018</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>School District</li><li>ZCTA 2019</li></ul></td>
   <td>ICPSR<br><span class="muted small">curated by ICPSR</span></td>
   <td>V1<br><time class="muted small" datetime="2022-10-10">2022-10-10</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): social services by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa j. clarke grace a. noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr208207.v5 208207">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): social services by census tract and zcta, united states, 1990-2022 robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 openicpsr 10.3886/icpsr208207.v5 208207">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208207.V5">National Neighborhood Data Archive (NaNDA): Social Services by Census Tract and ZCTA, United States, 1990-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208207.V5">10.3886/ICPSR208207.V5</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Social Services by Census Tract and ZCTA, United States, 1990-2022</span></summary>
-      <p id="cite-208207" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa J., Noppert, Grace A., and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Social Services by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-08. https://doi.org/10.3886/ICPSR208207.V5</p>
+      <p id="cite-208207" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Social Services by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-08. https://doi.org/10.3886/ICPSR208207.V5</p>
       <button type="button" class="copy-btn" data-target="cite-208207">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Robert Melendez, William Milton Clary II, Philippa J. Clarke, Grace A. Noppert, Lindsay Gypin</td>
+  <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
   <td>1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
@@ -747,31 +778,16 @@ footer p { margin: 0; }
   <td>ICPSR<br><span class="muted small">curated by ICPSR</span></td>
   <td>V6<br><time class="muted small" datetime="2025-10-27">2025-10-27</time></td>
 </tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): special data release for neighborhood context and alzheimer&#x27;s disease and related dementias robert melendez philippa j. clarke lindsay gypin  openicpsr 10.3886/e190141v1 190141">
-  <td class="title-cell"><a href="https://doi.org/10.3886/E190141V1">National Neighborhood Data Archive (NaNDA): Special Data Release for Neighborhood Context and Alzheimer&#x27;s Disease and Related Dementias</a><p class="small">DOI: <a href="https://doi.org/10.3886/E190141V1">10.3886/E190141V1</a></p>
-    <details class="cite">
-      <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Special Data Release for Neighborhood Context and Alzheimer&#x27;s Disease and Related Dementias</span></summary>
-      <p id="cite-190141" class="citation">Melendez, Robert, Clarke, Philippa J., and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Special Data Release for Neighborhood Context and Alzheimer&#x27;s Disease and Related Dementias. Inter-university Consortium for Political and Social Research [distributor], 2023-05-11. https://doi.org/10.3886/E190141V1</p>
-      <button type="button" class="copy-btn" data-target="cite-190141">Copy citation</button>
-      <span class="copy-status" role="status" aria-live="polite"></span>
-    </details>
-  </td>
-  <td>Robert Melendez, Philippa J. Clarke, Lindsay Gypin</td>
-  <td><span class="muted">Not listed</span></td>
-  <td><span class="muted">Not listed</span></td>
-  <td>openICPSR<br><span class="muted small">self-published</span></td>
-  <td>V1.1<br><time class="muted small" datetime="2023-05-11">2023-05-11</time></td>
-</tr>
-<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): standardized area deprivation index (adi) by census block group, united states, 2015, 2020 and 2022 kimberly a. rollings robert melendez philippa j. clarke clemens noelke robert w. ressler lindsay gypin block group 2010 block group 2020 openicpsr 10.3886/e210581v1 210581">
+<tr data-archive="openICPSR" data-search="national neighborhood data archive (nanda): standardized area deprivation index (adi) by census block group, united states, 2015, 2020 and 2022 kimberly rollings robert melendez philippa clarke clemens noelke robert w. ressler lindsay gypin block group 2010 block group 2020 openicpsr 10.3886/e210581v1 210581">
   <td class="title-cell"><a href="https://doi.org/10.3886/E210581V1">National Neighborhood Data Archive (NaNDA): Standardized Area Deprivation Index (ADI) by Census Block Group, United States, 2015, 2020 and 2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/E210581V1">10.3886/E210581V1</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Standardized Area Deprivation Index (ADI) by Census Block Group, United States, 2015, 2020 and 2022</span></summary>
-      <p id="cite-210581" class="citation">Rollings, Kimberly A., Melendez, Robert, Clarke, Philippa J., Noelke, Clemens, Ressler, Robert W., and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Standardized Area Deprivation Index (ADI) by Census Block Group, United States, 2015, 2020 and 2022. Inter-university Consortium for Political and Social Research [distributor], 2024-11-08. https://doi.org/10.3886/E210581V1</p>
+      <p id="cite-210581" class="citation">Rollings, Kimberly, Melendez, Robert, Clarke, Philippa, Noelke, Clemens, Ressler, Robert W., and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Standardized Area Deprivation Index (ADI) by Census Block Group, United States, 2015, 2020 and 2022. Inter-university Consortium for Political and Social Research [distributor], 2024-11-08. https://doi.org/10.3886/E210581V1</p>
       <button type="button" class="copy-btn" data-target="cite-210581">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Kimberly A. Rollings, Robert Melendez, Philippa J. Clarke, Clemens Noelke, Robert W. Ressler, Lindsay Gypin</td>
+  <td>Kimberly Rollings, Robert Melendez, Philippa Clarke, Clemens Noelke, Robert W. Ressler, Lindsay Gypin</td>
   <td>2015–2022</td>
   <td><ul class="plain"><li>Block Group 2010</li><li>Block Group 2020</li></ul></td>
   <td>openICPSR<br><span class="muted small">self-published</span></td>
@@ -792,16 +808,16 @@ footer p { margin: 0; }
   <td>ICPSR<br><span class="muted small">curated by ICPSR</span></td>
   <td>V3<br><time class="muted small" datetime="2025-11-19">2025-11-19</time></td>
 </tr>
-<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): traffic volume by census tract and zip code tabulation area, united states, 1963-2019 jessica m. finlay robert melendez michael esposito anam khan mao li iris gomez-lopez philippa clarke megan chenoweth census tract 2010 zcta 2019 icpsr 10.3886/icpsr38584.v2 38584">
+<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): traffic volume by census tract and zip code tabulation area, united states, 1963-2019 jessica m. finlay robert melendez michael esposito anam mashaal khan mao li iris n. gomez-lopez philippa clarke megan chenoweth census tract 2010 zcta 2019 icpsr 10.3886/icpsr38584.v2 38584">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38584.v2">National Neighborhood Data Archive (NaNDA): Traffic Volume by Census Tract and ZIP Code Tabulation Area, United States, 1963-2019</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38584.v2">10.3886/ICPSR38584.v2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Traffic Volume by Census Tract and ZIP Code Tabulation Area, United States, 1963-2019</span></summary>
-      <p id="cite-38584" class="citation">Finlay, Jessica M., Melendez, Robert, Esposito, Michael, Khan, Anam, Li, Mao, Gomez-Lopez, Iris, Clarke, Philippa, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): Traffic Volume by Census Tract and ZIP Code Tabulation Area, United States, 1963-2019. Inter-university Consortium for Political and Social Research [distributor], 2022-11-10. https://doi.org/10.3886/ICPSR38584.v2</p>
+      <p id="cite-38584" class="citation">Finlay, Jessica M., Melendez, Robert, Esposito, Michael, Khan, Anam Mashaal, Li, Mao, Gomez-Lopez, Iris N., Clarke, Philippa, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): Traffic Volume by Census Tract and ZIP Code Tabulation Area, United States, 1963-2019. Inter-university Consortium for Political and Social Research [distributor], 2022-11-10. https://doi.org/10.3886/ICPSR38584.v2</p>
       <button type="button" class="copy-btn" data-target="cite-38584">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Jessica M. Finlay, Robert Melendez, Michael Esposito, Anam Khan, Mao Li, Iris Gomez-Lopez, Philippa Clarke, Megan Chenoweth</td>
+  <td>Jessica M. Finlay, Robert Melendez, Michael Esposito, Anam Mashaal Khan, Mao Li, Iris N. Gomez-Lopez, Philippa Clarke, Megan Chenoweth</td>
   <td>1963–2019</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>ZCTA 2019</li></ul></td>
   <td>ICPSR<br><span class="muted small">curated by ICPSR</span></td>
@@ -837,16 +853,16 @@ footer p { margin: 0; }
   <td>ICPSR<br><span class="muted small">curated by ICPSR</span></td>
   <td>V1<br><time class="muted small" datetime="2022-12-12">2022-12-12</time></td>
 </tr>
-<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): voter registration, turnout, and partisanship by county, united states, 2004-2022 will clary iris n. gomez-lopez megan chenoweth lindsay gypin philippa clarke grace noppert mao li ken kollman  icpsr 10.3886/icpsr38506.v2 38506">
+<tr data-archive="ICPSR" data-search="national neighborhood data archive (nanda): voter registration, turnout, and partisanship by county, united states, 2004-2022 william milton clary ii iris n. gomez-lopez megan chenoweth lindsay gypin philippa clarke grace noppert mao li ken kollman  icpsr 10.3886/icpsr38506.v2 38506">
   <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38506.v2">National Neighborhood Data Archive (NaNDA): Voter Registration, Turnout, and Partisanship by County, United States, 2004-2022</a><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38506.v2">10.3886/ICPSR38506.v2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Voter Registration, Turnout, and Partisanship by County, United States, 2004-2022</span></summary>
-      <p id="cite-38506" class="citation">Clary, Will, Gomez-Lopez, Iris N., Chenoweth, Megan, Gypin, Lindsay, Clarke, Philippa, Noppert, Grace, Li, Mao, and Kollman, Ken. National Neighborhood Data Archive (NaNDA): Voter Registration, Turnout, and Partisanship by County, United States, 2004-2022. Inter-university Consortium for Political and Social Research [distributor], 2024-10-14. https://doi.org/10.3886/ICPSR38506.v2</p>
+      <p id="cite-38506" class="citation">Clary, William Milton, II, Gomez-Lopez, Iris N., Chenoweth, Megan, Gypin, Lindsay, Clarke, Philippa, Noppert, Grace, Li, Mao, and Kollman, Ken. National Neighborhood Data Archive (NaNDA): Voter Registration, Turnout, and Partisanship by County, United States, 2004-2022. Inter-university Consortium for Political and Social Research [distributor], 2024-10-14. https://doi.org/10.3886/ICPSR38506.v2</p>
       <button type="button" class="copy-btn" data-target="cite-38506">Copy citation</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </details>
   </td>
-  <td>Will Clary, Iris N. Gomez-Lopez, Megan Chenoweth, Lindsay Gypin, Philippa Clarke, Grace Noppert, Mao Li, Ken Kollman</td>
+  <td>William Milton Clary II, Iris N. Gomez-Lopez, Megan Chenoweth, Lindsay Gypin, Philippa Clarke, Grace Noppert, Mao Li, Ken Kollman</td>
   <td>2004–2022</td>
   <td><span class="muted">Not listed</span></td>
   <td>ICPSR<br><span class="muted small">curated by ICPSR</span></td>
