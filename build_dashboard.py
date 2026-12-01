@@ -40,6 +40,7 @@ import pandas as pd
 
 from build_history import apply_history_totals, build_history, preserved_downloads
 from generate_delta import first_both_sources_notice
+from page_parts import NAV_CSS, nav_html
 
 DATA_DIR = Path("data")
 OUTPUT_DIR = Path("docs")
@@ -607,6 +608,7 @@ header {{
 }}
 .updated {{ margin: 0; color: var(--muted); font-size: 0.9rem; }}
 .updated time {{ font-weight: 700; color: var(--text); }}
+{NAV_CSS}
 
 section {{
   background: var(--surface);
@@ -882,6 +884,7 @@ footer p {{ margin: 0; }}
     <div class="header-title">
       <h1>NaNDA Usage Dashboard</h1>
       <p class="tagline">The National Neighborhood Data Archive: monthly usage of our datasets at ICPSR.</p>
+      {nav_html("index.html")}
     </div>
     <p class="updated">Data through <time datetime="{latest_iso}">{latest_human}</time></p>
   </div>
