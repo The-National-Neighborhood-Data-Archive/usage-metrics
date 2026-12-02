@@ -33,9 +33,11 @@ study_id,area
 38585,48 states and DC
 38585,Alaska
 38585,Hawaii
+38585,Puerto Rico
 38586,48 states and DC
 38586,Alaska
 38586,Hawaii
+38586,Puerto Rico
 38597,48 states and DC
 38597,Alaska
 38597,Hawaii
@@ -187,8 +189,8 @@ study_id,area
 302937,Alaska
 302937,Hawaii
 302937,Puerto Rico
-302937,Other US territories
 305511,48 states and DC
 305511,Alaska
 305511,Hawaii
 305511,Puerto Rico
+305511,Other US territories
