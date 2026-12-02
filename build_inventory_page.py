@@ -7,7 +7,7 @@ and pushed here by its monthly workflow. This script never edits them.
 
 Outputs (both under docs/ so GitHub Pages serves them):
   docs/inventory.html                     the page: one row per published dataset, with a
-                                          search box (title, author, place, geography, year, or DOI) and a citation for
+                                          search box (title, author, place or state, geography, year, or DOI) and a citation for
                                           each dataset. The table is plain HTML, so it reads
                                           without JavaScript; the search and the copy buttons
                                           add to it.
@@ -36,6 +36,23 @@ DOWNLOAD_DIR_NAME = "inventory-data"
 TABLES = ("datasets", "authors", "geographies", "coverage")
 # Areas in coverage.csv, in display order (defined in nanda-inventory VOCABULARY.md).
 AREAS = ["48 states and DC", "Alaska", "Hawaii", "Puerto Rico", "Other US territories"]
+# Place names each area answers to in the search box, so "Colorado" finds every dataset that
+# covers the 48 states, and "Guam" finds every dataset that covers the other territories.
+AREA_PLACES = {
+    "48 states and DC": [
+        "Alabama", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware",
+        "District of Columbia", "Washington, DC", "Florida", "Georgia", "Idaho", "Illinois",
+        "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland",
+        "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana",
+        "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York",
+        "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania",
+        "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah",
+        "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming",
+    ],
+    "Other US territories": [
+        "US Virgin Islands", "Guam", "American Samoa", "Northern Mariana Islands",
+    ],
+}
 
 NANDA_PREFIX = "National Neighborhood Data Archive (NaNDA): "
 NANDA_HOMEPAGE = "https://nanda.isr.umich.edu/"
@@ -209,11 +226,12 @@ def row_html(r: dict) -> str:
     doi = r.get("doi", "")
     doi_html = f'<p class="small">DOI: <a href="{e(r.get("doi_url", ""))}">{e(doi)}</a></p>' if doi else ""
     start, end = r.get("years_start", ""), r.get("years_end", "")
-    # Coverage is searchable by each area name ("Alaska", "Puerto Rico", "territories") and
-    # by the shown text ("50 states").
+    # Coverage is searchable by each area name ("Alaska", "Puerto Rico", "territories"), by
+    # the shown text ("50 states"), and by each state or territory in an area ("Colorado").
+    places = " ".join(p for a in cov for p in AREA_PLACES.get(a, []))
     search_text = " ".join([r["title"], " ".join(r["authors"]), " ".join(r["geographies"]),
-                            " ".join(cov), coverage_text(cov), years_text(start, end), doi,
-                            r["study_id"]]).casefold()
+                            " ".join(cov), coverage_text(cov), places,
+                            years_text(start, end), doi, r["study_id"]]).casefold()
     span = (f' data-start="{e(start or end)}" data-end="{e(end or start)}"'
             if (start or end).isdigit() and (end or start).isdigit() else "")
     return f"""<tr data-search="{e(search_text)}"{span}>
@@ -286,7 +304,7 @@ def page_html(records: list[dict], built: str) -> str:
   <h2 id="datasets-heading">{n} published datasets</h2>
   <div class="filter-row">
     <label for="inv-search">Search</label>
-    <input type="search" id="inv-search" placeholder="Title, author, place, geography, year, or DOI" aria-describedby="inv-count">
+    <input type="search" id="inv-search" placeholder="Title, author, state, geography, year, or DOI" aria-describedby="inv-count">
     <p class="filter-count" id="inv-count" aria-live="polite">Showing all {n} datasets</p>
   </div>
   <div class="table-scroll">
