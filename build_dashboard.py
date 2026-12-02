@@ -477,6 +477,20 @@ def main() -> None:
   Earlier version and Current deposit columns of the self-published and unpublished tables.</p>
 </aside>""" + revision_notice
 
+    # Unpublished datasets rarely gain downloads, so a jump in that table the
+    # month the second source first appears needs its own one-line explanation.
+    if both_sources_text:
+        unpublished_change_note = (
+            '\n  <p class="definition" id="unpublished-change-note"><strong>Why these went up:</strong> '
+            "The increases in this table this month come from ICPSR&#x27;s self-deposit system, "
+            "which the dashboard counts for the first time. They are downloads ICPSR had already "
+            "recorded, not new downloads this month.</p>"
+        )
+        unpublished_describedby = "unpublished-def unpublished-sources-note unpublished-change-note"
+    else:
+        unpublished_change_note = ""
+        unpublished_describedby = "unpublished-def unpublished-sources-note"
+
     history_start = f", which begins in {fmt_human_month(ts_labels[0])}" if ts_labels else ""
     methodology_text = (
         "Numbers are pulled monthly from ICPSR's PCMS APIs (curated datasets) and, for "
@@ -1012,14 +1026,14 @@ footer p {{ margin: 0; }}
   <details class="section-accordion">
   <summary><h2 id="unpublished-heading">Unpublished NaNDA datasets ({unpublished_count})</h2></summary>
   <p class="definition" id="unpublished-def"><strong>Unpublished:</strong> {html.escape(unpublished_def)}</p>
-  <p class="definition" id="unpublished-sources-note"><strong>Two sources:</strong> {html.escape(sources_note)}</p>
+  <p class="definition" id="unpublished-sources-note"><strong>Two sources:</strong> {html.escape(sources_note)}</p>{unpublished_change_note}
   <div class="filter-row">
     <label for="filter-unpublished">Filter</label>
     <input type="search" id="filter-unpublished" data-target="unpublished-table" data-count="filter-unpublished-count" placeholder="Search by title or study ID" autocomplete="off" aria-describedby="unpublished-def filter-unpublished-count">
     <p class="filter-count" id="filter-unpublished-count" aria-live="polite" aria-atomic="true">Showing {unpublished_count} of {unpublished_count} unpublished studies</p>
   </div>
   <div class="table-scroll">
-  <table id="unpublished-table" class="studies-table six-col" aria-describedby="unpublished-def unpublished-sources-note">
+  <table id="unpublished-table" class="studies-table six-col" aria-describedby="{unpublished_describedby}">
     <caption class="visually-hidden">Unpublished NaNDA datasets, sortable by column.</caption>
     <colgroup>
       <col>
