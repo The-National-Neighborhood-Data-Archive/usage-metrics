@@ -621,13 +621,14 @@ footer p { margin: 0; }
   <summary><h2 id="unpublished-heading">Unpublished NaNDA datasets (55)</h2></summary>
   <p class="definition" id="unpublished-def"><strong>Unpublished:</strong> Datasets in NaNDA&#x27;s inventory marked status=unpublished: openICPSR deposits that are not part of the current published release set (typically older or superseded versions). Usage reporting matches self-published: total downloads and total project-page views only, no per-month breakdown.</p>
   <p class="definition" id="unpublished-sources-note"><strong>Two sources:</strong> Total downloads add two numbers: downloads of the earlier version on openICPSR, and downloads of the current deposit in ICPSR&#x27;s self-deposit system. A small number of downloads may be counted in both.</p>
+  <p class="definition" id="unpublished-change-note"><strong>Why these went up:</strong> The increases in this table this month come from ICPSR&#x27;s self-deposit system, which the dashboard counts for the first time. They are downloads ICPSR had already recorded, not new downloads this month.</p>
   <div class="filter-row">
     <label for="filter-unpublished">Filter</label>
     <input type="search" id="filter-unpublished" data-target="unpublished-table" data-count="filter-unpublished-count" placeholder="Search by title or study ID" autocomplete="off" aria-describedby="unpublished-def filter-unpublished-count">
     <p class="filter-count" id="filter-unpublished-count" aria-live="polite" aria-atomic="true">Showing 55 of 55 unpublished studies</p>
   </div>
   <div class="table-scroll">
-  <table id="unpublished-table" class="studies-table six-col" aria-describedby="unpublished-def unpublished-sources-note">
+  <table id="unpublished-table" class="studies-table six-col" aria-describedby="unpublished-def unpublished-sources-note unpublished-change-note">
     <caption class="visually-hidden">Unpublished NaNDA datasets, sortable by column.</caption>
     <colgroup>
       <col>
