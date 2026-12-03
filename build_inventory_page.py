@@ -88,6 +88,21 @@ def coverage_text(areas: list[str]) -> str:
     """'50 states and DC, Puerto Rico, other US territories': the areas, with the 48 states,
     Alaska, and Hawaii folded into "50 states and DC" when all three are there."""
     have = [a for a in AREAS if a in areas]
+    # A dataset that covers only some states lists each one (nanda-inventory metadata_file.py):
+    # shown as a count, '37 states and DC', with every name searchable.
+    named = [a for a in areas if a not in AREAS]
+    if named and "48 states and DC" not in areas:
+        states = [a for a in named if a != "District of Columbia"] + \
+            [a for a in ("Alaska", "Hawaii") if a in areas]
+        n = len(states)
+        text = f"{n} state{'s' if n != 1 else ''}"
+        if "District of Columbia" in named:
+            text += " and DC" if n else ""
+            text = text if n else "DC"
+        parts = [text]
+        parts += [a if a == "Puerto Rico" else "other US territories"
+                  for a in have if a in ("Puerto Rico", "Other US territories")]
+        return ", ".join(parts)
     if not have:
         return ""
     parts = []
