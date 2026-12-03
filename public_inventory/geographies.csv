@@ -142,3 +142,5 @@ study_id,geography,vintage,unique_id
 305511,ZCTA,2020,zcta20
 322836,Census Tract,2020,tract_fips20
 322836,Census Tract,2022,tract_fips22
+322836,Transit System,,
+322836,City,,
