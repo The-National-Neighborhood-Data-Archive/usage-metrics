@@ -54,8 +54,8 @@ jobs:
 
     - name: Commit dashboard
       run: |
-        git config --local user.email "github-actions[bot]@users.noreply.github.com"
-        git config --local user.name "github-actions[bot]"
+        git config --local user.email "38187442+lagypin@users.noreply.github.com"
+        git config --local user.name "Lindsay Gypin"
         git add docs/index.html docs/inventory.html docs/variables.html docs/inventory-data/
         git diff --quiet && git diff --staged --quiet || git commit -m "Rebuild dashboard and inventory page $(date +'%Y-%m-%d')"
         git pull --rebase origin "${GITHUB_REF_NAME}"
