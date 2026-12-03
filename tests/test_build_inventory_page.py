@@ -89,6 +89,14 @@ def test_coverage_text_folds_fifty_states():
     assert bip.coverage_text([]) == ""
 
 
+def test_coverage_text_counts_named_states():
+    assert bip.coverage_text(["Alaska", "Arizona", "District of Columbia", "Hawaii",
+                              "Michigan"]) == "4 states and DC"
+    assert bip.coverage_text(["Michigan"]) == "1 state"
+    assert bip.coverage_text(["District of Columbia"]) == "DC"
+    assert bip.coverage_text(["Michigan", "Puerto Rico"]) == "1 state, Puerto Rico"
+
+
 def test_coverage_shown_and_searchable(tmp_path):
     out = tmp_path / "docs"
     bip.build(make_input(tmp_path), out, built="2026-12-01")
