@@ -125,3 +125,15 @@ def test_load_without_coverage_file(tmp_path):
     src = make_input(tmp_path)
     (src / "coverage.csv").unlink()
     assert all(r["areas"] == [] for r in bip.load(src))
+
+
+def test_partial_coverage_reaches_the_page(tmp_path):
+    src = make_input(tmp_path)
+    write(src / "coverage.csv", [
+        {"study_id": "1", "area": "Alaska"},
+        {"study_id": "1", "area": "Colorado"},
+        {"study_id": "1", "area": "District of Columbia"},
+    ])
+    rec = next(r for r in bip.load(src) if r["study_id"] == "1")
+    assert rec["areas"] == ["Alaska", "Colorado", "District of Columbia"]
+    assert "2 states and DC" in bip.row_html(rec)

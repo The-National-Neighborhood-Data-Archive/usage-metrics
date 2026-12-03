@@ -141,7 +141,9 @@ def load(input_dir: Path) -> list[dict]:
             "authors": [n for _, n in sorted(authors_by_id.get(sid, []))],
             "geographies": geography_text(geos_by_id.get(sid, [])),
             "geo_levels": {g["geography"] for g in geos_by_id.get(sid, []) if g["geography"]},
-            "areas": [a for a in AREAS if a in areas_by_id.get(sid, [])],
+            # The five areas in display order, then any state names (partial coverage).
+            "areas": [a for a in AREAS if a in areas_by_id.get(sid, [])]
+                     + [a for a in areas_by_id.get(sid, []) if a not in AREAS],
         })
     return sorted(records, key=lambda r: sort_key(r["title"]))
 
