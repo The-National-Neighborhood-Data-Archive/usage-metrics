@@ -87,3 +87,28 @@ def test_row_order_and_count_unchanged():
     out = bd.apply_inventory_details(SNAPSHOT, INVENTORY)
     assert list(out["study_id"]) == [1, 2, 3]
     assert len(out) == 3
+
+
+def test_load_current_returns_none_without_a_snapshot(tmp_path):
+    assert bd.load_current(tmp_path, tmp_path / "inventory.csv") is None
+
+
+def test_load_current_reads_snapshot_and_inventory(tmp_path):
+    data = tmp_path / "data"
+    data.mkdir()
+    SNAPSHOT.to_csv(data / "nanda_usage_stats_latest.csv", index=False)
+    inv = tmp_path / "inventory.csv"
+    INVENTORY.to_csv(inv, index=False)
+    out = bd.load_current(data, inv).set_index("study_id")
+    assert out.loc[1, "total_downloads"] == 10
+    assert out.loc[1, "dataset_title"] == "New title one"
+    assert out.loc[2, "archive"] == "openICPSR"
+
+
+def test_study_rows_carry_an_id():
+    row = {"study_id": 38528, "title": "T", "doi": "", "url": "", "version": "", "archive": "ICPSR",
+           "pub_status": "published", "total": 5, "delta": None, "users": None, "pubs": None,
+           "views": None, "earlier": None, "current": None}
+    assert 'id="study-38528"' in bd.study_row_html(row, curated=True)
+    assert 'id="study-38528"' in bd.study_row_html(row, curated=False)
+    assert 'data-study-id="38528"' in bd.study_row_html(row, curated=True)

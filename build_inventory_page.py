@@ -1,18 +1,27 @@
 """
 Build the public NaNDA inventory page, docs/inventory.html, from public_inventory/.
 
-public_inventory/ holds tidy CSVs joined on study_id (datasets, authors, geographies, coverage).
-They are written by nanda-inventory's export_public_inventory.py from its database/ tables
-and pushed here by its monthly workflow. This script never edits them.
+public_inventory/ holds tidy CSVs joined on study_id (datasets, authors, geographies, coverage,
+topics). They are written by nanda-inventory's export_public_inventory.py from its database/
+tables and pushed here by its publish run. This script never edits them.
 
-Outputs (both under docs/ so GitHub Pages serves them):
-  docs/inventory.html                     the page: one row per published dataset, with a
-                                          search box (title, author, place or state, geography, year, or DOI) and a citation for
-                                          each dataset. The table is plain HTML, so it reads
-                                          without JavaScript; the search and the copy buttons
-                                          add to it.
-  docs/inventory-data/{datasets,authors,geographies,coverage}.csv
-                                          copies of the four CSVs, for download
+Outputs (all under docs/ so GitHub Pages serves them):
+  docs/inventory.html                     the page: one row per published dataset, with its
+                                          one-line description, topics, and all-time download
+                                          total, a row of topic filter buttons, a search box
+                                          (title, description, topic, author, place or state,
+                                          geography, year, or DOI) and a citation for each
+                                          dataset. The table is plain HTML, so it reads without
+                                          JavaScript; the topic buttons, the search and the copy
+                                          buttons add to it.
+  docs/inventory-data/{datasets,authors,geographies,coverage,topics}.csv
+                                          copies of the five CSVs, for download
+  docs/inventory-data/nanda-dataset-inventory.xlsx
+                                          the same five tables as one workbook, for forwarding
+
+The Downloads column comes from build_dashboard.load_current(), so it shows the same figure
+as the usage dashboard's table for each study and links to that row. Without a snapshot in
+data/ the column reads "Not available" and the build still succeeds.
 
 main() also runs build_variables_page.py, which writes docs/variables.html (the variable
 search) and copies variables.csv and variable_files.csv to docs/inventory-data/.
@@ -24,6 +33,7 @@ from __future__ import annotations
 
 import csv
 import html
+import json
 import shutil
 from datetime import date
 from pathlib import Path
@@ -33,7 +43,30 @@ from page_parts import NAV_CSS, STATS_CSS, geo_levels_text, nav_html, stats_html
 INPUT_DIR = Path("public_inventory")
 OUTPUT_DIR = Path("docs")
 DOWNLOAD_DIR_NAME = "inventory-data"
-TABLES = ("datasets", "authors", "geographies", "coverage")
+WORKBOOK_NAME = "nanda-dataset-inventory.xlsx"
+TABLES = ("datasets", "authors", "geographies", "coverage", "topics")
+# Header of each tidy CSV, used when an older export lacks the file (topics arrived 2026-12).
+TABLE_HEADERS = {
+    "datasets": ["study_id", "title", "description", "publication_route", "archive", "version",
+                 "version_date", "doi", "doi_url", "landing_url", "years_start", "years_end", "citation"],
+    "authors": ["study_id", "author_order", "author"],
+    "geographies": ["study_id", "geography", "vintage", "unique_id"],
+    "coverage": ["study_id", "area"],
+    "topics": ["study_id", "topic"],
+}
+DATA_DIR = Path("data")
+INVENTORY_CSV = Path("inventory.csv")
+# The 20 approved NaNDA topics (nanda-inventory data/topics.csv, approved 2026-12-01). Used only
+# to report which approved topics got no filter button; the buttons themselves come from
+# topics.csv, so a topic no listed dataset carries never shows a dead control.
+APPROVED_TOPICS = [
+    "Arts and Entertainment", "COVID-19", "Community and Civic Life", "Crime and Public Safety",
+    "Education and Job Training", "Food Access", "Health Care", "Housing and Mortgages",
+    "Income and Poverty", "Internet and Broadband", "Jobs and Workers", "Land Cover and Urbanicity",
+    "Parks and Recreation", "Pollution", "Population and Demographics", "Social Services",
+    "Stores and Services", "Transportation and Walkability", "Voting and Elections",
+    "Weather and Climate",
+]
 # Areas in coverage.csv, in display order (defined in nanda-inventory VOCABULARY.md).
 AREAS = ["48 states and DC", "Alaska", "Hawaii", "Puerto Rico", "Other US territories"]
 # Place names each area answers to in the search box, so "Colorado" finds every dataset that
@@ -122,6 +155,8 @@ def load(input_dir: Path) -> list[dict]:
     geos = read_csv(input_dir / "geographies.csv")
     cov_path = input_dir / "coverage.csv"
     coverage = read_csv(cov_path) if cov_path.exists() else []
+    topics_path = input_dir / "topics.csv"
+    topics = read_csv(topics_path) if topics_path.exists() else []
 
     authors_by_id: dict[str, list[tuple[int, str]]] = {}
     for a in authors:
@@ -132,6 +167,10 @@ def load(input_dir: Path) -> list[dict]:
     areas_by_id: dict[str, list[str]] = {}
     for c in coverage:
         areas_by_id.setdefault(c["study_id"], []).append(c["area"])
+    topics_by_id: dict[str, list[str]] = {}
+    for t in topics:
+        if t["topic"] and t["topic"] not in topics_by_id.setdefault(t["study_id"], []):
+            topics_by_id[t["study_id"]].append(t["topic"])
 
     records = []
     for d in datasets:
@@ -144,8 +183,27 @@ def load(input_dir: Path) -> list[dict]:
             # The five areas in display order, then any state names (partial coverage).
             "areas": [a for a in AREAS if a in areas_by_id.get(sid, [])]
                      + [a for a in areas_by_id.get(sid, []) if a not in AREAS],
+            # In file order: nanda-inventory lists a dataset's main topic first.
+            "topics": topics_by_id.get(sid, []),
+            "description": (d.get("description") or "").strip(),
         })
     return sorted(records, key=lambda r: sort_key(r["title"]))
+
+
+def topics_in_use(records: list[dict]) -> list[str]:
+    """The topics tagged on at least one listed dataset, alphabetical: the filter buttons."""
+    return sorted({t for r in records for t in r.get("topics", [])})
+
+
+def load_downloads(data_dir: Path = DATA_DIR, inventory_csv: Path = INVENTORY_CSV) -> dict[str, int] | None:
+    """study_id -> all-time download total, the same figure the usage dashboard shows, from
+    build_dashboard.load_current(). None when data_dir has no latest snapshot."""
+    import build_dashboard
+    current = build_dashboard.load_current(data_dir, inventory_csv)
+    if current is None:
+        return None
+    totals = current["total_downloads"].fillna(0).astype(int)
+    return {str(int(sid)): int(n) for sid, n in zip(current["study_id"], totals)}
 
 
 STYLE = """:root {
@@ -189,6 +247,15 @@ section h2 { margin: 0 0 1rem; font-size: 1.15rem; }
 .filter-row select { padding: 0.45rem 0.6rem; font: inherit; border: 1px solid var(--border);
   border-radius: 4px; color: var(--text); background: #fff; }
 .filter-count { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.topic-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.topic-filter .topic-label { font-weight: 700; align-self: center; margin-right: 0.25rem; }
+.topic-btn { font: inherit; font-size: 0.9rem; padding: 0.35rem 0.8rem; border: 2px solid var(--nanda-blue-dark);
+  border-radius: 999px; background: #fff; color: var(--nanda-blue-dark); cursor: pointer; line-height: 1.2; }
+.topic-btn:hover { background: var(--row-hover); }
+.topic-btn[aria-pressed="true"] { background: var(--nanda-blue-dark); color: #fff; }
+.description { margin: 0.3rem 0 0; font-weight: 400; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+th.num { text-align: right; }
 .table-scroll { overflow-x: auto; }
 table { width: 100%; min-width: 960px; border-collapse: collapse; }
 th, td { text-align: left; padding: 0.65rem 0.85rem; border-bottom: 1px solid #e6e8eb; vertical-align: top; }
@@ -224,12 +291,28 @@ footer p { margin: 0; }
 """ + NAV_CSS + STATS_CSS
 
 
-def row_html(r: dict) -> str:
+def downloads_cell(sid: str, title: str, downloads: dict[str, int] | None) -> str:
+    """The all-time total from the dashboard, linked to the study's row there. "Not available"
+    when there is no snapshot, or when the snapshot has no row for the study yet (a dataset
+    published after the last scrape). The link's name carries the dataset title for screen
+    readers, so a list of links is not forty bare numbers."""
+    if downloads is None or sid not in downloads:
+        return '<td class="num"><span class="muted">Not available</span></td>'
+    return (f'<td class="num"><a href="index.html#study-{html.escape(sid)}">{downloads[sid]:,}'
+            f'<span class="visually-hidden"> downloads, see the usage dashboard row for '
+            f'{html.escape(title.removeprefix(NANDA_PREFIX))}</span></a></td>')
+
+
+def row_html(r: dict, downloads: dict[str, int] | None = None) -> str:
     e = html.escape
     sid = e(r["study_id"])
     link = r.get("doi_url") or r.get("landing_url") or ""
     title = e(r["title"])
     title_html = f'<a href="{e(link)}">{title}</a>' if link else title
+    description = r.get("description", "")
+    desc_html = f'\n    <p class="description">{e(description)}</p>' if description else ""
+    topics = r.get("topics", [])
+    topics_html = e(", ".join(topics)) or '<span class="muted">None</span>'
     authors = e(", ".join(r["authors"])) or '<span class="muted">Not listed</span>'
     geos = "".join(f"<li>{e(g)}</li>" for g in r["geographies"])
     geos_html = f'<ul class="plain">{geos}</ul>' if geos else '<span class="muted">Not listed</span>'
@@ -246,13 +329,13 @@ def row_html(r: dict) -> str:
     # Coverage is searchable by each area name ("Alaska", "Puerto Rico", "territories"), by
     # the shown text ("50 states"), and by each state or territory in an area ("Colorado").
     places = " ".join(p for a in cov for p in AREA_PLACES.get(a, []))
-    search_text = " ".join([r["title"], " ".join(r["authors"]), " ".join(r["geographies"]),
-                            " ".join(cov), coverage_text(cov), places,
+    search_text = " ".join([r["title"], description, " ".join(topics), " ".join(r["authors"]),
+                            " ".join(r["geographies"]), " ".join(cov), coverage_text(cov), places,
                             years_text(start, end), doi, r["study_id"]]).casefold()
     span = (f' data-start="{e(start or end)}" data-end="{e(end or start)}"'
             if (start or end).isdigit() and (end or start).isdigit() else "")
-    return f"""<tr data-search="{e(search_text)}"{span}>
-  <td class="title-cell">{title_html}{doi_html}
+    return f"""<tr data-search="{e(search_text)}" data-topics="{e("|".join(topics))}"{span}>
+  <td class="title-cell">{title_html}{desc_html}{doi_html}
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> {title}</span></summary>
       <p id="cite-{sid}" class="citation">{e(r.get("citation", ""))}</p>
@@ -264,6 +347,8 @@ def row_html(r: dict) -> str:
   <td>{years}</td>
   <td>{geos_html}</td>
   <td>{cov_html}</td>
+  <td>{topics_html}</td>
+  {downloads_cell(r["study_id"], r["title"], downloads)}
   <td>{version}{vdate_html}</td>
 </tr>"""
 
@@ -281,13 +366,16 @@ def summary_tiles(records: list[dict]) -> list[tuple[str, str, str]]:
     ]
 
 
-def page_html(records: list[dict], built: str) -> str:
+def page_html(records: list[dict], built: str, downloads: dict[str, int] | None = None) -> str:
     e = html.escape
-    rows = "\n".join(row_html(r) for r in records)
+    rows = "\n".join(row_html(r, downloads) for r in records)
     n = len(records)
     stats = stats_html(summary_tiles(records))
-    downloads = "".join(
+    files = (f'<li><a href="{DOWNLOAD_DIR_NAME}/{WORKBOOK_NAME}" download>{WORKBOOK_NAME}</a>'
+             ' (one Excel workbook, for forwarding)</li>')
+    csv_files = "".join(
         f'<li><a href="{DOWNLOAD_DIR_NAME}/{t}.csv" download>{t}.csv</a></li>' for t in TABLES)
+    topics_json = json.dumps(topics_in_use(records))
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -319,15 +407,16 @@ def page_html(records: list[dict], built: str) -> str:
 {stats}
 <section aria-labelledby="datasets-heading">
   <h2 id="datasets-heading">{n} published datasets</h2>
+  <div class="topic-filter" id="topic-filter" role="group" aria-label="Filter by topic"></div>
   <div class="filter-row">
     <label for="inv-search">Search</label>
-    <input type="search" id="inv-search" placeholder="Title, author, state, geography, year, or DOI" aria-describedby="inv-count">
+    <input type="search" id="inv-search" placeholder="Title, topic, author, state, geography, year, or DOI" aria-describedby="inv-count">
     <p class="filter-count" id="inv-count" aria-live="polite">Showing all {n} datasets</p>
   </div>
   <div class="table-scroll">
     <table>
       <caption class="visually-hidden">Published NaNDA datasets, sorted by title</caption>
-      <colgroup><col class="col-title"><col><col><col><col><col></colgroup>
+      <colgroup><col class="col-title"><col><col><col><col><col><col><col></colgroup>
       <thead>
         <tr>
           <th scope="col">Dataset</th>
@@ -335,6 +424,8 @@ def page_html(records: list[dict], built: str) -> str:
           <th scope="col">Years</th>
           <th scope="col">Geographies</th>
           <th scope="col">Coverage</th>
+          <th scope="col">Topics</th>
+          <th scope="col" class="num">Downloads</th>
           <th scope="col">Version</th>
         </tr>
       </thead>
@@ -343,12 +434,14 @@ def page_html(records: list[dict], built: str) -> str:
       </tbody>
     </table>
   </div>
+  <p class="muted small">Downloads are all-time totals as counted by the usage dashboard; see its <a href="index.html#methodology-heading">How this is calculated</a> section.</p>
 </section>
 
 <section aria-labelledby="download-heading">
   <h2 id="download-heading">Download the inventory</h2>
-  <p>Four CSV files, joined on <code>study_id</code>, with one value per cell:</p>
-  <ul>{downloads}</ul>
+  <ul>{files}</ul>
+  <p>Five CSV files, joined on <code>study_id</code>, with one value per cell:</p>
+  <ul>{csv_files}</ul>
   <p class="muted small">ICPSR datasets are curated by ICPSR. openICPSR datasets are self-published by NaNDA through ICPSR's self-deposit system.</p>
 </section>
 </main>
@@ -368,6 +461,34 @@ def page_html(records: list[dict], built: str) -> str:
   const count = document.getElementById("inv-count");
   const rows = Array.from(document.querySelectorAll("tbody tr"));
   const total = rows.length;
+  // Topics tagged on at least one listed dataset, alphabetical. All comes first; the
+  // buttons are made here so a page without JavaScript shows no dead controls.
+  const topics = {topics_json};
+  const group = document.getElementById("topic-filter");
+  let topic = "";
+  const buttons = [];
+  function makeButton(label, value) {{
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "topic-btn";
+    b.textContent = label;
+    b.dataset.topic = value;
+    b.setAttribute("aria-pressed", value === topic ? "true" : "false");
+    b.addEventListener("click", function () {{
+      topic = value;   // pressing the pressed topic again leaves it pressed; All is the way back
+      buttons.forEach(function (x) {{ x.setAttribute("aria-pressed", x.dataset.topic === topic ? "true" : "false"); }});
+      apply();
+    }});
+    group.appendChild(b);
+    buttons.push(b);
+  }}
+  const label = document.createElement("span");
+  label.className = "topic-label";
+  label.textContent = "Topic";
+  label.setAttribute("aria-hidden", "true");   // the group's name already says it
+  group.appendChild(label);
+  makeButton("All", "");
+  topics.forEach(function (t) {{ makeButton(t, t); }});
   function apply() {{
     const q = search.value.trim().toLowerCase();
     // A four-digit year also finds datasets whose years cover it (2015 finds 2010-2020).
@@ -376,7 +497,8 @@ def page_html(records: list[dict], built: str) -> str:
     rows.forEach(function (r) {{
       const covers = year !== null && r.dataset.start &&
         Number(r.dataset.start) <= year && year <= Number(r.dataset.end);
-      const ok = !q || covers || r.dataset.search.includes(q);
+      const inTopic = !topic || r.dataset.topics.split("|").includes(topic);
+      const ok = inTopic && (!q || covers || r.dataset.search.includes(q));
       r.classList.toggle("row-hidden", !ok);
       if (ok) shown++;
     }});
@@ -401,23 +523,88 @@ def page_html(records: list[dict], built: str) -> str:
 """
 
 
-def build(input_dir: Path = INPUT_DIR, output_dir: Path = OUTPUT_DIR, built: str | None = None) -> int:
+WORKBOOK_COLUMNS = ["Study ID", "Title", "Description", "Topics", "Authors", "Years", "Geographies",
+                    "Coverage", "Version", "Version date", "DOI", "DOI URL", "Landing URL",
+                    "Downloads", "Citation"]
+WORKBOOK_WIDTHS = {"Title": 60, "Description": 60, "Citation": 60, "Authors": 35, "Topics": 35,
+                   "Geographies": 35, "Coverage": 35, "DOI URL": 35, "Landing URL": 35}
+
+
+def write_workbook(records: list[dict], input_dir: Path, path: Path,
+                   downloads: dict[str, int] | None) -> None:
+    """One workbook: a Datasets sheet (one row per dataset, the page's text) and the tidy
+    authors, geographies, coverage, and topics tables as their own sheets. Variables are
+    left out; they have their own CSVs and the variable search."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Font
+    from openpyxl.utils import get_column_letter
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Datasets"
+    ws.append(WORKBOOK_COLUMNS)
+    for r in records:
+        sid = r["study_id"]
+        ws.append([
+            sid, r["title"], r.get("description", ""), ", ".join(r.get("topics", [])),
+            ", ".join(r["authors"]), years_text(r.get("years_start", ""), r.get("years_end", "")),
+            ", ".join(r["geographies"]), coverage_text(r.get("areas", [])), r.get("version", ""),
+            r.get("version_date", ""), r.get("doi", ""), r.get("doi_url", ""), r.get("landing_url", ""),
+            downloads.get(sid) if downloads else None, r.get("citation", ""),
+        ])
+    for sheet, name in (("Authors", "authors"), ("Geographies", "geographies"),
+                        ("Coverage", "coverage"), ("Topics", "topics")):
+        w = wb.create_sheet(sheet)
+        path_csv = input_dir / f"{name}.csv"
+        if not path_csv.exists():
+            w.append(TABLE_HEADERS[name])
+            continue
+        with open(path_csv, newline="", encoding="utf-8") as f:
+            for row in csv.reader(f):
+                w.append(row)
+    for w in wb.worksheets:
+        w.freeze_panes = "A2"
+        for cell in w[1]:
+            cell.font = Font(bold=True)
+        for i, cell in enumerate(w[1], start=1):
+            w.column_dimensions[get_column_letter(i)].width = WORKBOOK_WIDTHS.get(cell.value, 14)
+    wb.save(path)
+
+
+def build(input_dir: Path = INPUT_DIR, output_dir: Path = OUTPUT_DIR, built: str | None = None,
+          downloads: dict[str, int] | None = None) -> int:
     records = load(input_dir)
     if not records:
         raise SystemExit("public_inventory/datasets.csv has no rows; refusing to write an empty page.")
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "inventory.html").write_text(
-        page_html(records, built or date.today().isoformat()), encoding="utf-8")
+        page_html(records, built or date.today().isoformat(), downloads), encoding="utf-8")
     dl = output_dir / DOWNLOAD_DIR_NAME
     dl.mkdir(exist_ok=True)
     for t in TABLES:
-        shutil.copyfile(input_dir / f"{t}.csv", dl / f"{t}.csv")
+        src = input_dir / f"{t}.csv"
+        if src.exists():
+            shutil.copyfile(src, dl / f"{t}.csv")
+        else:
+            # An export from before the topics table: the copy is the header alone.
+            (dl / f"{t}.csv").write_text(",".join(TABLE_HEADERS[t]) + "\n", encoding="utf-8")
+    write_workbook(records, input_dir, dl / WORKBOOK_NAME, downloads)
+    used = topics_in_use(records)
+    unused = [t for t in APPROVED_TOPICS if t not in used]
+    if unused:
+        print(f"  Topics with no button (no listed dataset carries them): {', '.join(unused)}")
+    unknown = [t for t in used if t not in APPROVED_TOPICS]
+    if unknown:
+        print(f"  Topics in topics.csv that are not in the approved list: {', '.join(unknown)}")
     return len(records)
 
 
 def main() -> None:
     import build_variables_page
-    n = build()
+    downloads = load_downloads()
+    if downloads is None:
+        print("No data/nanda_usage_stats_latest.csv; the Downloads column reads Not available.")
+    n = build(downloads=downloads)
     print(f"Wrote {OUTPUT_DIR / 'inventory.html'} with {n} datasets")
     nv = build_variables_page.build()
     print("No public_inventory/variables.csv; variables page skipped." if nv is None

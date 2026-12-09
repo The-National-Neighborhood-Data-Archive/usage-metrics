@@ -33,12 +33,12 @@ TABLES = ("variables", "variable_files")
 HIDDEN_ROLES = ("geography id", "time")
 
 # Why a published dataset has no variables here, by study_id. Any other dataset without
-# variables is listed as not having its dictionary on file yet.
+# variables is listed as not having its dictionary on file yet. (The alternate deposits of
+# Land Cover and Hospitals, 220701 and 222901, left the public list on 2026-12-09, so they
+# no longer need a reason here.)
 NO_VARIABLES_REASON = {
     "120088": "Code only, with no data file.",
     "141121": "Made by colleagues outside NaNDA and cross-listed here. It has no data dictionary.",
-    "220701": "A second copy of the ICPSR Land Cover dataset (study 38598). Its variables are listed there.",
-    "222901": "A second copy of the ICPSR Hospitals dataset (study 39378). Its variables are listed there.",
 }
 NOT_ON_FILE = "Its data dictionary isn't on file yet."
 
