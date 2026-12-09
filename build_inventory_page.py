@@ -191,8 +191,9 @@ def load(input_dir: Path) -> list[dict]:
 
 
 def topics_in_use(records: list[dict]) -> list[str]:
-    """The topics tagged on at least one listed dataset, alphabetical: the filter buttons."""
-    return sorted({t for r in records for t in r.get("topics", [])})
+    """The topics tagged on at least one listed dataset, alphabetical ignoring case (so
+    Community and Civic Life comes before COVID-19, as on the NaNDA website): the buttons."""
+    return sorted({t for r in records for t in r.get("topics", [])}, key=str.casefold)
 
 
 def load_downloads(data_dir: Path = DATA_DIR, inventory_csv: Path = INVENTORY_CSV) -> dict[str, int] | None:
@@ -303,6 +304,15 @@ def downloads_cell(sid: str, title: str, downloads: dict[str, int] | None) -> st
             f'{html.escape(title.removeprefix(NANDA_PREFIX))}</span></a></td>')
 
 
+QUOTES = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"'})
+
+
+def plain_quotes(text: str) -> str:
+    """Curly quotes (which website descriptions keep) folded to straight ones, so a typed
+    "veteran's" finds "veteran\u2019s". The page script does the same to the query."""
+    return text.translate(QUOTES)
+
+
 def row_html(r: dict, downloads: dict[str, int] | None = None) -> str:
     e = html.escape
     sid = e(r["study_id"])
@@ -332,6 +342,7 @@ def row_html(r: dict, downloads: dict[str, int] | None = None) -> str:
     search_text = " ".join([r["title"], description, " ".join(topics), " ".join(r["authors"]),
                             " ".join(r["geographies"]), " ".join(cov), coverage_text(cov), places,
                             years_text(start, end), doi, r["study_id"]]).casefold()
+    search_text = plain_quotes(search_text)
     span = (f' data-start="{e(start or end)}" data-end="{e(end or start)}"'
             if (start or end).isdigit() and (end or start).isdigit() else "")
     return f"""<tr data-search="{e(search_text)}" data-topics="{e("|".join(topics))}"{span}>
@@ -375,7 +386,7 @@ def page_html(records: list[dict], built: str, downloads: dict[str, int] | None 
              ' (one Excel workbook, for forwarding)</li>')
     csv_files = "".join(
         f'<li><a href="{DOWNLOAD_DIR_NAME}/{t}.csv" download>{t}.csv</a></li>' for t in TABLES)
-    topics_json = json.dumps(topics_in_use(records))
+    topics_json = json.dumps(topics_in_use(records)).replace("</", "<\\/")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -490,7 +501,7 @@ def page_html(records: list[dict], built: str, downloads: dict[str, int] | None 
   makeButton("All", "");
   topics.forEach(function (t) {{ makeButton(t, t); }});
   function apply() {{
-    const q = search.value.trim().toLowerCase();
+    const q = search.value.trim().toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
     // A four-digit year also finds datasets whose years cover it (2015 finds 2010-2020).
     const year = /^\\d{{4}}$/.test(q) ? Number(q) : null;
     let shown = 0;
@@ -530,28 +541,43 @@ WORKBOOK_WIDTHS = {"Title": 60, "Description": 60, "Citation": 60, "Authors": 35
                    "Geographies": 35, "Coverage": 35, "DOI URL": 35, "Landing URL": 35}
 
 
+def cell_value(text: str):
+    """A CSV string as a workbook cell: whole numbers (study IDs, author order, vintages) as
+    int so Excel sorts them as numbers; a string that starts with "=" kept as text, not a
+    formula."""
+    if text.isdigit():
+        return int(text)
+    return "'" + text if text.startswith("=") else text
+
+
 def write_workbook(records: list[dict], input_dir: Path, path: Path,
-                   downloads: dict[str, int] | None) -> None:
+                   downloads: dict[str, int] | None, built: str) -> None:
     """One workbook: a Datasets sheet (one row per dataset, the page's text) and the tidy
     authors, geographies, coverage, and topics tables as their own sheets. Variables are
-    left out; they have their own CSVs and the variable search."""
+    left out; they have their own CSVs and the variable search. The file's created and
+    modified times are the page's build date, so a rebuild with the same inputs gives the
+    same bytes and nothing spurious is committed."""
+    from datetime import datetime
     from openpyxl import Workbook
     from openpyxl.styles import Font
     from openpyxl.utils import get_column_letter
 
     wb = Workbook()
+    stamp = datetime.fromisoformat(built)
+    wb.properties.created = stamp
+    wb.properties.modified = stamp
     ws = wb.active
     ws.title = "Datasets"
     ws.append(WORKBOOK_COLUMNS)
     for r in records:
         sid = r["study_id"]
-        ws.append([
+        count = downloads.get(sid) if downloads else None
+        ws.append([cell_value(c) for c in (
             sid, r["title"], r.get("description", ""), ", ".join(r.get("topics", [])),
             ", ".join(r["authors"]), years_text(r.get("years_start", ""), r.get("years_end", "")),
             ", ".join(r["geographies"]), coverage_text(r.get("areas", [])), r.get("version", ""),
-            r.get("version_date", ""), r.get("doi", ""), r.get("doi_url", ""), r.get("landing_url", ""),
-            downloads.get(sid) if downloads else None, r.get("citation", ""),
-        ])
+            r.get("version_date", ""), r.get("doi", ""), r.get("doi_url", ""), r.get("landing_url", ""))]
+            + [count if count is not None else "Not available", cell_value(r.get("citation", ""))])
     for sheet, name in (("Authors", "authors"), ("Geographies", "geographies"),
                         ("Coverage", "coverage"), ("Topics", "topics")):
         w = wb.create_sheet(sheet)
@@ -560,8 +586,10 @@ def write_workbook(records: list[dict], input_dir: Path, path: Path,
             w.append(TABLE_HEADERS[name])
             continue
         with open(path_csv, newline="", encoding="utf-8") as f:
-            for row in csv.reader(f):
-                w.append(row)
+            reader = csv.reader(f)
+            w.append(next(reader))
+            for row in reader:
+                w.append([cell_value(c) for c in row])
     for w in wb.worksheets:
         w.freeze_panes = "A2"
         for cell in w[1]:
@@ -588,7 +616,7 @@ def build(input_dir: Path = INPUT_DIR, output_dir: Path = OUTPUT_DIR, built: str
         else:
             # An export from before the topics table: the copy is the header alone.
             (dl / f"{t}.csv").write_text(",".join(TABLE_HEADERS[t]) + "\n", encoding="utf-8")
-    write_workbook(records, input_dir, dl / WORKBOOK_NAME, downloads)
+    write_workbook(records, input_dir, dl / WORKBOOK_NAME, downloads, built or date.today().isoformat())
     used = topics_in_use(records)
     unused = [t for t in APPROVED_TOPICS if t not in used]
     if unused:
