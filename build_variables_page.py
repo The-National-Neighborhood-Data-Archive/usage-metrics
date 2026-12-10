@@ -221,13 +221,12 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
     if missing:
         items = "".join(f"<li><strong>{e(t)}</strong> (study {e(sid)}). {e(why)}</li>"
                         for sid, t, why in missing)
-        missing_html = ("\n  <p>These published datasets have no variables listed:</p>"
+        missing_html = ("\n  <p>These inventory listings have no variables here:</p>"
                         f'\n  <ul>{items}</ul>')
     # One line rather than tiles, so the search box is near the top of the page.
     stats = stats_line_html([
         (f"{n:,}", "variables", ""),
-        (f"{n_datasets:,}", "datasets with variables",
-         f"of {n_published:,} published" if n_published else ""),
+        (f"{n_datasets:,}", "datasets", ""),
         (str(len(geo_names)), "geography levels", ""),
         (f"{n_measures:,}", "measures", f"plus {n - n_measures:,} ID and time variables"),
     ])
