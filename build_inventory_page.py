@@ -10,10 +10,12 @@ Outputs (all under docs/ so GitHub Pages serves them):
                                           one-line description, topics, and all-time download
                                           total, a row of topic filter buttons, a search box
                                           (title, description, topic, author, place or state,
-                                          geography, year, or DOI) and a citation for each
-                                          dataset. The table is plain HTML, so it reads without
-                                          JavaScript; the topic buttons, the search and the copy
-                                          buttons add to it.
+                                          geography, year, or DOI), Geography and Year
+                                          dropdowns with a Clear filters button, and a citation
+                                          for each dataset. The table is plain HTML, so it reads
+                                          without JavaScript; the topic buttons, the dropdowns
+                                          (hidden until the script runs), the search and the
+                                          copy buttons add to it.
   docs/inventory-data/{datasets,authors,geographies,coverage,topics}.csv
                                           copies of the five CSVs, for download
   docs/inventory-data/nanda-dataset-inventory.xlsx
@@ -38,7 +40,7 @@ import shutil
 from datetime import date
 from pathlib import Path
 
-from page_parts import NAV_CSS, STATS_CSS, geo_levels_text, nav_html, stats_html
+from page_parts import GEO_ORDER, NAV_CSS, STATS_CSS, geo_levels_text, nav_html, stats_html
 
 INPUT_DIR = Path("public_inventory")
 OUTPUT_DIR = Path("docs")
@@ -248,6 +250,10 @@ section h2 { margin: 0 0 1rem; font-size: 1.15rem; }
 .filter-row select { padding: 0.45rem 0.6rem; font: inherit; border: 1px solid var(--border);
   border-radius: 4px; color: var(--text); background: #fff; }
 .filter-count { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.more-filters:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1rem; }
+.clear-btn { font: inherit; font-size: 0.9rem; padding: 0.4rem 0.8rem; border: 2px solid var(--nanda-blue-dark);
+  border-radius: 4px; background: #fff; color: var(--nanda-blue-dark); cursor: pointer; }
+.clear-btn:hover { background: var(--row-hover); }
 .topic-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
 .topic-filter .topic-label { font-weight: 700; align-self: center; margin-right: 0.25rem; }
 .topic-btn { font: inherit; font-size: 0.9rem; padding: 0.35rem 0.8rem; border: 2px solid var(--nanda-blue-dark);
@@ -345,7 +351,8 @@ def row_html(r: dict, downloads: dict[str, int] | None = None) -> str:
     search_text = plain_quotes(search_text)
     span = (f' data-start="{e(start or end)}" data-end="{e(end or start)}"'
             if (start or end).isdigit() and (end or start).isdigit() else "")
-    return f"""<tr data-search="{e(search_text)}" data-topics="{e("|".join(topics))}"{span}>
+    geo_levels = "|".join(sorted(r.get("geo_levels", set())))
+    return f"""<tr data-search="{e(search_text)}" data-topics="{e("|".join(topics))}" data-geo="{e(geo_levels)}"{span}>
   <td class="title-cell">{title_html}{desc_html}{doi_html}
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> {title}</span></summary>
@@ -377,6 +384,19 @@ def summary_tiles(records: list[dict]) -> list[tuple[str, str, str]]:
     ]
 
 
+def geo_levels_in_use(records: list[dict]) -> list[str]:
+    """Geography levels on at least one listed dataset, in the usual NaNDA order."""
+    names = {g for r in records for g in r.get("geo_levels", set())}
+    return sorted(names, key=lambda g: (GEO_ORDER.index(g) if g in GEO_ORDER else len(GEO_ORDER), g))
+
+
+def years_in_use(records: list[dict]) -> list[int]:
+    """Every year from the earliest start to the latest end, newest first."""
+    years = [int(y) for r in records for y in (r.get("years_start", ""), r.get("years_end", ""))
+             if str(y).isdigit()]
+    return list(range(max(years), min(years) - 1, -1)) if years else []
+
+
 def page_html(records: list[dict], built: str, downloads: dict[str, int] | None = None) -> str:
     e = html.escape
     rows = "\n".join(row_html(r, downloads) for r in records)
@@ -387,6 +407,8 @@ def page_html(records: list[dict], built: str, downloads: dict[str, int] | None 
     csv_files = "".join(
         f'<li><a href="{DOWNLOAD_DIR_NAME}/{t}.csv" download>{t}.csv</a></li>' for t in TABLES)
     topics_json = json.dumps(topics_in_use(records)).replace("</", "<\\/")
+    geo_options = "".join(f'<option value="{e(g)}">{e(g)}</option>' for g in geo_levels_in_use(records))
+    year_options = "".join(f'<option value="{y}">{y}</option>' for y in years_in_use(records))
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -422,6 +444,13 @@ def page_html(records: list[dict], built: str, downloads: dict[str, int] | None 
   <div class="filter-row">
     <label for="inv-search">Search</label>
     <input type="search" id="inv-search" placeholder="Title, topic, author, state, geography, year, or DOI" aria-describedby="inv-count">
+    <div class="more-filters" id="more-filters" hidden>
+      <label for="inv-geo">Geography</label>
+      <select id="inv-geo"><option value="">All</option>{geo_options}</select>
+      <label for="inv-year">Year</label>
+      <select id="inv-year"><option value="">All</option>{year_options}</select>
+      <button type="button" class="clear-btn" id="inv-clear">Clear filters</button>
+    </div>
     <p class="filter-count" id="inv-count" aria-live="polite">Showing all {n} datasets</p>
   </div>
   <div class="table-scroll">
@@ -486,8 +515,7 @@ def page_html(records: list[dict], built: str, downloads: dict[str, int] | None 
     b.dataset.topic = value;
     b.setAttribute("aria-pressed", value === topic ? "true" : "false");
     b.addEventListener("click", function () {{
-      topic = value;   // pressing the pressed topic again leaves it pressed; All is the way back
-      buttons.forEach(function (x) {{ x.setAttribute("aria-pressed", x.dataset.topic === topic ? "true" : "false"); }});
+      setTopic(value);   // pressing the pressed topic again leaves it pressed; All is the way back
       apply();
     }});
     group.appendChild(b);
@@ -500,6 +528,14 @@ def page_html(records: list[dict], built: str, downloads: dict[str, int] | None 
   group.appendChild(label);
   makeButton("All", "");
   topics.forEach(function (t) {{ makeButton(t, t); }});
+  // Geography and Year dropdowns, shown only when this script runs.
+  const geo = document.getElementById("inv-geo");
+  const yearSel = document.getElementById("inv-year");
+  document.getElementById("more-filters").hidden = false;
+  function setTopic(value) {{
+    topic = value;
+    buttons.forEach(function (x) {{ x.setAttribute("aria-pressed", x.dataset.topic === topic ? "true" : "false"); }});
+  }}
   function apply() {{
     const q = search.value.trim().toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
     // A four-digit year also finds datasets whose years cover it (2015 finds 2010-2020).
@@ -509,7 +545,11 @@ def page_html(records: list[dict], built: str, downloads: dict[str, int] | None 
       const covers = year !== null && r.dataset.start &&
         Number(r.dataset.start) <= year && year <= Number(r.dataset.end);
       const inTopic = !topic || r.dataset.topics.split("|").includes(topic);
-      const ok = inTopic && (!q || covers || r.dataset.search.includes(q));
+      const inGeo = !geo.value || r.dataset.geo.split("|").includes(geo.value);
+      const y = yearSel.value ? Number(yearSel.value) : null;
+      const inYear = y === null || (r.dataset.start &&
+        Number(r.dataset.start) <= y && y <= Number(r.dataset.end));
+      const ok = inTopic && inGeo && inYear && (!q || covers || r.dataset.search.includes(q));
       r.classList.toggle("row-hidden", !ok);
       if (ok) shown++;
     }});
@@ -517,6 +557,16 @@ def page_html(records: list[dict], built: str, downloads: dict[str, int] | None 
                                         : "Showing " + shown + " of " + total + " datasets";
   }}
   search.addEventListener("input", apply);
+  geo.addEventListener("change", apply);
+  yearSel.addEventListener("change", apply);
+  document.getElementById("inv-clear").addEventListener("click", function () {{
+    search.value = "";
+    geo.value = "";
+    yearSel.value = "";
+    setTopic("");
+    apply();
+    search.focus();
+  }});
   document.querySelectorAll(".copy-btn").forEach(function (btn) {{
     btn.addEventListener("click", function () {{
       const text = document.getElementById(btn.dataset.target).textContent;

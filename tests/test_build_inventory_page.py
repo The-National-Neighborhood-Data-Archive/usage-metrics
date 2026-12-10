@@ -337,3 +337,25 @@ def test_search_text_uses_straight_quotes(tmp_path):
     zoning = next(line for line in page.splitlines() if "data-search=" in line and "zoning" in line)
     assert "veteran&#x27;s organizations" in zoning and '&quot;essential&quot;' in zoning
     assert "Veteran’s organizations" in page            # the shown text keeps the website's quotes
+
+
+def test_geography_and_year_filters(tmp_path):
+    out = tmp_path / "docs"
+    bip.build(make_input(tmp_path), out, built="2026-12-10")
+    page = (out / "inventory.html").read_text(encoding="utf-8")
+    # Hidden until the script runs, so a page without JavaScript shows no dead controls.
+    assert '<div class="more-filters" id="more-filters" hidden>' in page
+    assert '<label for="inv-geo">Geography</label>' in page
+    assert '<label for="inv-year">Year</label>' in page
+    # Geography options in NaNDA order (tract before ZCTA), without vintages.
+    assert ('<select id="inv-geo"><option value="">All</option><option value="Census Tract">'
+            'Census Tract</option><option value="ZCTA">ZCTA</option></select>') in page
+    assert 'data-geo="Census Tract|ZCTA"' in page and 'data-geo=""' in page
+    assert 'id="inv-clear">Clear filters</button>' in page
+
+
+def test_years_in_use_newest_first_and_complete():
+    records = [{"years_start": "2004", "years_end": "2006"}, {"years_start": "2010", "years_end": ""},
+               {"years_start": "", "years_end": ""}]
+    assert bip.years_in_use(records) == [2010, 2009, 2008, 2007, 2006, 2005, 2004]
+    assert bip.years_in_use([]) == []
