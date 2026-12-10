@@ -50,6 +50,15 @@ section h2 { margin: 0 0 1rem; font-size: 1.15rem; }
 .filter-row select { padding: 0.45rem 0.6rem; font: inherit; border: 1px solid var(--border);
   border-radius: 4px; color: var(--text); background: #fff; }
 .filter-count { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.topic-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.topic-filter .topic-label { font-weight: 700; align-self: center; margin-right: 0.25rem; }
+.topic-btn { font: inherit; font-size: 0.9rem; padding: 0.35rem 0.8rem; border: 2px solid var(--nanda-blue-dark);
+  border-radius: 999px; background: #fff; color: var(--nanda-blue-dark); cursor: pointer; line-height: 1.2; }
+.topic-btn:hover { background: var(--row-hover); }
+.topic-btn[aria-pressed="true"] { background: var(--nanda-blue-dark); color: #fff; }
+.description { margin: 0.3rem 0 0; font-weight: 400; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+th.num { text-align: right; }
 .table-scroll { overflow-x: auto; }
 table { width: 100%; min-width: 960px; border-collapse: collapse; }
 th, td { text-align: left; padding: 0.65rem 0.85rem; border-bottom: 1px solid #e6e8eb; vertical-align: top; }
@@ -147,7 +156,7 @@ col.col-dataset { width: 28%; }
     <dl>
       <dt>Datasets with variables</dt>
       <dd class="kpi-value">45</dd>
-      <dd class="kpi-note">of 49 published</dd>
+      <dd class="kpi-note">of 47 published</dd>
     </dl>
   </div>
   <div class="kpi">
@@ -16437,7 +16446,7 @@ col.col-dataset { width: 28%; }
   <h2 id="about-heading">About this list</h2>
   <p>Each row is one variable in one dataset, taken from that dataset's data dictionary. Geographies list every data file the variable appears in, with its boundary year where the file states one. See the <a href="inventory.html">dataset inventory</a> for every published dataset.</p>
   <p>These published datasets have no variables listed:</p>
-  <ul><li><strong>Code for merging ZCTA level datasets with the UDS Mapper ZIP code to ZCTA crosswalk</strong> (study 120088). Code only, with no data file.</li><li><strong>Historic Redlining Indicator for 2000, 2010, and 2020 US Census Tracts</strong> (study 141121). Made by colleagues outside NaNDA and cross-listed here. It has no data dictionary.</li><li><strong>Hospitals by Census Tract and ZCTA, 2023</strong> (study 222901). A second copy of the ICPSR Hospitals dataset (study 39378). Its variables are listed there.</li><li><strong>Land Cover by Census Tract and ZIP Code Tabulation Area, United States, 1985- 2023</strong> (study 220701). A second copy of the ICPSR Land Cover dataset (study 38598). Its variables are listed there.</li></ul>
+  <ul><li><strong>Code for merging ZCTA level datasets with the UDS Mapper ZIP code to ZCTA crosswalk</strong> (study 120088). Code only, with no data file.</li><li><strong>Historic Redlining Indicator for 2000, 2010, and 2020 US Census Tracts</strong> (study 141121). Made by colleagues outside NaNDA and cross-listed here. It has no data dictionary.</li></ul>
   <p>Download the variable tables. They join to the inventory files on <code>study_id</code>:</p>
   <ul><li><a href="inventory-data/variables.csv" download>variables.csv</a></li><li><a href="inventory-data/variable_files.csv" download>variable_files.csv</a></li></ul>
 </section>
@@ -16448,7 +16457,7 @@ col.col-dataset { width: 28%; }
     <li><a href="https://nanda.isr.umich.edu/">NaNDA homepage</a></li>
     <li><a href="https://github.com/the-national-neighborhood-data-archive/usage-metrics">Variable search source code on GitHub</a></li>
   </ul>
-  <p>Updated <time datetime="2026-12-03">2026-12-03</time>.</p>
+  <p>Updated <time datetime="2026-12-09">2026-12-09</time>.</p>
 </footer>
 </div>
 

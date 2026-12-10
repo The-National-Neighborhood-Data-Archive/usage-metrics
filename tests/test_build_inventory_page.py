@@ -137,3 +137,203 @@ def test_partial_coverage_reaches_the_page(tmp_path):
     rec = next(r for r in bip.load(src) if r["study_id"] == "1")
     assert rec["areas"] == ["Alaska", "Colorado", "District of Columbia"]
     assert "2 states and DC" in bip.row_html(rec)
+
+
+def add_topics_and_descriptions(src: Path) -> None:
+    write(src / "topics.csv", [
+        {"study_id": "2", "topic": "Pollution"},
+        {"study_id": "2", "topic": "Housing and Mortgages"},
+        {"study_id": "1", "topic": "Pollution"},
+    ])
+    rows = list(csv.DictReader(open(src / "datasets.csv", encoding="utf-8")))
+    for r in rows:
+        r["description"] = "Zoning rules by block" if r["study_id"] == "2" else ""
+    write(src / "datasets.csv", rows)
+
+
+def test_topics_loaded_and_rendered(tmp_path):
+    src = make_input(tmp_path)
+    add_topics_and_descriptions(src)
+    records = {r["study_id"]: r for r in bip.load(src)}
+    assert records["2"]["topics"] == ["Pollution", "Housing and Mortgages"]
+    assert records["1"]["topics"] == ["Pollution"]
+    out = tmp_path / "docs"
+    bip.build(src, out, built="2026-12-01")
+    page = (out / "inventory.html").read_text(encoding="utf-8")
+    assert '<th scope="col">Topics</th>' in page
+    assert "Pollution, Housing and Mortgages" in page
+    zoning = next(line for line in page.splitlines() if "data-search=" in line and "zoning" in line)
+    assert 'data-topics="Pollution|Housing and Mortgages"' in zoning
+    assert "housing and mortgages" in zoning          # topic names are searchable
+    assert 'aria-label="Filter by topic"' in page
+
+
+def test_topic_buttons_only_for_topics_in_use(tmp_path, capsys):
+    src = make_input(tmp_path)
+    add_topics_and_descriptions(src)
+    out = tmp_path / "docs"
+    bip.build(src, out, built="2026-12-01")
+    page = (out / "inventory.html").read_text(encoding="utf-8")
+    # The button list the page script builds from: alphabetical, only topics in use.
+    assert 'const topics = ["Housing and Mortgages", "Pollution"];' in page
+    assert bip.topics_in_use(bip.load(src)) == ["Housing and Mortgages", "Pollution"]
+    printed = capsys.readouterr().out
+    assert "Food Access" in printed                   # an approved topic with no button
+
+
+def test_dataset_with_two_topics_is_under_both(tmp_path):
+    src = make_input(tmp_path)
+    add_topics_and_descriptions(src)
+    records = bip.load(src)
+    assert [r["study_id"] for r in records if "Pollution" in r["topics"]] == ["1", "2"]
+    assert [r["study_id"] for r in records if "Housing and Mortgages" in r["topics"]] == ["2"]
+
+
+def test_description_shown_and_searchable(tmp_path):
+    src = make_input(tmp_path)
+    add_topics_and_descriptions(src)
+    out = tmp_path / "docs"
+    bip.build(src, out, built="2026-12-01")
+    page = (out / "inventory.html").read_text(encoding="utf-8")
+    assert '<p class="description">Zoning rules by block</p>' in page
+    zoning = next(line for line in page.splitlines() if "data-search=" in line and "zoning" in line)
+    assert "zoning rules by block" in zoning
+    # A blank description shows nothing, not a placeholder.
+    air_row = page.split("Air Quality</a>")[1].split("</tr>")[0]
+    assert 'class="description"' not in air_row
+    assert page.count('class="description"') == 1
+
+
+def test_load_without_topics_file(tmp_path):
+    src = make_input(tmp_path)
+    assert all(r["topics"] == [] for r in bip.load(src))
+
+
+def test_downloads_column_from_dashboard_figures(tmp_path):
+    src = make_input(tmp_path)
+    out = tmp_path / "docs"
+    bip.build(src, out, built="2026-12-01", downloads={"2": 12345})
+    page = (out / "inventory.html").read_text(encoding="utf-8")
+    assert '<th scope="col" class="num">Downloads</th>' in page
+    assert '<a href="index.html#study-2">12,345<span class="visually-hidden"> downloads' in page
+    assert "How this is calculated" in page and 'index.html#methodology-heading' in page
+    # A listed dataset the snapshot does not have yet shows Not available, unlinked.
+    air_row = page.split("Air Quality</a>")[1].split("</tr>")[0]
+    assert "Not available" in air_row and "index.html#study-1" not in air_row
+
+
+def test_downloads_not_available_without_a_snapshot(tmp_path):
+    assert bip.load_downloads(tmp_path / "empty", tmp_path / "inventory.csv") is None
+    src = make_input(tmp_path)
+    out = tmp_path / "docs"
+    bip.build(src, out, built="2026-12-01", downloads=None)
+    page = (out / "inventory.html").read_text(encoding="utf-8")
+    assert page.count("Not available") >= 2
+    assert "index.html#study-" not in page
+
+
+def test_workbook_has_five_sheets_matching_the_csvs(tmp_path):
+    import openpyxl
+    src = make_input(tmp_path)
+    add_topics_and_descriptions(src)
+    out = tmp_path / "docs"
+    bip.build(src, out, built="2026-12-01", downloads={"2": 7})
+    wb = openpyxl.load_workbook(out / bip.DOWNLOAD_DIR_NAME / "nanda-dataset-inventory.xlsx")
+    assert wb.sheetnames == ["Datasets", "Authors", "Geographies", "Coverage", "Topics"]
+    ws = wb["Datasets"]
+    assert [c.value for c in ws[1]] == ["Study ID", "Title", "Description", "Topics", "Authors",
+                                        "Years", "Geographies", "Coverage", "Version", "Version date",
+                                        "DOI", "DOI URL", "Landing URL", "Downloads", "Citation"]
+    assert ws.max_row == 3 and ws.freeze_panes == "A2" and ws["A1"].font.bold
+    rows = {ws.cell(r, 1).value: [ws.cell(r, c).value for c in range(1, 16)] for r in (2, 3)}
+    assert rows[2][3] == "Pollution, Housing and Mortgages" and rows[2][13] == 7
+    assert rows[1][13] == "Not available"
+    for name in ("authors", "geographies", "coverage", "topics"):
+        n_csv = len(list(csv.DictReader(open(src / f"{name}.csv", encoding="utf-8"))))
+        assert wb[name.capitalize()].max_row == n_csv + 1
+
+
+def test_download_section_lists_workbook_and_five_csvs(tmp_path):
+    src = make_input(tmp_path)
+    add_topics_and_descriptions(src)
+    out = tmp_path / "docs"
+    bip.build(src, out, built="2026-12-01")
+    page = (out / "inventory.html").read_text(encoding="utf-8")
+    assert "nanda-dataset-inventory.xlsx" in page
+    assert "Five CSV files" in page and "topics.csv" in page
+    assert "topics" in bip.TABLES
+    assert (out / bip.DOWNLOAD_DIR_NAME / "topics.csv").exists()
+
+
+def test_topic_buttons_sort_like_the_website(tmp_path):
+    # Case-insensitive: Community and Civic Life comes before COVID-19, as on the website.
+    src = make_input(tmp_path)
+    write(src / "topics.csv", [{"study_id": "1", "topic": "COVID-19"},
+                               {"study_id": "2", "topic": "Community and Civic Life"},
+                               {"study_id": "2", "topic": "Arts and Entertainment"}])
+    assert bip.topics_in_use(bip.load(src)) == ["Arts and Entertainment", "Community and Civic Life", "COVID-19"]
+
+
+def test_workbook_is_byte_identical_across_builds(tmp_path):
+    src = make_input(tmp_path)
+    add_topics_and_descriptions(src)
+    a, b = tmp_path / "a", tmp_path / "b"
+    bip.build(src, a, built="2026-12-01", downloads={"2": 7})
+    bip.build(src, b, built="2026-12-01", downloads={"2": 7})
+    name = bip.DOWNLOAD_DIR_NAME + "/" + bip.WORKBOOK_NAME
+    assert (a / name).read_bytes() == (b / name).read_bytes()
+
+
+def test_workbook_numbers_are_numbers_and_missing_downloads_say_so(tmp_path):
+    import openpyxl
+    src = make_input(tmp_path)
+    add_topics_and_descriptions(src)
+    out = tmp_path / "docs"
+    bip.build(src, out, built="2026-12-01", downloads={"2": 7})
+    wb = openpyxl.load_workbook(out / bip.DOWNLOAD_DIR_NAME / bip.WORKBOOK_NAME)
+    ws = wb["Datasets"]
+    rows = {ws.cell(r, 1).value: [ws.cell(r, c).value for c in range(1, 16)] for r in (2, 3)}
+    assert rows[1][13] == "Not available" and rows[2][13] == 7
+    assert wb["Authors"].cell(2, 1).value == 2 and wb["Authors"].cell(2, 2).value == 2
+    assert wb["Geographies"].cell(2, 3).value == 2020
+
+
+def test_load_downloads_matches_the_dashboard_total(tmp_path):
+    import pandas as pd
+    import build_dashboard as bd
+    data = tmp_path / "data"
+    data.mkdir()
+    pd.DataFrame({"study_id": [38528, 999900], "dataset_title": ["A", "B"],
+                  "total_downloads": [100, 5]}).to_csv(data / "nanda_usage_stats_latest.csv", index=False)
+    # A history row for 38528 that sums above the reported total: the dashboard uses the history sum.
+    pd.DataFrame({"study_id": [38528, 38528], "year": [2024, 2024], "month": [1, 2],
+                  "data_downloads": [60, 50], "documentation_downloads": [0, 0],
+                  "total_downloads": [60, 50], "timestamp": ["t", "t"]}
+                 ).to_csv(data / "nanda_usage_timeseries_2024-03-01.csv", index=False)
+    inv = tmp_path / "inventory.csv"
+    pd.DataFrame({"study_id": [38528], "archive": ["ICPSR"], "deposit_via": ["legacy"],
+                  "status": ["published"], "title": ["A"], "version": ["V1"],
+                  "version_date": ["1/1/2024"], "doi": ["10.3886/ICPSR38528"], "url": ["u"]}
+                 ).to_csv(inv, index=False)
+    downloads = bip.load_downloads(data, inv)
+    assert downloads == {"38528": 110, "999900": 5}
+    current = bd.load_current(data, inv).set_index("study_id")
+    assert int(current.loc[38528, "total_downloads"]) == downloads["38528"]
+    row = {"study_id": 38528, "title": "A", "doi": "", "url": "", "version": "", "archive": "ICPSR",
+           "pub_status": "published", "total": int(current.loc[38528, "total_downloads"]),
+           "delta": None, "users": None, "pubs": None, "views": None, "earlier": None, "current": None}
+    assert 'data-sort="110"' in bd.study_row_html(row, curated=True)
+
+
+def test_search_text_uses_straight_quotes(tmp_path):
+    src = make_input(tmp_path)
+    rows = list(csv.DictReader(open(src / "datasets.csv", encoding="utf-8")))
+    for r in rows:
+        r["description"] = "Veteran’s organizations, “essential” businesses" if r["study_id"] == "2" else ""
+    write(src / "datasets.csv", rows)
+    out = tmp_path / "docs"
+    bip.build(src, out, built="2026-12-01")
+    page = (out / "inventory.html").read_text(encoding="utf-8")
+    zoning = next(line for line in page.splitlines() if "data-search=" in line and "zoning" in line)
+    assert "veteran&#x27;s organizations" in zoning and '&quot;essential&quot;' in zoning
+    assert "Veteran’s organizations" in page            # the shown text keeps the website's quotes

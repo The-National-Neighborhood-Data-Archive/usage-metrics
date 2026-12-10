@@ -66,6 +66,16 @@ jobs:
       run: |
         python build_dashboard.py
 
+    # The inventory page shows each dataset's download total from the dashboard's figures,
+    # so it is rebuilt here too (docs/inventory.html, docs/variables.html, docs/inventory-data/).
+    # Build step only: it reads public_inventory/ and data/ and requests nothing. If it fails,
+    # the scrape, history, and dashboard below are still committed; the inventory page then
+    # keeps last month's counts until the next build-dashboard run.
+    - name: Build inventory page
+      continue-on-error: true
+      run: |
+        python build_inventory_page.py
+
     - name: Commit results
       run: |
         git config --local user.email "38187442+lagypin@users.noreply.github.com"

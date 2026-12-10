@@ -169,6 +169,98 @@ def apply_inventory_details(current: pd.DataFrame, inventory) -> pd.DataFrame:
     return out
 
 
+def title_link(row):
+    title_safe = html.escape(row["title"])
+    # The version comes from the inventory and shows after the title, so a version
+    # correction there is visible here at the next build.
+    version = (f' <span class="muted version"><span class="visually-hidden">Version </span>'
+               f'{html.escape(row["version"])}</span>') if row["version"] else ""
+    if row["doi"]:
+        href = "https://doi.org/" + row["doi"]
+        return f'<a href="{html.escape(href)}">{title_safe}</a>{version}'
+    if row["url"]:
+        return f'<a href="{html.escape(row["url"])}">{title_safe}</a>{version}'
+    return title_safe + version
+
+
+def delta_cell(row):
+    if row["delta"] is None:
+        return ('<td class="num" data-sort=""><span class="muted" aria-hidden="true">–</span>'
+                '<span class="visually-hidden">no prior value</span></td>')
+    cls = ""
+    title_attr = ""
+    if row["delta"] > 0:
+        cls = " delta-pos"
+    elif row["delta"] < 0:
+        cls = " delta-neg"
+        # Cumulative counts only fall when the source revises its
+        # history (or a scrape failed): say so instead of implying
+        # downloads were lost.
+        title_attr = (' title="Decrease reflects a revision of ICPSR&#39;s '
+                      'historical data or a scrape error, not lost downloads"')
+    return (
+        f'<td class="num{cls}" data-sort="{row["delta"]}"{title_attr}>'
+        f'{fmt_signed(row["delta"])}'
+        f'</td>'
+    )
+
+
+def num_cell(value):
+    if value is None:
+        return ('<td class="num" data-sort=""><span class="muted" aria-hidden="true">–</span>'
+                '<span class="visually-hidden">not reported</span></td>')
+    return f'<td class="num" data-sort="{value}">{value:,}</td>'
+
+
+def source_cell(value, other):
+    # A dataset with nothing in one source shows 0, not a dash: the
+    # source was asked and had nothing to add. Only when neither source
+    # column exists (a snapshot from before 2026-12) is the value
+    # unknown, and then a dash with a text alternative is shown.
+    if value is None and other is None:
+        return ('<td class="num" data-sort=""><span class="muted" aria-hidden="true">–</span>'
+                '<span class="visually-hidden">not reported</span></td>')
+    return num_cell(0 if value is None else value)
+
+
+def study_row_html(row: dict, curated: bool) -> str:
+    """One <tr> of a studies table. Every row carries id="study-<study_id>" so the inventory
+    page can link to it (index.html#study-38528); each study sits in exactly one of the three
+    tables, so the ids are unique on the page."""
+    sid = row["study_id"]
+    head = f'<tr id="study-{sid}" data-study-id="{sid}"><td class="title-cell">{title_link(row)}</td>'
+    total = f'<td class="num" data-sort="{row["total"]}">{row["total"]:,}</td>'
+    if curated:
+        return head + total + delta_cell(row) + num_cell(row["users"]) + num_cell(row["pubs"]) + "</tr>"
+    return (head + num_cell(row["views"]) + source_cell(row["earlier"], row["current"])
+            + source_cell(row["current"], row["earlier"]) + total + delta_cell(row) + "</tr>")
+
+
+def load_current(data_dir: Path = DATA_DIR, inventory_csv: Path = INVENTORY_CSV,
+                 history: pd.DataFrame | None = None) -> pd.DataFrame | None:
+    """The latest snapshot (data_dir/nanda_usage_stats_latest.csv) with download totals
+    taken from the saved month-by-month history and archive, status, title, version, DOI,
+    and URL taken from the inventory: the rows the dashboard tables show. None when the
+    snapshot is missing. Pass a prebuilt history to avoid building it twice; otherwise it
+    is built from data_dir. The inventory page imports this so its Downloads column shows
+    the same figures as the dashboard."""
+    latest = Path(data_dir) / LATEST_CSV.name
+    if not latest.exists():
+        return None
+    current = pd.read_csv(latest)
+    # ICPSR keeps a rolling three-year window and trims its oldest months in
+    # batches, so the totals it reports shrink at every trim. Any study with
+    # history rows takes its total from the history sum (build_history.py);
+    # everything else keeps its reported total. Unique users can't be
+    # rebuilt this way and stay as ICPSR reports them.
+    if history is None:
+        history = build_history(Path(data_dir))
+    current = apply_history_totals(current, history)
+    inventory_csv = Path(inventory_csv)
+    inventory = pd.read_csv(inventory_csv) if inventory_csv.exists() else None
+    return apply_inventory_details(current, inventory)
+
+
 def main() -> None:
     if not LATEST_CSV.exists():
         print(f"Missing {LATEST_CSV}. Run the scraper first.")
@@ -186,21 +278,13 @@ def main() -> None:
         latest_iso = today_iso
     latest_human = fmt_human_date(latest_iso)
 
-    current = pd.read_csv(LATEST_CSV)
-
-    # --- Download totals from the saved month-by-month history ---
-    # ICPSR keeps a rolling three-year window and trims its oldest months in
-    # batches, so the totals it reports shrink at every trim. Any study with
-    # history rows takes its total from the history sum (build_history.py);
-    # everything else keeps its reported total. Unique users can't be
-    # rebuilt this way and stay as ICPSR reports them.
+    # --- Download totals from the history, then archive routing, publication
+    # status, and display fields from the inventory (load_current) ---
     history = build_history(DATA_DIR)
-    current = apply_history_totals(current, history)
+    current = load_current(DATA_DIR, INVENTORY_CSV, history)
     preserved = preserved_downloads(history, current["study_id"])
-
-    # --- Archive routing, publication status, and display fields from inventory ---
+    # The inventory is read again here for the both-sources notice below.
     inventory = pd.read_csv(INVENTORY_CSV) if INVENTORY_CSV.exists() else None
-    current = apply_inventory_details(current, inventory)
 
     # Self-published rows carry both usage sources since 2026-11. Older
     # snapshots lack the two columns; treat them as missing.
@@ -298,84 +382,11 @@ def main() -> None:
     unpublished_rows = [r for r in table_rows if r["pub_status"] == "unpublished"]
 
     # --- Render helpers ---
-    def title_link(row):
-        title_safe = html.escape(row["title"])
-        # The version comes from the inventory and shows after the title, so a version
-        # correction there is visible here at the next build.
-        version = (f' <span class="muted version"><span class="visually-hidden">Version </span>'
-                   f'{html.escape(row["version"])}</span>') if row["version"] else ""
-        if row["doi"]:
-            href = "https://doi.org/" + row["doi"]
-            return f'<a href="{html.escape(href)}">{title_safe}</a>{version}'
-        if row["url"]:
-            return f'<a href="{html.escape(row["url"])}">{title_safe}</a>{version}'
-        return title_safe + version
-
-    def delta_cell(row):
-        if row["delta"] is None:
-            return ('<td class="num" data-sort=""><span class="muted" aria-hidden="true">–</span>'
-                    '<span class="visually-hidden">no prior value</span></td>')
-        cls = ""
-        title_attr = ""
-        if row["delta"] > 0:
-            cls = " delta-pos"
-        elif row["delta"] < 0:
-            cls = " delta-neg"
-            # Cumulative counts only fall when the source revises its
-            # history (or a scrape failed): say so instead of implying
-            # downloads were lost.
-            title_attr = (' title="Decrease reflects a revision of ICPSR&#39;s '
-                          'historical data or a scrape error, not lost downloads"')
-        return (
-            f'<td class="num{cls}" data-sort="{row["delta"]}"{title_attr}>'
-            f'{fmt_signed(row["delta"])}'
-            f'</td>'
-        )
-
-    def num_cell(value):
-        if value is None:
-            return ('<td class="num" data-sort=""><span class="muted" aria-hidden="true">–</span>'
-                    '<span class="visually-hidden">not reported</span></td>')
-        return f'<td class="num" data-sort="{value}">{value:,}</td>'
-
     def render_curated_tbody():
-        out = []
-        for row in curated_rows:
-            out.append(
-                f"<tr data-study-id=\"{row['study_id']}\">"
-                f"<td class=\"title-cell\">{title_link(row)}</td>"
-                f"<td class=\"num\" data-sort=\"{row['total']}\">{row['total']:,}</td>"
-                f"{delta_cell(row)}"
-                f"{num_cell(row['users'])}"
-                f"{num_cell(row['pubs'])}"
-                "</tr>"
-            )
-        return "\n".join(out)
-
-    def source_cell(value, other):
-        # A dataset with nothing in one source shows 0, not a dash: the
-        # source was asked and had nothing to add. Only when neither source
-        # column exists (a snapshot from before 2026-12) is the value
-        # unknown, and then a dash with a text alternative is shown.
-        if value is None and other is None:
-            return ('<td class="num" data-sort=""><span class="muted" aria-hidden="true">–</span>'
-                    '<span class="visually-hidden">not reported</span></td>')
-        return num_cell(0 if value is None else value)
+        return "\n".join(study_row_html(r, curated=True) for r in curated_rows)
 
     def render_openicpsr_tbody(rows):
-        out = []
-        for row in rows:
-            out.append(
-                f"<tr data-study-id=\"{row['study_id']}\">"
-                f"<td class=\"title-cell\">{title_link(row)}</td>"
-                f"{num_cell(row['views'])}"
-                f"{source_cell(row['earlier'], row['current'])}"
-                f"{source_cell(row['current'], row['earlier'])}"
-                f"<td class=\"num\" data-sort=\"{row['total']}\">{row['total']:,}</td>"
-                f"{delta_cell(row)}"
-                "</tr>"
-            )
-        return "\n".join(out)
+        return "\n".join(study_row_html(r, curated=False) for r in rows)
 
     # --- KPI delta rendering ---
     # Window is explicit ("from X to Y") so readers don't have to guess
@@ -824,6 +835,7 @@ th[aria-sort="descending"] button.sort-btn::after {{ content: "▼"; font-size: 
 th[aria-sort="none"] button.sort-btn::after {{ content: "↕"; font-size: 0.8em; color: var(--muted); opacity: 0.6; }}
 
 .row-hidden {{ display: none; }}
+tr:target, tr:focus {{ outline: 3px solid var(--focus); outline-offset: -3px; }}
 
 .table-footnote {{
   margin: 0.6rem 0 0;
@@ -1209,6 +1221,34 @@ new Chart(document.getElementById("ts-chart"), {{
         : "Showing " + visible + " of " + baseCount + " " + noun + " matching \\u201C" + input.value + "\\u201D";
     }});
   }});
+}})();
+</script>
+<script>
+// --- Links to a study row (index.html#study-38528, from the inventory page) ---
+// Its own script element, so it still runs if the chart library fails to load.
+// The tables sit inside <details>; a collapsed one would hide the target row, so open
+// the enclosing section and scroll to the row on load and whenever the hash changes.
+(function() {{
+  function showStudy() {{
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id.startsWith("study-")) return;
+    const row = document.getElementById(id);
+    if (!row) return;
+    let el = row.parentElement;
+    while (el) {{
+      if (el.tagName === "DETAILS") el.open = true;
+      el = el.parentElement;
+    }}
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.scrollIntoView({{ block: "center", behavior: reduce ? "auto" : "smooth" }});
+    // Move keyboard focus to the row too, so Tab continues from it.
+    row.setAttribute("tabindex", "-1");
+    row.focus({{ preventScroll: true }});
+  }}
+  window.addEventListener("hashchange", showStudy);
+  showStudy();
+  // Once more after the chart and fonts have laid out, since they move the tables down.
+  window.addEventListener("load", showStudy);
 }})();
 </script>
 </body>
