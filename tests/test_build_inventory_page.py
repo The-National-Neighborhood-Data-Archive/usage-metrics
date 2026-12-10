@@ -214,7 +214,8 @@ def test_downloads_column_from_dashboard_figures(tmp_path):
     out = tmp_path / "docs"
     bip.build(src, out, built="2026-12-01", downloads={"2": 12345})
     page = (out / "inventory.html").read_text(encoding="utf-8")
-    assert '<th scope="col" class="num">Downloads</th>' in page
+    assert 'data-type="num">Downloads</button></th>' in page
+    assert '<td class="num" data-sort="12345">' in page
     assert '<a href="index.html#study-2">12,345<span class="visually-hidden"> downloads' in page
     assert "How this is calculated" in page and 'index.html#methodology-heading' in page
     # A listed dataset the snapshot does not have yet shows Not available, unlinked.
@@ -359,3 +360,24 @@ def test_years_in_use_newest_first_and_complete():
                {"years_start": "", "years_end": ""}]
     assert bip.years_in_use(records) == [2010, 2009, 2008, 2007, 2006, 2005, 2004]
     assert bip.years_in_use([]) == []
+
+
+def test_rows_link_to_their_variables_and_sort(tmp_path):
+    src = make_input(tmp_path)
+    write(src / "variables.csv", [
+        {"study_id": "2", "variable": "zoning_x", "label": "X", "type": "decimal",
+         "role": "measure", "notes": ""}])
+    out = tmp_path / "docs"
+    bip.build(src, out, built="2026-12-01", downloads=None)
+    page = (out / "inventory.html").read_text(encoding="utf-8")
+    zoning = page.split("Zoning &lt;test&gt;</a>")[1].split("</tr>")[0]
+    assert ('<a href="variables.html?dataset=2">Browse its variables<span class="visually-hidden">'
+            ' in ') in zoning
+    air = page.split("Air Quality</a>")[1].split("</tr>")[0]
+    assert "variables.html?dataset=" not in air
+    assert '<th scope="col" aria-sort="ascending"><button type="button" class="sort-btn"' in page
+    assert '<td data-sort="20241014">V1' in page
+    assert '<td data-sort="2004">' in page
+    # The search box comes before the topic buttons, and the summary is one line.
+    assert page.index('id="inv-search"') < page.index('id="topic-filter"')
+    assert '<ul class="stats-line" aria-label="Summary">' in page and 'class="kpi"' not in page

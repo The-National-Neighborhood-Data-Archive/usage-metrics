@@ -40,7 +40,8 @@ import shutil
 from datetime import date
 from pathlib import Path
 
-from page_parts import GEO_ORDER, NAV_CSS, STATS_CSS, geo_levels_text, nav_html, stats_html
+from page_parts import (GEO_ORDER, NAV_CSS, STATS_LINE_CSS, geo_levels_text, nav_html,
+                        stats_line_html)
 
 INPUT_DIR = Path("public_inventory")
 OUTPUT_DIR = Path("docs")
@@ -210,15 +211,15 @@ def load_downloads(data_dir: Path = DATA_DIR, inventory_csv: Path = INVENTORY_CS
 
 
 STYLE = """:root {
-  --nanda-blue-dark: #01528a;
-  --nanda-blue-light: #1499d6;
+  --nanda-blue-dark: #004a98;
+  --nanda-blue-light: #1d9add;
   --bg: #ffffff;
   --surface: #ffffff;
   --text: #1a2c5b;
   --muted: #555555;
   --border: #d0d7de;
   --row-hover: #eaf4fb;
-  --focus: #ff8a00;
+  --focus: #004a98;
 }
 * { box-sizing: border-box; }
 html { overflow-x: hidden; }
@@ -295,7 +296,15 @@ footer p { margin: 0; }
   section { padding: 1.1rem; }
   th, td { padding: 0.5rem 0.55rem; }
 }
-""" + NAV_CSS + STATS_CSS
+.sort-btn { appearance: none; background: transparent; border: 0; padding: 0; margin: 0; font: inherit;
+  font-weight: 700; color: inherit; cursor: pointer; text-align: inherit; display: inline-flex;
+  align-items: center; gap: 0.35rem; }
+th.num .sort-btn { justify-content: flex-end; width: 100%; }
+.sort-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+th[aria-sort="ascending"] .sort-btn::after { content: "\\25B2"; font-size: 0.75em; color: var(--nanda-blue-dark); }
+th[aria-sort="descending"] .sort-btn::after { content: "\\25BC"; font-size: 0.75em; color: var(--nanda-blue-dark); }
+th[aria-sort="none"] .sort-btn::after { content: "\\2195"; font-size: 0.8em; color: var(--muted); }
+""" + NAV_CSS + STATS_LINE_CSS
 
 
 def downloads_cell(sid: str, title: str, downloads: dict[str, int] | None) -> str:
@@ -304,8 +313,8 @@ def downloads_cell(sid: str, title: str, downloads: dict[str, int] | None) -> st
     published after the last scrape). The link's name carries the dataset title for screen
     readers, so a list of links is not forty bare numbers."""
     if downloads is None or sid not in downloads:
-        return '<td class="num"><span class="muted">Not available</span></td>'
-    return (f'<td class="num"><a href="index.html#study-{html.escape(sid)}">{downloads[sid]:,}'
+        return '<td class="num" data-sort=""><span class="muted">Not available</span></td>'
+    return (f'<td class="num" data-sort="{downloads[sid]}"><a href="index.html#study-{html.escape(sid)}">{downloads[sid]:,}'
             f'<span class="visually-hidden"> downloads, see the usage dashboard row for '
             f'{html.escape(title.removeprefix(NANDA_PREFIX))}</span></a></td>')
 
@@ -319,7 +328,7 @@ def plain_quotes(text: str) -> str:
     return text.translate(QUOTES)
 
 
-def row_html(r: dict, downloads: dict[str, int] | None = None) -> str:
+def row_html(r: dict, downloads: dict[str, int] | None = None, has_variables: bool = False) -> str:
     e = html.escape
     sid = e(r["study_id"])
     link = r.get("doi_url") or r.get("landing_url") or ""
@@ -341,6 +350,8 @@ def row_html(r: dict, downloads: dict[str, int] | None = None) -> str:
     vdate_html = f'<br><time class="muted small" datetime="{e(vdate)}">{e(vdate)}</time>' if vdate else ""
     doi = r.get("doi", "")
     doi_html = f'<p class="small">DOI: <a href="{e(r.get("doi_url", ""))}">{e(doi)}</a></p>' if doi else ""
+    vars_html = (f'\n    <p class="small"><a href="variables.html?dataset={sid}">Browse its variables'
+                 f'<span class="visually-hidden"> in {title}</span></a></p>') if has_variables else ""
     start, end = r.get("years_start", ""), r.get("years_end", "")
     # Coverage is searchable by each area name ("Alaska", "Puerto Rico", "territories"), by
     # the shown text ("50 states"), and by each state or territory in an area ("Colorado").
@@ -353,7 +364,7 @@ def row_html(r: dict, downloads: dict[str, int] | None = None) -> str:
             if (start or end).isdigit() and (end or start).isdigit() else "")
     geo_levels = "|".join(sorted(r.get("geo_levels", set())))
     return f"""<tr data-search="{e(search_text)}" data-topics="{e("|".join(topics))}" data-geo="{e(geo_levels)}"{span}>
-  <td class="title-cell">{title_html}{desc_html}{doi_html}
+  <td class="title-cell" data-sort="{e(r["title"].removeprefix(NANDA_PREFIX).casefold())}">{title_html}{desc_html}{doi_html}{vars_html}
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> {title}</span></summary>
       <p id="cite-{sid}" class="citation">{e(r.get("citation", ""))}</p>
@@ -362,12 +373,12 @@ def row_html(r: dict, downloads: dict[str, int] | None = None) -> str:
     </details>
   </td>
   <td>{authors}</td>
-  <td>{years}</td>
+  <td data-sort="{e(start or end)}">{years}</td>
   <td>{geos_html}</td>
   <td>{cov_html}</td>
   <td>{topics_html}</td>
   {downloads_cell(r["study_id"], r["title"], downloads)}
-  <td>{version}{vdate_html}</td>
+  <td data-sort="{e(vdate.replace("-", ""))}">{version}{vdate_html}</td>
 </tr>"""
 
 
@@ -397,11 +408,15 @@ def years_in_use(records: list[dict]) -> list[int]:
     return list(range(max(years), min(years) - 1, -1)) if years else []
 
 
-def page_html(records: list[dict], built: str, downloads: dict[str, int] | None = None) -> str:
+def page_html(records: list[dict], built: str, downloads: dict[str, int] | None = None,
+              with_variables: set[str] | None = None) -> str:
     e = html.escape
-    rows = "\n".join(row_html(r, downloads) for r in records)
+    with_variables = with_variables or set()
+    rows = "\n".join(row_html(r, downloads, r["study_id"] in with_variables) for r in records)
     n = len(records)
-    stats = stats_html(summary_tiles(records))
+    # The tiles' figures as one line, so the search box is near the top of the page.
+    stats = stats_line_html([(value, label[0].lower() + label[1:], "")
+                             for label, value, _ in summary_tiles(records)])
     files = (f'<li><a href="{DOWNLOAD_DIR_NAME}/{WORKBOOK_NAME}" download>{WORKBOOK_NAME}</a>'
              ' (one Excel workbook, for forwarding)</li>')
     csv_files = "".join(
@@ -440,7 +455,6 @@ def page_html(records: list[dict], built: str, downloads: dict[str, int] | None 
 {stats}
 <section aria-labelledby="datasets-heading">
   <h2 id="datasets-heading">{n} published datasets</h2>
-  <div class="topic-filter" id="topic-filter" role="group" aria-label="Filter by topic"></div>
   <div class="filter-row">
     <label for="inv-search">Search</label>
     <input type="search" id="inv-search" placeholder="Title, topic, author, state, geography, year, or DOI" aria-describedby="inv-count">
@@ -453,20 +467,21 @@ def page_html(records: list[dict], built: str, downloads: dict[str, int] | None 
     </div>
     <p class="filter-count" id="inv-count" aria-live="polite">Showing all {n} datasets</p>
   </div>
+  <div class="topic-filter" id="topic-filter" role="group" aria-label="Filter by topic"></div>
   <div class="table-scroll">
     <table>
-      <caption class="visually-hidden">Published NaNDA datasets, sorted by title</caption>
+      <caption class="visually-hidden">Published NaNDA datasets, sorted by title. Column headers with buttons sort the table.</caption>
       <colgroup><col class="col-title"><col><col><col><col><col><col><col></colgroup>
       <thead>
         <tr>
-          <th scope="col">Dataset</th>
+          <th scope="col" aria-sort="ascending"><button type="button" class="sort-btn" data-type="text">Dataset</button></th>
           <th scope="col">Authors</th>
-          <th scope="col">Years</th>
+          <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-type="num">Years</button></th>
           <th scope="col">Geographies</th>
           <th scope="col">Coverage</th>
           <th scope="col">Topics</th>
-          <th scope="col" class="num">Downloads</th>
-          <th scope="col">Version</th>
+          <th scope="col" class="num" aria-sort="none"><button type="button" class="sort-btn" data-type="num">Downloads</button></th>
+          <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-type="num">Version</button></th>
         </tr>
       </thead>
       <tbody>
@@ -567,6 +582,28 @@ def page_html(records: list[dict], built: str, downloads: dict[str, int] | None 
     apply();
     search.focus();
   }});
+  // Sortable columns. Each sortable cell carries data-sort; a blank value (no download
+  // count, no year) always goes last. Numbers sort high to low first, text A to Z.
+  const tbody = document.querySelector("tbody");
+  const ths = Array.from(document.querySelectorAll("thead th"));
+  ths.forEach(function (th, i) {{
+    const btn = th.querySelector(".sort-btn");
+    if (!btn) return;
+    btn.addEventListener("click", function () {{
+      const num = btn.dataset.type === "num";
+      const now = th.getAttribute("aria-sort");
+      const asc = now === "none" ? !num : now === "descending";
+      ths.forEach(function (x) {{ if (x.hasAttribute("aria-sort")) x.setAttribute("aria-sort", "none"); }});
+      th.setAttribute("aria-sort", asc ? "ascending" : "descending");
+      const sorted = rows.slice().sort(function (a, b) {{
+        const av = a.cells[i].dataset.sort || "", bv = b.cells[i].dataset.sort || "";
+        if (!av || !bv) return (!av) - (!bv);
+        const c = num ? Number(av) - Number(bv) : av.localeCompare(bv);
+        return asc ? c : -c;
+      }});
+      sorted.forEach(function (r) {{ tbody.appendChild(r); }});
+    }});
+  }});
   document.querySelectorAll(".copy-btn").forEach(function (btn) {{
     btn.addEventListener("click", function () {{
       const text = document.getElementById(btn.dataset.target).textContent;
@@ -649,6 +686,13 @@ def write_workbook(records: list[dict], input_dir: Path, path: Path,
     wb.save(path)
 
 
+def variable_study_ids(input_dir: Path) -> set[str]:
+    """Study IDs with at least one variable in variables.csv, so their inventory rows link to
+    the variable search. Empty when there is no variables.csv."""
+    path = input_dir / "variables.csv"
+    return {v["study_id"] for v in read_csv(path)} if path.exists() else set()
+
+
 def build(input_dir: Path = INPUT_DIR, output_dir: Path = OUTPUT_DIR, built: str | None = None,
           downloads: dict[str, int] | None = None) -> int:
     records = load(input_dir)
@@ -656,7 +700,8 @@ def build(input_dir: Path = INPUT_DIR, output_dir: Path = OUTPUT_DIR, built: str
         raise SystemExit("public_inventory/datasets.csv has no rows; refusing to write an empty page.")
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "inventory.html").write_text(
-        page_html(records, built or date.today().isoformat(), downloads), encoding="utf-8")
+        page_html(records, built or date.today().isoformat(), downloads,
+              variable_study_ids(input_dir)), encoding="utf-8")
     dl = output_dir / DOWNLOAD_DIR_NAME
     dl.mkdir(exist_ok=True)
     for t in TABLES:

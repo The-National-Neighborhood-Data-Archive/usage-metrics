@@ -104,3 +104,20 @@ def test_no_variable_topics_csv_builds_without_topic_filter(tmp_path):
     assert 'id="var-topic"' not in page
     assert "variable_topics.csv" not in page
     assert not (out / "inventory-data" / "variable_topics.csv").exists()
+
+
+def test_variables_grouped_by_dataset_with_dataset_filter(tmp_path):
+    src = make_input(tmp_path)
+    out = tmp_path / "docs"
+    bvp.build(src, out, built="2026-12-10")
+    page = (out / "variables.html").read_text(encoding="utf-8")
+    # The title is written once, on the group's heading row, and searched there.
+    assert page.count("Parks &lt;test&gt;</a>") == 1
+    assert '<tbody class="ds-group" id="study-1" data-study="1" data-search="parks &lt;test&gt; 1">' in page
+    assert '<th scope="rowgroup" colspan="5">' in page
+    assert '<th scope="col">Dataset</th>' not in page
+    assert ('<label for="var-dataset">Dataset</label>\n    <select id="var-dataset"><option value="">All'
+            '</option><option value="1">Parks &lt;test&gt;</option></select></span>') in page
+    assert 'URLSearchParams(location.search).get("dataset")' in page
+    row = page.split('data-role="measure"')[1].split("</tr>")[0]
+    assert "parks &lt;test&gt;" not in row.split('data-search="')[1].split('"')[0]
