@@ -236,7 +236,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
 header { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 1.5rem; }
 .header-logo { display: flex; justify-content: center; }
-.header-logo .logo { height: 120px; width: auto; max-width: 100%; display: block; }
+.header-logo .logo { height: 140px; width: auto; max-width: 100%; display: block; }
 h1 { margin: 0; font-size: clamp(1.4rem, 2.5vw, 1.8rem); line-height: 1.2; }
 .tagline { margin: 0.35rem 0 0; color: var(--muted); max-width: 70ch; }
 section { border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; background: var(--surface); }
@@ -285,7 +285,7 @@ footer ul { list-style: none; padding: 0; margin: 0 0 0.75rem; display: flex; fl
 footer a { font-weight: 700; }
 footer p { margin: 0; }
 @media (max-width: 600px) {
-  .header-logo .logo { height: 72px; }
+  .header-logo .logo { height: 80px; }
   section { padding: 1.1rem; }
   th, td { padding: 0.5rem 0.55rem; }
 }
