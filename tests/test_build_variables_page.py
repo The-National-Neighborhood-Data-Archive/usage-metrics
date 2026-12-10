@@ -123,8 +123,8 @@ def test_variables_grouped_by_dataset_with_dataset_filter(tmp_path):
     assert "parks &lt;test&gt;" not in row.split('data-search="')[1].split('"')[0]
 
 
-def test_short_names_drop_geography_and_years_unless_needed():
-    names = bvp.short_names({
+def test_short_names_drop_geography_and_years_and_share_options():
+    titles = {
         "1": "Crimes by County, United States, 2002-2014",
         "2": "Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2016-2020",
         "3": "Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2018-2022",
@@ -133,17 +133,15 @@ def test_short_names_drop_geography_and_years_unless_needed():
         "6": "PRISM Climate of Census Tracts, United States, 1981-2024",
         "7": "School District Characteristics and School Counts by Census Tract, ZIP Code Tabulation Area, and School District, 2000-2018",
         "8": "Something Unusual",
-    })
-    assert names == {
-        "1": "Crimes",
-        "2": "Essential Workers, 2016-2020",
-        "3": "Essential Workers, 2018-2022",
-        "4": "Education and Training Services (Census Tract)",
-        "5": "Education and Training Services (ZIP Code Tabulation Area)",
-        "6": "PRISM Climate",
-        "7": "School District Characteristics and School Counts",
-        "8": "Something Unusual",
     }
+    assert bvp.dataset_options(titles) == [
+        ("1", "Crimes"),
+        ("4,5", "Education and Training Services"),
+        ("2,3", "Essential Workers"),
+        ("6", "PRISM Climate"),
+        ("7", "School District Characteristics and School Counts"),
+        ("8", "Something Unusual"),
+    ]
 
 
 def test_year_filter_and_group_years(tmp_path):

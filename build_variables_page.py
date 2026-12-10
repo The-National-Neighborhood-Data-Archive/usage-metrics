@@ -25,7 +25,6 @@ from __future__ import annotations
 import html
 import re
 import shutil
-from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -114,25 +113,24 @@ TITLE_PARTS = re.compile(
 
 
 def short_names(titles: dict[str, str]) -> dict[str, str]:
-    """study_id -> the title without its geography and years, for the Dataset filter. Where two
-    datasets would share a name, the years are added back ("Essential Workers, 2016-2020"),
-    and where that still matches, the geography instead ("Education and Training Services
-    (Census Tract)"). A title that doesn't fit the usual pattern is kept whole."""
-    parts = {}
+    """study_id -> the title without its geography and years, for the Dataset filter. Datasets
+    that share a name (Essential Workers 2016-2020 and 2018-2022) share one option, since the
+    Geography and Year filters tell them apart. A title that doesn't fit the usual pattern is
+    kept whole."""
+    out = {}
     for sid, t in titles.items():
         m = TITLE_PARTS.match(t)
-        parts[sid] = (m["topic"], m["geo"], m["years"]) if m else (t, "", "")
-    topics = Counter(p[0] for p in parts.values())
-    with_years = Counter(f"{p[0]}, {p[2]}" for p in parts.values() if topics[p[0]] > 1)
-    out = {}
-    for sid, (topic, geo, years) in parts.items():
-        if topics[topic] == 1 or not (geo or years):
-            out[sid] = topic if topics[topic] == 1 else titles[sid]
-        elif with_years[f"{topic}, {years}"] == 1:
-            out[sid] = f"{topic}, {years}"
-        else:
-            out[sid] = f"{topic} ({geo})"
+        out[sid] = m["topic"] if m else t
     return out
+
+
+def dataset_options(titles: dict[str, str]) -> list[tuple[str, str]]:
+    """(value, name) for each Dataset filter option, by name. The value lists the option's
+    study IDs, comma-separated."""
+    by_name: dict[str, list[str]] = {}
+    for sid, name in short_names(titles).items():
+        by_name.setdefault(name, []).append(sid)
+    return [(",".join(sorted(ids)), name) for name, ids in sorted(by_name.items(), key=lambda x: x[0].casefold())]
 
 
 def notes_html(notes: str) -> str:
@@ -233,10 +231,9 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
         (str(len(geo_names)), "geography levels", ""),
         (f"{n_measures:,}", "measures", f"plus {n - n_measures:,} ID and time variables"),
     ])
-    shorts = short_names({r["study_id"]: r["title"] for r in records})
-    dataset_options = "".join(
-        f'<option value="{e(sid)}">{e(t)}</option>'
-        for sid, t in sorted(shorts.items(), key=lambda x: x[1].casefold()))
+    dataset_opts = "".join(
+        f'<option value="{e(ids)}">{e(name)}</option>'
+        for ids, name in dataset_options({r["study_id"]: r["title"] for r in records}))
     datasets = {r["study_id"]: r for r in records}.values()
     year_options = "".join(f'<option value="{y}">{y}</option>' for y in years_in_use(list(datasets)))
     downloads = "".join(
@@ -278,7 +275,7 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
   </div>
   <div class="filter-row">{topic_filter}
     <span class="field"><label for="var-dataset">Dataset</label>
-    <select id="var-dataset"><option value="">All</option>{dataset_options}</select></span>
+    <select id="var-dataset"><option value="">All</option>{dataset_opts}</select></span>
     <span class="field"><label for="var-geo">Geography</label>
     <select id="var-geo"><option value="">All</option>{options}</select></span>
     <span class="field"><label for="var-year">Year</label>
@@ -334,7 +331,13 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
   const hidden = {list(HIDDEN_ROLES)!r};
   // ?dataset=<study ID> (the inventory page links here that way) picks the dataset.
   const wanted = new URLSearchParams(location.search).get("dataset");
-  if (wanted && dataset.querySelector('option[value="' + CSS.escape(wanted) + '"]')) dataset.value = wanted;
+  // An option can hold several study IDs ("1,2"); pick the one that lists the wanted ID.
+  const exact = wanted && Array.from(dataset.options).find(function (o) {{ return o.value === wanted; }});
+  const match = exact || (wanted && Array.from(dataset.options).find(function (o) {{ return o.value.split(",").includes(wanted); }}));
+  // A link from the inventory shows just its own dataset, even when the option it picks covers
+  // two; choosing from the dropdown clears that.
+  let only = match && !exact ? wanted : "";
+  if (match) dataset.value = match.value;
   function apply() {{
     const q = search.value.trim().toLowerCase();
     const g = geo.value;
@@ -349,7 +352,7 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
       const covers = function (yr) {{
         return grp.dataset.start && Number(grp.dataset.start) <= yr && yr <= Number(grp.dataset.end);
       }};
-      const inSet = (!d || grp.dataset.study === d) && (y === null || covers(y));
+      const inSet = (only ? grp.dataset.study === only : (!d || d.split(",").includes(grp.dataset.study))) && (y === null || covers(y));
       // Words that match the dataset's title, study ID, or years match all of its variables.
       const groupHit = words.map(function (w) {{
         return grp.dataset.search.includes(w) || (/^\\d{{4}}$/.test(w) && covers(Number(w)));
@@ -370,6 +373,7 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
       (ids.checked ? "" : " (ID and time variables hidden)");
   }}
   dataset.addEventListener("change", function () {{
+    only = "";
     const url = new URL(location.href);
     if (dataset.value) url.searchParams.set("dataset", dataset.value);
     else url.searchParams.delete("dataset");
