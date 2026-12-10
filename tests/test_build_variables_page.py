@@ -121,3 +121,41 @@ def test_variables_grouped_by_dataset_with_dataset_filter(tmp_path):
     assert 'URLSearchParams(location.search).get("dataset")' in page
     row = page.split('data-role="measure"')[1].split("</tr>")[0]
     assert "parks &lt;test&gt;" not in row.split('data-search="')[1].split('"')[0]
+
+
+def test_short_names_drop_geography_and_years_unless_needed():
+    names = bvp.short_names({
+        "1": "Crimes by County, United States, 2002-2014",
+        "2": "Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2016-2020",
+        "3": "Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2018-2022",
+        "4": "Education and Training Services by Census Tract, United States, 2003-2017",
+        "5": "Education and Training Services by ZIP Code Tabulation Area, United States, 2003-2017",
+        "6": "PRISM Climate of Census Tracts, United States, 1981-2024",
+        "7": "School District Characteristics and School Counts by Census Tract, ZIP Code Tabulation Area, and School District, 2000-2018",
+        "8": "Something Unusual",
+    })
+    assert names == {
+        "1": "Crimes",
+        "2": "Essential Workers, 2016-2020",
+        "3": "Essential Workers, 2018-2022",
+        "4": "Education and Training Services (Census Tract)",
+        "5": "Education and Training Services (ZIP Code Tabulation Area)",
+        "6": "PRISM Climate",
+        "7": "School District Characteristics and School Counts",
+        "8": "Something Unusual",
+    }
+
+
+def test_year_filter_and_group_years(tmp_path):
+    src = make_input(tmp_path)
+    rows = list(csv.DictReader(open(src / "datasets.csv", encoding="utf-8")))
+    for r in rows:
+        r.update(years_start="2018", years_end="2020")
+    write(src / "datasets.csv", rows)
+    out = tmp_path / "docs"
+    bvp.build(src, out, built="2026-12-10")
+    page = (out / "variables.html").read_text(encoding="utf-8")
+    assert 'data-search="parks &lt;test&gt; 1" data-start="2018" data-end="2020">' in page
+    assert ('<select id="var-year"><option value="">All</option><option value="2020">2020</option>'
+            '<option value="2019">2019</option><option value="2018">2018</option></select>') in page
+    assert r"(/^\d{4}$/.test(w) && covers(Number(w)))" in page
