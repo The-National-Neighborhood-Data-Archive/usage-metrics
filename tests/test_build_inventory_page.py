@@ -275,14 +275,22 @@ def test_topic_buttons_sort_like_the_website(tmp_path):
     assert bip.topics_in_use(bip.load(src)) == ["Arts and Entertainment", "Community and Civic Life", "COVID-19"]
 
 
-def test_workbook_is_byte_identical_across_builds(tmp_path):
+def test_workbook_is_byte_identical_across_builds(tmp_path, monkeypatch):
+    import time
     src = make_input(tmp_path)
     add_topics_and_descriptions(src)
     a, b = tmp_path / "a", tmp_path / "b"
     bip.build(src, a, built="2026-12-01", downloads={"2": 7})
+    # The second build runs "a minute later", so a clock time in the file would show.
+    real = time.time
+    monkeypatch.setattr(time, "time", lambda: real() + 60)
     bip.build(src, b, built="2026-12-01", downloads={"2": 7})
     name = bip.DOWNLOAD_DIR_NAME + "/" + bip.WORKBOOK_NAME
     assert (a / name).read_bytes() == (b / name).read_bytes()
+    # openpyxl writes the save's clock time as the modified date; the build sets it back.
+    import zipfile
+    core = zipfile.ZipFile(a / name).read("docProps/core.xml").decode()
+    assert ">2026-12-01T00:00:00Z</dcterms:modified>" in core
 
 
 def test_workbook_numbers_are_numbers_and_missing_downloads_say_so(tmp_path):

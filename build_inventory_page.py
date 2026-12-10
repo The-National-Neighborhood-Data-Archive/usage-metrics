@@ -684,6 +684,28 @@ def write_workbook(records: list[dict], input_dir: Path, path: Path,
         for i, cell in enumerate(w[1], start=1):
             w.column_dimensions[get_column_letter(i)].width = WORKBOOK_WIDTHS.get(cell.value, 14)
     wb.save(path)
+    fix_zip_times(path, stamp)
+
+
+def fix_zip_times(path: Path, stamp) -> None:
+    """Rewrite the .xlsx (a zip file) with every entry dated `stamp`. openpyxl stamps each
+    entry with the clock time of the save, so two builds a second or two apart gave
+    different bytes: a spurious commit of the workbook, and a test that failed now and then.
+    openpyxl also overwrites the document's modified time with the clock on save, so that is
+    set back to `stamp` here too."""
+    import re
+    import zipfile
+    with zipfile.ZipFile(path) as z:
+        entries = [(i, z.read(i.filename)) for i in z.infolist()]
+    when = stamp.strftime("%Y-%m-%dT%H:%M:%SZ").encode()
+    entries = [(i, re.sub(rb"(<dcterms:modified[^>]*>)[^<]*", rb"\g<1>" + when, d)
+                if i.filename == "docProps/core.xml" else d) for i, d in entries]
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for info, data in entries:
+            fixed = zipfile.ZipInfo(info.filename, date_time=stamp.timetuple()[:6])
+            fixed.compress_type = zipfile.ZIP_DEFLATED
+            fixed.external_attr = info.external_attr
+            z.writestr(fixed, data)
 
 
 def variable_study_ids(input_dir: Path) -> set[str]:
