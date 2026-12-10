@@ -62,3 +62,45 @@ def test_no_variables_csv_skips_page(tmp_path):
     (src / "variables.csv").unlink()
     assert bvp.build(src, tmp_path / "docs") is None
     assert not (tmp_path / "docs" / "variables.html").exists()
+
+
+def test_topic_filter_column_and_download(tmp_path):
+    src = make_input(tmp_path)
+    write(src / "variable_topics.csv", [
+        {"study_id": "1", "variable": "count_parks", "topic": "Parks and Recreation"},
+        {"study_id": "1", "variable": "count_parks", "topic": "Health Care"},
+    ])
+    out = tmp_path / "docs"
+    bvp.build(src, out, built="2026-12-10")
+    page = (out / "variables.html").read_text(encoding="utf-8")
+    assert '<label for="var-topic">Topic</label>' in page
+    # Options in alphabetical order, after All.
+    assert ('<option value="">All</option><option value="Health Care">Health Care</option>'
+            '<option value="Parks and Recreation">Parks and Recreation</option>') in page
+    assert 'data-topics="Health Care|Parks and Recreation"' in page
+    assert "<td>Health Care, Parks and Recreation</td>" in page
+    assert '<th scope="col">Topics</th>' in page
+    # The ID variable has no topic.
+    assert 'data-role="geography id" data-geo="ZCTA" data-topics=""' in page
+    assert "assigned automatically" in page
+    assert "variable_topics.csv" in page
+    assert (out / "inventory-data" / "variable_topics.csv").exists()
+
+
+def test_topics_are_searchable(tmp_path):
+    src = make_input(tmp_path)
+    write(src / "variable_topics.csv", [
+        {"study_id": "1", "variable": "count_parks", "topic": "Parks and Recreation"}])
+    records, _ = bvp.load(src)
+    row = bvp.row_html(next(r for r in records if r["variable"] == "count_parks"))
+    assert "parks and recreation" in row.split('data-search="')[1]
+
+
+def test_no_variable_topics_csv_builds_without_topic_filter(tmp_path):
+    src = make_input(tmp_path)
+    out = tmp_path / "docs"
+    assert bvp.build(src, out, built="2026-12-10") == 2
+    page = (out / "variables.html").read_text(encoding="utf-8")
+    assert 'id="var-topic"' not in page
+    assert "variable_topics.csv" not in page
+    assert not (out / "inventory-data" / "variable_topics.csv").exists()

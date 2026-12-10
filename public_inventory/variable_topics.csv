@@ -1,0 +1,2408 @@
+study_id,variable,topic
+38506,reg_voters,Voting and Elections
+38506,ballots_cast,Voting and Elections
+38506,cvap,Voting and Elections
+38506,reg_voters_pct,Voting and Elections
+38506,voter_turnout_pct,Voting and Elections
+38506,reg_voter_turnout_pct,Voting and Elections
+38506,pres_dem_votes,Voting and Elections
+38506,pres_rep_votes,Voting and Elections
+38506,sen_dem_votes,Voting and Elections
+38506,sen_rep_votes,Voting and Elections
+38506,pres_dem_ratio,Voting and Elections
+38506,pres_rep_ratio,Voting and Elections
+38506,sen_dem_ratio,Voting and Elections
+38506,sen_rep_ratio,Voting and Elections
+38506,partisan_index_dem,Voting and Elections
+38506,partisan_index_rep,Voting and Elections
+38528,aland10,Land Cover and Urbanicity
+38528,totpop,Population and Demographics
+38528,popden,Population and Demographics
+38528,phispanic,Population and Demographics
+38528,pnhwhite,Population and Demographics
+38528,pnhblack,Population and Demographics
+38528,pfborn,Population and Demographics
+38528,plimeng,Population and Demographics
+38528,ped1,Education and Job Training
+38528,ped2,Education and Job Training
+38528,ped3,Education and Job Training
+38528,pfaminclt40k,Income and Poverty
+38528,pfamincge40lt75k,Income and Poverty
+38528,pfamincge75lt125k,Income and Poverty
+38528,pfamincge125k,Income and Poverty
+38528,pnvmar,Population and Demographics
+38528,p18yr_,Population and Demographics
+38528,p18_29,Population and Demographics
+38528,p30_39,Population and Demographics
+38528,p40_49,Population and Demographics
+38528,p50_69,Population and Demographics
+38528,pge70,Population and Demographics
+38528,punemp,Population and Demographics
+38528,punemp,Jobs and Workers
+38528,pprof,Jobs and Workers
+38528,ppov,Income and Poverty
+38528,ppubas,Income and Poverty
+38528,pfhfam,Population and Demographics
+38528,psngpnt,Population and Demographics
+38528,pownoc,Housing and Mortgages
+38528,affluence,Income and Poverty
+38528,affluence,Jobs and Workers
+38528,affluence,Education and Job Training
+38528,disadvantage,Income and Poverty
+38528,ethnicimmigrant,Population and Demographics
+38528,medfaminc,Income and Poverty
+38528,medfaminc_nhwhite,Population and Demographics
+38528,medfaminc_nhwhite,Income and Poverty
+38528,medfaminc_black,Population and Demographics
+38528,medfaminc_black,Income and Poverty
+38528,medfaminc_hispanic,Population and Demographics
+38528,medfaminc_hispanic,Income and Poverty
+38528,ratio_medfaminc_nhwtob,Population and Demographics
+38528,ratio_medfaminc_nhwtob,Income and Poverty
+38528,ratio_medfaminc_nhwtohisp,Population and Demographics
+38528,ratio_medfaminc_nhwtohisp,Income and Poverty
+38528,aland,Land Cover and Urbanicity
+38559,households,Housing and Mortgages
+38559,n_internet_sub,Internet and Broadband
+38559,n_broadband_any_sub,Internet and Broadband
+38559,n_broadband_dsl_cable_sub,Internet and Broadband
+38559,n_broadband_satellite_sub,Internet and Broadband
+38559,n_broadband_cellular_sub,Internet and Broadband
+38559,n_internet_no_sub,Internet and Broadband
+38559,n_no_internet_acc,Internet and Broadband
+38559,n_computer_with_broadband,Internet and Broadband
+38559,n_computer,Internet and Broadband
+38559,n_laptop_desktop,Internet and Broadband
+38559,n_smartphone_tablet,Internet and Broadband
+38559,n_no_computer,Internet and Broadband
+38559,p_internet_sub,Internet and Broadband
+38559,p_broadband_any_sub,Internet and Broadband
+38559,p_broadband_fixed_sub,Internet and Broadband
+38559,p_broadband_satellite_sub,Internet and Broadband
+38559,p_broadband_cellular_sub,Internet and Broadband
+38559,p_internet_no_sub,Internet and Broadband
+38559,p_no_internet_acc,Internet and Broadband
+38559,p_computer_with_broadband,Internet and Broadband
+38559,p_computer,Internet and Broadband
+38559,p_laptop_desktop,Internet and Broadband
+38559,p_smartphone_tablet,Internet and Broadband
+38559,p_no_computer,Internet and Broadband
+38567,avg_download_speed,Internet and Broadband
+38567,avg_upload_speed,Internet and Broadband
+38567,tot_hs_providers,Internet and Broadband
+38567,res_hs_providers,Internet and Broadband
+38567,rfhsc_per_1000_hhs,Internet and Broadband
+38567,rfhsc_per_1000_hhs_10_1,Internet and Broadband
+38569,all_school,Education and Job Training
+38569,elem,Education and Job Training
+38569,middle,Education and Job Training
+38569,high,Education and Job Training
+38569,public_school,Education and Job Training
+38569,public_trad,Education and Job Training
+38569,public_charter,Education and Job Training
+38569,public_magnet,Education and Job Training
+38569,pub_elem,Education and Job Training
+38569,pub_middle,Education and Job Training
+38569,pub_high,Education and Job Training
+38569,public_trad_elem,Education and Job Training
+38569,public_trad_middle,Education and Job Training
+38569,public_trad_high,Education and Job Training
+38569,public_charter_elem,Education and Job Training
+38569,public_charter_middle,Education and Job Training
+38569,public_charter_high,Education and Job Training
+38569,public_magnet_elem,Education and Job Training
+38569,public_magnet_middle,Education and Job Training
+38569,public_magnet_high,Education and Job Training
+38569,private_school,Education and Job Training
+38569,private_elem,Education and Job Training
+38569,private_middle,Education and Job Training
+38569,private_high,Education and Job Training
+38569,lea_name,Education and Job Training
+38569,enrollment,Education and Job Training
+38569,white,Education and Job Training
+38569,hispanic,Education and Job Training
+38569,black,Education and Job Training
+38569,asian,Education and Job Training
+38569,aian,Education and Job Training
+38569,nhpi,Education and Job Training
+38569,two_or_more_races,Education and Job Training
+38569,unknown_race,Education and Job Training
+38569,free_reduced_lunch,Education and Job Training
+38569,free_reduced_lunch_ratio,Education and Job Training
+38569,english_language_learners,Education and Job Training
+38569,teachers_fte,Education and Job Training
+38569,student_teacher_ratio,Education and Job Training
+38569,librarian_specialists_fte,Education and Job Training
+38569,guidance_counselors_fte,Education and Job Training
+38569,school_counselors_fte,Education and Job Training
+38569,public_schools,Education and Job Training
+38569,public_elem,Education and Job Training
+38569,public_middle,Education and Job Training
+38569,public_high,Education and Job Training
+38569,all_schools,Education and Job Training
+38569,total_revenue,Education and Job Training
+38569,per_pupil_revenue,Education and Job Training
+38569,fed_revenue,Education and Job Training
+38569,state_revenue,Education and Job Training
+38569,local_revenue,Education and Job Training
+38569,fed_revenue_bilingual_ed,Education and Job Training
+38569,state_revenue_bilingual_ed,Education and Job Training
+38569,fed_state_revenue_bilingual,Education and Job Training
+38569,state_revenue_idea,Education and Job Training
+38569,state_revenue_general_formula,Education and Job Training
+38569,state_revenue_school_lunch,Education and Job Training
+38569,local_taxes,Education and Job Training
+38569,total_expenditures,Education and Job Training
+38569,education_expenditures,Education and Job Training
+38569,instruction_expenditures,Education and Job Training
+38569,teacher_salaries,Education and Job Training
+38569,private_school_payments,Education and Job Training
+38569,private_school_payments_ratio,Education and Job Training
+38569,charter_school_payments,Education and Job Training
+38569,charter_school_payments_ratio,Education and Job Training
+38569,capital_expenditures,Education and Job Training
+38569,debt_interest,Education and Job Training
+38569,sinking_fund_assets,Education and Job Training
+38569,bond_fund_assets,Education and Job Training
+38579,white_gap,Education and Job Training
+38579,white_gap,Population and Demographics
+38579,black_gap,Education and Job Training
+38579,black_gap,Population and Demographics
+38579,aian_gap,Education and Job Training
+38579,aian_gap,Population and Demographics
+38579,asian_gap,Education and Job Training
+38579,asian_gap,Population and Demographics
+38579,nhpi_gap,Education and Job Training
+38579,nhpi_gap,Population and Demographics
+38579,twoormore_gap,Education and Job Training
+38579,twoormore_gap,Population and Demographics
+38579,poverty_gap,Education and Job Training
+38579,poverty_gap,Income and Poverty
+38580,n_streets,Transportation and Walkability
+38580,sum_strintlen,Transportation and Walkability
+38580,n_nodes,Transportation and Walkability
+38580,n_realnodes,Transportation and Walkability
+38580,n_blocks,Transportation and Walkability
+38580,tract_area_sqmiles,Land Cover and Urbanicity
+38580,linkNodeRatio,Transportation and Walkability
+38580,intDensity,Land Cover and Urbanicity
+38580,strNetDensity,Land Cover and Urbanicity
+38580,conNodeRatio,Transportation and Walkability
+38580,blockDensity,Land Cover and Urbanicity
+38580,avgBlockLength,Transportation and Walkability
+38580,medBlockLength,Transportation and Walkability
+38580,gamma,Transportation and Walkability
+38580,alpha,Transportation and Walkability
+38580,zcta_area_sqmiles,Land Cover and Urbanicity
+38584,intp_flag,Transportation and Walkability
+38584,i_mean_traffic,Transportation and Walkability
+38584,i_min_traffic,Transportation and Walkability
+38584,i_max_traffic,Transportation and Walkability
+38584,i_count_traffic,Transportation and Walkability
+38584,i_total_traffic,Transportation and Walkability
+38584,i_mean_hw_traffic,Transportation and Walkability
+38584,i_min_hw_traffic,Transportation and Walkability
+38584,i_max_hw_traffic,Transportation and Walkability
+38584,i_count_hw_traffic,Transportation and Walkability
+38584,i_total_hw_traffic,Transportation and Walkability
+38584,i_mean_nonhw_traffic,Transportation and Walkability
+38584,i_min_nonhw_traffic,Transportation and Walkability
+38584,i_max_nonhw_traffic,Transportation and Walkability
+38584,i_count_nonhw_traffic,Transportation and Walkability
+38584,i_total_nonhw_traffic,Transportation and Walkability
+38584,count_intersections,Transportation and Walkability
+38584,i_mean_traf_per_intersection,Transportation and Walkability
+38584,i_mean_hw_traf_per_intersection,Transportation and Walkability
+38584,i_mean_nh_traf_per_intersection,Transportation and Walkability
+38584,mean_traffic,Transportation and Walkability
+38584,min_traffic,Transportation and Walkability
+38584,max_traffic,Transportation and Walkability
+38584,count_traffic,Transportation and Walkability
+38584,total_traffic,Transportation and Walkability
+38584,mean_hw_traffic,Transportation and Walkability
+38584,min_hw_traffic,Transportation and Walkability
+38584,max_hw_traffic,Transportation and Walkability
+38584,count_hw_traffic,Transportation and Walkability
+38584,total_hw_traffic,Transportation and Walkability
+38584,mean_nonhw_traffic,Transportation and Walkability
+38584,min_nonhw_traffic,Transportation and Walkability
+38584,max_nonhw_traffic,Transportation and Walkability
+38584,count_nonhw_traffic,Transportation and Walkability
+38584,total_nonhw_traffic,Transportation and Walkability
+38584,mean_traffic_per_intersection,Transportation and Walkability
+38584,mean_hw_traffic_per_intersection,Transportation and Walkability
+38584,mean_nh_traffic_per_intersection,Transportation and Walkability
+38585,n_streets,Transportation and Walkability
+38585,sum_strintlen,Transportation and Walkability
+38585,n_primary_roads,Transportation and Walkability
+38585,n_secondary_roads,Transportation and Walkability
+38585,n_prim_sec_roads,Transportation and Walkability
+38585,prop_primary_roads,Transportation and Walkability
+38585,prop_secondary_roads,Transportation and Walkability
+38585,prop_prim_sec_roads,Transportation and Walkability
+38585,sum_strlen_primary,Transportation and Walkability
+38585,sum_strlen_secondary,Transportation and Walkability
+38585,sum_strlen_prim_sec,Transportation and Walkability
+38585,prop_strlen_primary,Transportation and Walkability
+38585,prop_strlen_secondary,Transportation and Walkability
+38585,prop_strlen_prim_sec,Transportation and Walkability
+38586,any_open_park,Parks and Recreation
+38586,count_open_parks,Parks and Recreation
+38586,count_open_parks_tc10,Parks and Recreation
+38586,count_open_parks_tc5,Parks and Recreation
+38586,count_open_parks_tc3,Parks and Recreation
+38586,tract_area,Land Cover and Urbanicity
+38586,tract_area_sqmiles,Land Cover and Urbanicity
+38586,tot_park_area,Land Cover and Urbanicity
+38586,tot_park_area_sqmiles,Land Cover and Urbanicity
+38586,prop_park_area_tract,Parks and Recreation
+38586,zcta_area,Land Cover and Urbanicity
+38586,zcta_area_sqmiles,Land Cover and Urbanicity
+38586,prop_park_area_zcta,Parks and Recreation
+38597,count_tri_facilities,Pollution
+38598,OpenWater,Land Cover and Urbanicity
+38598,Prop_OpenWater,Land Cover and Urbanicity
+38598,Per_IceSnow,Land Cover and Urbanicity
+38598,Prop_Per_IceSnow,Land Cover and Urbanicity
+38598,Dev_OpenSpace,Land Cover and Urbanicity
+38598,Prop_Dev_OpenSpace,Land Cover and Urbanicity
+38598,Dev_LowIntensity,Land Cover and Urbanicity
+38598,Prop_Dev_LowIntensity,Land Cover and Urbanicity
+38598,Dev_MedIntensity,Land Cover and Urbanicity
+38598,Prop_Dev_MedIntensity,Land Cover and Urbanicity
+38598,Dev_HiIntensity,Land Cover and Urbanicity
+38598,Prop_Dev_HiIntensity,Land Cover and Urbanicity
+38598,Barren,Land Cover and Urbanicity
+38598,Prop_Barren,Land Cover and Urbanicity
+38598,DeciduousForest,Land Cover and Urbanicity
+38598,Prop_DeciduousForest,Land Cover and Urbanicity
+38598,EvergreenForest,Land Cover and Urbanicity
+38598,Prop_EvergreenForest,Land Cover and Urbanicity
+38598,MixedForest,Land Cover and Urbanicity
+38598,Prop_MixedForest,Land Cover and Urbanicity
+38598,ShrubScrub,Land Cover and Urbanicity
+38598,Prop_ShrubScrub,Land Cover and Urbanicity
+38598,GrassHerb,Land Cover and Urbanicity
+38598,Prop_GrassHerb,Land Cover and Urbanicity
+38598,PastureHay,Land Cover and Urbanicity
+38598,Prop_PastureHay,Land Cover and Urbanicity
+38598,CultCrops,Land Cover and Urbanicity
+38598,Prop_CultCrops,Land Cover and Urbanicity
+38598,WoodyWet,Land Cover and Urbanicity
+38598,Prop_WoodyWet,Land Cover and Urbanicity
+38598,HerbWet,Land Cover and Urbanicity
+38598,Prop_HerbWet,Land Cover and Urbanicity
+38605,census_tract_area20,Land Cover and Urbanicity
+38605,tot_pop_2020,Population and Demographics
+38605,count_ntm_stops,Transportation and Walkability
+38605,stops_per_capita,Transportation and Walkability
+38605,stops_per_sqmile,Transportation and Walkability
+38605,census_tract_area,Land Cover and Urbanicity
+38605,tot_pop_2010,Population and Demographics
+38605,ZCTA_area20,Land Cover and Urbanicity
+38605,zcta_area,Land Cover and Urbanicity
+38605,totpop13_17,Population and Demographics
+38606,tot_pop_census,Population and Demographics
+38606,urban_pop,Land Cover and Urbanicity
+38606,ua_pop,Land Cover and Urbanicity
+38606,uc_pop,Land Cover and Urbanicity
+38606,rural_pop,Land Cover and Urbanicity
+38606,tract_urban_pct,Land Cover and Urbanicity
+38606,tract_rural_pct,Land Cover and Urbanicity
+38606,urbanicity,Land Cover and Urbanicity
+38606,tot_pop_ruca,Population and Demographics
+38606,land_area_sqmiles,Land Cover and Urbanicity
+38606,pop_density,Population and Demographics
+38606,ruca_primary,Land Cover and Urbanicity
+38606,ruca_secondary,Land Cover and Urbanicity
+38606,ruca_secondaryx10,Land Cover and Urbanicity
+38606,ruca4,Land Cover and Urbanicity
+38606,ruca7,Land Cover and Urbanicity
+38606,t00_cen_uid_u_2010,Land Cover and Urbanicity
+38649,CPOPARST,Crime and Public Safety
+38649,CPOPCRIM,Crime and Public Safety
+38649,AG_ARRST,Crime and Public Safety
+38649,AG_OFF,Crime and Public Safety
+38649,COVIND,Crime and Public Safety
+38649,INDEX,Crime and Public Safety
+38649,MODINDX,Crime and Public Safety
+38649,VIOL,Crime and Public Safety
+38649,PROPERTY,Crime and Public Safety
+38649,MURDER,Crime and Public Safety
+38649,RAPE,Crime and Public Safety
+38649,ROBBERY,Crime and Public Safety
+38649,AGASSLT,Crime and Public Safety
+38649,BURGLRY,Crime and Public Safety
+38649,LARCENY,Crime and Public Safety
+38649,MVTHEFT,Crime and Public Safety
+38649,ARSON,Crime and Public Safety
+38858,days_since_last_date,Weather and Climate
+38858,mean_cold_day_p1,Weather and Climate
+38858,mean_cold_day_p1_50p,Weather and Climate
+38858,val_mean_cold_day_p1,Weather and Climate
+38858,tot_mean_cold_day_p1_l30,Weather and Climate
+38858,tot_mean_cold_day_p1_50p_l30,Weather and Climate
+38858,tot_val_mean_cold_day_p1_l30,Weather and Climate
+38858,mean_mean_cold_day_p1_l30,Weather and Climate
+38858,mean_mean_cold_day_p1_50p_l30,Weather and Climate
+38858,tot_mean_cold_day_p1_l180,Weather and Climate
+38858,tot_mean_cold_day_p1_50p_l180,Weather and Climate
+38858,tot_val_mean_cold_day_p1_180,Weather and Climate
+38858,mean_mean_cold_day_p1_l180,Weather and Climate
+38858,mean_mean_cold_day_p1_50p_l180,Weather and Climate
+38858,tot_mean_cold_day_p1_l365,Weather and Climate
+38858,tot_mean_cold_day_p1_50p_l365,Weather and Climate
+38858,tot_val_mean_cold_day_p1_l365,Weather and Climate
+38858,mean_mean_cold_day_p1_l365,Weather and Climate
+38858,mean_mean_cold_day_p1_50p_l365,Weather and Climate
+38858,tot_mean_cold_day_p1_l730,Weather and Climate
+38858,tot_mean_cold_day_p1_50p_l730,Weather and Climate
+38858,tot_val_mean_cold_day_p1_l730,Weather and Climate
+38858,mean_mean_cold_day_p1_l730,Weather and Climate
+38858,mean_mean_cold_day_p1_50p_l730,Weather and Climate
+38858,mean_cold_day_p1_l1,Weather and Climate
+38858,mean_cold_day_p1_l2,Weather and Climate
+38858,mean_cold_day_p1_l3,Weather and Climate
+38858,mean_cold_day_p1_l4,Weather and Climate
+38858,mean_cold_day_p1_l5,Weather and Climate
+38858,mean_cold_day_p1_l6,Weather and Climate
+38858,mean_cold_day_p1_l7,Weather and Climate
+38858,extreme_cold_day_p1,Weather and Climate
+38858,cold_day_p1_l30,Weather and Climate
+38858,cold_day_p1_50p_l30,Weather and Climate
+38858,cold_day_p1_l180,Weather and Climate
+38858,cold_day_p1_50p_l180,Weather and Climate
+38858,cold_day_p1_l365,Weather and Climate
+38858,cold_day_p1_50p_l365,Weather and Climate
+38858,cold_day_p1_l730,Weather and Climate
+38858,cold_day_p1_50p_l730,Weather and Climate
+38858,mean_cold_day_p5,Weather and Climate
+38858,mean_cold_day_p5_50p,Weather and Climate
+38858,val_mean_cold_day_p5,Weather and Climate
+38858,tot_mean_cold_day_p5_l30,Weather and Climate
+38858,tot_mean_cold_day_p5_50p_l30,Weather and Climate
+38858,tot_val_mean_cold_day_p5_l30,Weather and Climate
+38858,mean_mean_cold_day_p5_l30,Weather and Climate
+38858,mean_mean_cold_day_p5_50p_l30,Weather and Climate
+38858,tot_mean_cold_day_p5_l180,Weather and Climate
+38858,tot_mean_cold_day_p5_50p_l180,Weather and Climate
+38858,tot_val_mean_cold_day_p5_180,Weather and Climate
+38858,mean_mean_cold_day_p5_l180,Weather and Climate
+38858,mean_mean_cold_day_p5_50p_l180,Weather and Climate
+38858,tot_mean_cold_day_p5_l365,Weather and Climate
+38858,tot_mean_cold_day_p5_50p_l365,Weather and Climate
+38858,tot_val_mean_cold_day_p5_l365,Weather and Climate
+38858,mean_mean_cold_day_p5_l365,Weather and Climate
+38858,mean_mean_cold_day_p5_50p_l365,Weather and Climate
+38858,tot_mean_cold_day_p5_l730,Weather and Climate
+38858,tot_mean_cold_day_p5_50p_l730,Weather and Climate
+38858,tot_val_mean_cold_day_p5_l730,Weather and Climate
+38858,mean_mean_cold_day_p5_l730,Weather and Climate
+38858,mean_mean_cold_day_p5_50p_l730,Weather and Climate
+38858,mean_cold_day_p5_l1,Weather and Climate
+38858,mean_cold_day_p5_l2,Weather and Climate
+38858,mean_cold_day_p5_l3,Weather and Climate
+38858,mean_cold_day_p5_l4,Weather and Climate
+38858,mean_cold_day_p5_l5,Weather and Climate
+38858,mean_cold_day_p5_l6,Weather and Climate
+38858,mean_cold_day_p5_l7,Weather and Climate
+38858,mean_coldprcp,Weather and Climate
+38858,mean_coldprcp_50p,Weather and Climate
+38858,val_mean_coldprcp,Weather and Climate
+38858,tot_mean_coldprcp_l30,Weather and Climate
+38858,tot_mean_coldprcp_50p_l30,Weather and Climate
+38858,tot_val_mean_coldprcp_l30,Weather and Climate
+38858,mean_mean_coldprcp_l30,Weather and Climate
+38858,mean_mean_coldprcp_50p_l30,Weather and Climate
+38858,tot_mean_coldprcp_l180,Weather and Climate
+38858,tot_mean_coldprcp_50p_l180,Weather and Climate
+38858,tot_val_mean_coldprcp_l180,Weather and Climate
+38858,mean_mean_coldprcp_l180,Weather and Climate
+38858,mean_mean_coldprcp_50p_l180,Weather and Climate
+38858,tot_mean_coldprcp_l365,Weather and Climate
+38858,tot_mean_coldprcp_50p_l365,Weather and Climate
+38858,tot_val_mean_coldprcp_l365,Weather and Climate
+38858,mean_mean_coldprcp_l365,Weather and Climate
+38858,mean_mean_coldprcp_50p_l365,Weather and Climate
+38858,tot_mean_coldprcp_l730,Weather and Climate
+38858,tot_mean_coldprcp_50p_l730,Weather and Climate
+38858,tot_val_mean_coldprcp_l730,Weather and Climate
+38858,mean_mean_coldprcp_l730,Weather and Climate
+38858,mean_mean_coldprcp_50p_l730,Weather and Climate
+38858,mean_coldprcp_l1,Weather and Climate
+38858,mean_coldprcp_l2,Weather and Climate
+38858,mean_coldprcp_l3,Weather and Climate
+38858,mean_coldprcp_l4,Weather and Climate
+38858,mean_coldprcp_l5,Weather and Climate
+38858,mean_coldprcp_l6,Weather and Climate
+38858,mean_coldprcp_l7,Weather and Climate
+38858,mean_frz_day,Weather and Climate
+38858,mean_frz_day_50p,Weather and Climate
+38858,val_mean_frz_day,Weather and Climate
+38858,tot_mean_frz_day_l30,Weather and Climate
+38858,tot_mean_frz_day_50p_l30,Weather and Climate
+38858,tot_val_mean_frz_day_l30,Weather and Climate
+38858,mean_mean_frz_day_l30,Weather and Climate
+38858,mean_mean_frz_day_50p_l30,Weather and Climate
+38858,tot_mean_frz_day_l180,Weather and Climate
+38858,tot_mean_frz_day_50p_l180,Weather and Climate
+38858,tot_val_mean_frz_day_l180,Weather and Climate
+38858,mean_mean_frz_day_l180,Weather and Climate
+38858,mean_mean_frz_day_50p_l180,Weather and Climate
+38858,tot_mean_frz_day_l365,Weather and Climate
+38858,tot_mean_frz_day_50p_l365,Weather and Climate
+38858,tot_val_mean_frz_day_l365,Weather and Climate
+38858,mean_mean_frz_day_l365,Weather and Climate
+38858,mean_mean_frz_day_50p_l365,Weather and Climate
+38858,tot_mean_frz_day_l730,Weather and Climate
+38858,tot_mean_frz_day_50p_l730,Weather and Climate
+38858,tot_val_mean_frz_day_l730,Weather and Climate
+38858,mean_mean_frz_day_l730,Weather and Climate
+38858,mean_mean_frz_day_50p_l730,Weather and Climate
+38858,mean_frz_day_l1,Weather and Climate
+38858,mean_frz_day_l2,Weather and Climate
+38858,mean_frz_day_l3,Weather and Climate
+38858,mean_frz_day_l4,Weather and Climate
+38858,mean_frz_day_l5,Weather and Climate
+38858,mean_frz_day_l6,Weather and Climate
+38858,mean_frz_day_l7,Weather and Climate
+38858,frz_day_l30,Weather and Climate
+38858,frz_day_50p_l30,Weather and Climate
+38858,frz_day_l180,Weather and Climate
+38858,frz_day50p_l180,Weather and Climate
+38858,frz_day_l365,Weather and Climate
+38858,frz_day_50p_l365,Weather and Climate
+38858,mean_frz_w_prcp,Weather and Climate
+38858,mean_frz_w_prcp_50p,Weather and Climate
+38858,val_mean_frz_w_prcp,Weather and Climate
+38858,tot_mean_frz_w_prcp_l30,Weather and Climate
+38858,tot_mean_frz_w_prcp_50p_l30,Weather and Climate
+38858,tot_val_mean_frz_w_prcp_l30,Weather and Climate
+38858,mean_mean_frz_w_prcp_l30,Weather and Climate
+38858,mean_mean_frz_w_prcp_50p_l30,Weather and Climate
+38858,tot_mean_frz_w_prcp_l180,Weather and Climate
+38858,tot_mean_frz_w_prcp_50p_l180,Weather and Climate
+38858,tot_val_mean_frz_w_prcp_l180,Weather and Climate
+38858,mean_mean_frz_w_prcp_l180,Weather and Climate
+38858,mean_mean_frz_w_prcp_50p_l180,Weather and Climate
+38858,tot_mean_frz_w_prcp_l365,Weather and Climate
+38858,tot_mean_frz_w_prcp_50p_l365,Weather and Climate
+38858,tot_val_mean_frz_w_prcp_l365,Weather and Climate
+38858,mean_mean_frz_w_prcp_l365,Weather and Climate
+38858,mean_mean_frz_w_prcp_50p_l365,Weather and Climate
+38858,tot_mean_frz_w_prcp_l730,Weather and Climate
+38858,tot_mean_frz_w_prcp_50p_l730,Weather and Climate
+38858,tot_val_mean_frz_w_prcp_l730,Weather and Climate
+38858,mean_mean_frz_w_prcp_l730,Weather and Climate
+38858,mean_mean_frz_w_prcp_50p_l730,Weather and Climate
+38858,mean_frz_w_prcp_l1,Weather and Climate
+38858,mean_frz_w_prcp_l2,Weather and Climate
+38858,mean_frz_w_prcp_l3,Weather and Climate
+38858,mean_frz_w_prcp_l4,Weather and Climate
+38858,mean_frz_w_prcp_l5,Weather and Climate
+38858,mean_frz_w_prcp_l6,Weather and Climate
+38858,mean_frz_w_prcp_l7,Weather and Climate
+38858,day_since_last_date,Weather and Climate
+38858,mean_hot_day_p95,Weather and Climate
+38858,mean_hot_day_p95_50p,Weather and Climate
+38858,val_mean_hot_day_p95,Weather and Climate
+38858,tot_mean_hot_day_p95_l30,Weather and Climate
+38858,tot_mean_hot_day_p95_50p_l30,Weather and Climate
+38858,tot_val_mean_hot_day_p95_l30,Weather and Climate
+38858,mean_mean_hot_day_p95_l30,Weather and Climate
+38858,mean_mean_hot_day_p95_50p_l30,Weather and Climate
+38858,tot_mean_hot_day_p95_l180,Weather and Climate
+38858,tot_mean_hot_day_p95_50p_l180,Weather and Climate
+38858,tot_val_mean_hot_day_p95_l180,Weather and Climate
+38858,mean_mean_hot_day_p95_l180,Weather and Climate
+38858,mean_mean_hot_day_p95_50p_l180,Weather and Climate
+38858,tot_mean_hot_day_p95_l365,Weather and Climate
+38858,tot_mean_hot_day_p95_50p_l365,Weather and Climate
+38858,tot_val_mean_hot_day_p95_l365,Weather and Climate
+38858,mean_mean_hot_day_p95_l365,Weather and Climate
+38858,mean_mean_hot_day_p95_50p_l365,Weather and Climate
+38858,tot_mean_hot_day_p95_l730,Weather and Climate
+38858,tot_mean_hot_day_p95_50p_l730,Weather and Climate
+38858,tot_val_mean_hot_day_p95_l730,Weather and Climate
+38858,mean_mean_hot_day_p95_l730,Weather and Climate
+38858,mean_mean_hot_day_p95_50p_l730,Weather and Climate
+38858,mean_hot_day_p95_l1,Weather and Climate
+38858,mean_hot_day_p95_l2,Weather and Climate
+38858,mean_hot_day_p95_l3,Weather and Climate
+38858,mean_hot_day_p95_l4,Weather and Climate
+38858,mean_hot_day_p95_l5,Weather and Climate
+38858,mean_hot_day_p95_l6,Weather and Climate
+38858,mean_hot_day_p95_l7,Weather and Climate
+38858,mean_rainsnow,Weather and Climate
+38858,mean_rainsnow_50p,Weather and Climate
+38858,val_mean_rainsnow,Weather and Climate
+38858,tot_mean_rainsnow_l30,Weather and Climate
+38858,tot_mean_rainsnow_50p_l30,Weather and Climate
+38858,tot_val_mean_rainsnow_l30,Weather and Climate
+38858,mean_mean_rainsnow_l30,Weather and Climate
+38858,mean_mean_rainsnow_50p_l30,Weather and Climate
+38858,tot_mean_rainsnow_l180,Weather and Climate
+38858,tot_mean_rainsnow_50p_l180,Weather and Climate
+38858,tot_val_mean_rainsnow_l180,Weather and Climate
+38858,mean_mean_rainsnow_l180,Weather and Climate
+38858,mean_mean_rainsnow_50p_l180,Weather and Climate
+38858,tot_mean_rainsnow_l365,Weather and Climate
+38858,tot_mean_rainsnow_50p_l365,Weather and Climate
+38858,tot_val_mean_rainsnow_l365,Weather and Climate
+38858,mean_mean_rainsnow_l365,Weather and Climate
+38858,mean_mean_rainsnow_50p_l365,Weather and Climate
+38858,tot_mean_rainsnow_l730,Weather and Climate
+38858,tot_mean_rainsnow_50p_l730,Weather and Climate
+38858,tot_val_mean_rainsnow_l730,Weather and Climate
+38858,mean_mean_rainsnow_l730,Weather and Climate
+38858,mean_mean_rainsnow_50p_l730,Weather and Climate
+38858,mean_rainsnow_l1,Weather and Climate
+38858,mean_rainsnow_l2,Weather and Climate
+38858,mean_rainsnow_l3,Weather and Climate
+38858,mean_rainsnow_l4,Weather and Climate
+38858,mean_rainsnow_l5,Weather and Climate
+38858,mean_rainsnow_l6,Weather and Climate
+38858,mean_rainsnow_l7,Weather and Climate
+38858,mean_rained,Weather and Climate
+38858,mean_rained_50p,Weather and Climate
+38858,val_mean_rained,Weather and Climate
+38858,tot_mean_rained_l30,Weather and Climate
+38858,tot_mean_rained_50p_l30,Weather and Climate
+38858,tot_val_mean_rainedl30,Weather and Climate
+38858,mean_mean_rained_l30,Weather and Climate
+38858,mean_mean_rained_50p_l30,Weather and Climate
+38858,tot_mean_rained_l180,Weather and Climate
+38858,tot_mean_rained_50p_l180,Weather and Climate
+38858,tot_val_mean_rained180,Weather and Climate
+38858,mean_mean_rained_l180,Weather and Climate
+38858,mean_mean_rained_50p_l180,Weather and Climate
+38858,tot_mean_rained_l365,Weather and Climate
+38858,tot_mean_rained_50p_l365,Weather and Climate
+38858,tot_val_mean_rained365,Weather and Climate
+38858,mean_mean_rained_l365,Weather and Climate
+38858,mean_mean_rained_50p_l365,Weather and Climate
+38858,tot_mean_rained_l730,Weather and Climate
+38858,tot_mean_rained_50p_l730,Weather and Climate
+38858,tot_val_mean_rained730,Weather and Climate
+38858,mean_mean_rained_l730,Weather and Climate
+38858,mean_mean_rained_50p_l730,Weather and Climate
+38858,mean_rained_l1,Weather and Climate
+38858,mean_rained_l2,Weather and Climate
+38858,mean_rained_l3,Weather and Climate
+38858,mean_rained_l4,Weather and Climate
+38858,mean_rained_l5,Weather and Climate
+38858,mean_rained_l6,Weather and Climate
+38858,mean_rained_l7,Weather and Climate
+38858,mean_snowed,Weather and Climate
+38858,mean_snowed_50p,Weather and Climate
+38858,val_mean_snowed,Weather and Climate
+38858,tot_mean_snowed_l30,Weather and Climate
+38858,tot_mean_snowed_50p_l30,Weather and Climate
+38858,tot_val_mean_snowed_l30,Weather and Climate
+38858,mean_mean_snowed_l30,Weather and Climate
+38858,mean_mean_snowed_50p_l30,Weather and Climate
+38858,tot_mean_snowed_l180,Weather and Climate
+38858,tot_mean_snowed_50p_l180,Weather and Climate
+38858,tot_val_mean_snowed_180,Weather and Climate
+38858,mean_mean_snowed_l180,Weather and Climate
+38858,mean_mean_snowed_50p_l180,Weather and Climate
+38858,tot_mean_snowed_l365,Weather and Climate
+38858,tot_mean_snowed_50p_l365,Weather and Climate
+38858,tot_val_mean_snowed_365,Weather and Climate
+38858,mean_mean_snowed_l365,Weather and Climate
+38858,mean_mean_snowed_50p_l365,Weather and Climate
+38858,tot_mean_snowed_l730,Weather and Climate
+38858,tot_mean_snowed_50p_l730,Weather and Climate
+38858,tot_val_mean_snowed_730,Weather and Climate
+38858,mean_mean_snowed_l730,Weather and Climate
+38858,mean_mean_snowed_50p_l730,Weather and Climate
+38858,mean_snowed_l1,Weather and Climate
+38858,mean_snowed_l2,Weather and Climate
+38858,mean_snowed_l3,Weather and Climate
+38858,mean_snowed_l4,Weather and Climate
+38858,mean_snowed_l5,Weather and Climate
+38858,mean_snowed_l6,Weather and Climate
+38858,mean_snowed_l7,Weather and Climate
+38858,snowed_l30,Weather and Climate
+38858,snowed_50p_l30,Weather and Climate
+38858,snowed_l180,Weather and Climate
+38858,snowed50p_l180,Weather and Climate
+38858,snowed_l365,Weather and Climate
+38858,snowed_50p_l365,Weather and Climate
+38858,snowed_l730,Weather and Climate
+38858,snowed_50p_l730,Weather and Climate
+38858,mean_temp_avg,Weather and Climate
+38858,val_mean_temp_avg,Weather and Climate
+38858,tot_mean_temp_avg_l30,Weather and Climate
+38858,tot_val_mean_temp_avg_l30,Weather and Climate
+38858,mean_mean_temp_avg_l30,Weather and Climate
+38858,tot_mean_temp_avg_l180,Weather and Climate
+38858,tot_val_mean_temp_avg_l180,Weather and Climate
+38858,mean_mean_temp_avg_l180,Weather and Climate
+38858,tot_mean_temp_avg_l365,Weather and Climate
+38858,tot_val_mean_temp_avg_l365,Weather and Climate
+38858,mean_mean_temp_avg_l365,Weather and Climate
+38858,tot_mean_temp_avg_l730,Weather and Climate
+38858,tot_val_mean_temp_avg_l730,Weather and Climate
+38858,mean_mean_temp_avg_l730,Weather and Climate
+38858,mean_temp_avg_l1,Weather and Climate
+38858,mean_temp_avg_l2,Weather and Climate
+38858,mean_temp_avg_l3,Weather and Climate
+38858,mean_temp_avg_l4,Weather and Climate
+38858,mean_temp_avg_l5,Weather and Climate
+38858,mean_temp_avg_l6,Weather and Climate
+38858,mean_temp_avg_l7,Weather and Climate
+38974,wrkr,Jobs and Workers
+38974,wrkr,COVID-19
+38974,ewrkr_tot,Jobs and Workers
+38974,ewrkr_tot,COVID-19
+38974,ewrkr_prop,Jobs and Workers
+38974,ewrkr_prop,COVID-19
+39093,start_year,Housing and Mortgages
+39093,end_year,Housing and Mortgages
+39093,cbsa_code,Housing and Mortgages
+39093,income_count_to_10th_pct,Housing and Mortgages
+39093,income_count_to_10th_pct,Income and Poverty
+39093,income_count_to_20th_pct,Housing and Mortgages
+39093,income_count_to_20th_pct,Income and Poverty
+39093,income_count_to_30th_pct,Housing and Mortgages
+39093,income_count_to_30th_pct,Income and Poverty
+39093,income_count_to_40th_pct,Housing and Mortgages
+39093,income_count_to_40th_pct,Income and Poverty
+39093,income_count_to_50th_pct,Housing and Mortgages
+39093,income_count_to_50th_pct,Income and Poverty
+39093,income_count_to_60th_pct,Housing and Mortgages
+39093,income_count_to_60th_pct,Income and Poverty
+39093,income_count_to_70th_pct,Housing and Mortgages
+39093,income_count_to_70th_pct,Income and Poverty
+39093,income_count_to_80th_pct,Housing and Mortgages
+39093,income_count_to_80th_pct,Income and Poverty
+39093,income_count_to_90th_pct,Housing and Mortgages
+39093,income_count_to_90th_pct,Income and Poverty
+39093,income_count_to_100th_pct,Housing and Mortgages
+39093,income_count_to_100th_pct,Income and Poverty
+39093,income_count_below_30k,Housing and Mortgages
+39093,income_count_below_30k,Income and Poverty
+39093,income_count_30k_60k,Housing and Mortgages
+39093,income_count_30k_60k,Income and Poverty
+39093,income_count_60k_90k,Housing and Mortgages
+39093,income_count_60k_90k,Income and Poverty
+39093,income_count_90k_120k,Housing and Mortgages
+39093,income_count_90k_120k,Income and Poverty
+39093,income_count_120k_150k,Housing and Mortgages
+39093,income_count_120k_150k,Income and Poverty
+39093,income_count_150k_180k,Housing and Mortgages
+39093,income_count_150k_180k,Income and Poverty
+39093,income_count_180k_210k,Housing and Mortgages
+39093,income_count_180k_210k,Income and Poverty
+39093,income_count_210k_240k,Housing and Mortgages
+39093,income_count_210k_240k,Income and Poverty
+39093,income_count_240k_270k,Housing and Mortgages
+39093,income_count_240k_270k,Income and Poverty
+39093,income_count_270k_300k,Housing and Mortgages
+39093,income_count_270k_300k,Income and Poverty
+39093,income_count_above_300k,Housing and Mortgages
+39093,income_count_above_300k,Income and Poverty
+39093,num_originations,Housing and Mortgages
+39093,amt_originations,Housing and Mortgages
+39093,num_conventional,Housing and Mortgages
+39093,amt_conventional,Housing and Mortgages
+39093,num_government,Housing and Mortgages
+39093,amt_government,Housing and Mortgages
+39093,num_fha,Housing and Mortgages
+39093,amt_fha,Housing and Mortgages
+39093,num_va,Housing and Mortgages
+39093,amt_va,Housing and Mortgages
+39093,num_rhs_fsa,Housing and Mortgages
+39093,amt_rhs_fsa,Housing and Mortgages
+39093,num_home_purchase,Housing and Mortgages
+39093,amt_home_purchase,Housing and Mortgages
+39093,num_home_improvement,Housing and Mortgages
+39093,amt_home_improvement,Housing and Mortgages
+39093,num_refinance,Housing and Mortgages
+39093,amt_refinance,Housing and Mortgages
+39093,num_aian,Housing and Mortgages
+39093,num_aian,Population and Demographics
+39093,amt_aian,Housing and Mortgages
+39093,amt_aian,Population and Demographics
+39093,num_asian,Housing and Mortgages
+39093,num_asian,Population and Demographics
+39093,amt_asian,Housing and Mortgages
+39093,amt_asian,Population and Demographics
+39093,num_black,Housing and Mortgages
+39093,num_black,Population and Demographics
+39093,amt_black,Housing and Mortgages
+39093,amt_black,Population and Demographics
+39093,num_hispanic,Housing and Mortgages
+39093,num_hispanic,Population and Demographics
+39093,amt_hispanic,Housing and Mortgages
+39093,amt_hispanic,Population and Demographics
+39093,num_white,Housing and Mortgages
+39093,num_white,Population and Demographics
+39093,amt_white,Housing and Mortgages
+39093,amt_white,Population and Demographics
+39093,num_other_race,Housing and Mortgages
+39093,num_other_race,Population and Demographics
+39093,amt_other_race,Housing and Mortgages
+39093,amt_other_race,Population and Demographics
+39093,num_nodata_race,Housing and Mortgages
+39093,num_nodata_race,Population and Demographics
+39093,amt_nodata_race,Housing and Mortgages
+39093,amt_nodata_race,Population and Demographics
+39093,num_na_race,Housing and Mortgages
+39093,num_na_race,Population and Demographics
+39093,amt_na_race,Housing and Mortgages
+39093,amt_na_race,Population and Demographics
+39093,num_male,Housing and Mortgages
+39093,num_male,Population and Demographics
+39093,amt_male,Housing and Mortgages
+39093,amt_male,Population and Demographics
+39093,num_female,Housing and Mortgages
+39093,num_female,Population and Demographics
+39093,amt_female,Housing and Mortgages
+39093,amt_female,Population and Demographics
+39093,num_nodata_gender,Housing and Mortgages
+39093,num_nodata_gender,Population and Demographics
+39093,amt_nodata_gender,Housing and Mortgages
+39093,amt_nodata_gender,Population and Demographics
+39093,num_na_gender,Housing and Mortgages
+39093,num_na_gender,Population and Demographics
+39093,amt_na_gender,Housing and Mortgages
+39093,amt_na_gender,Population and Demographics
+39093,perc_num_conventional,Housing and Mortgages
+39093,perc_amt_conventional,Housing and Mortgages
+39093,perc_num_government,Housing and Mortgages
+39093,perc_amt_government,Housing and Mortgages
+39093,perc_num_fha,Housing and Mortgages
+39093,perc_amt_fha,Housing and Mortgages
+39093,perc_num_va,Housing and Mortgages
+39093,perc_amt_va,Housing and Mortgages
+39093,perc_num_rhs_fsa,Housing and Mortgages
+39093,perc_amt_rhs_fsa,Housing and Mortgages
+39093,perc_num_home_purchase,Housing and Mortgages
+39093,perc_amt_home_purchase,Housing and Mortgages
+39093,perc_num_home_improvement,Housing and Mortgages
+39093,perc_amt_home_improvement,Housing and Mortgages
+39093,perc_num_refinance,Housing and Mortgages
+39093,perc_amt_refinance,Housing and Mortgages
+39093,perc_num_aian,Housing and Mortgages
+39093,perc_num_aian,Population and Demographics
+39093,perc_amt_aian,Housing and Mortgages
+39093,perc_amt_aian,Population and Demographics
+39093,perc_num_asian,Housing and Mortgages
+39093,perc_num_asian,Population and Demographics
+39093,perc_amt_asian,Housing and Mortgages
+39093,perc_amt_asian,Population and Demographics
+39093,perc_num_black,Housing and Mortgages
+39093,perc_num_black,Population and Demographics
+39093,perc_amt_black,Housing and Mortgages
+39093,perc_amt_black,Population and Demographics
+39093,perc_num_hispanic,Housing and Mortgages
+39093,perc_num_hispanic,Population and Demographics
+39093,perc_amt_hispanic,Housing and Mortgages
+39093,perc_amt_hispanic,Population and Demographics
+39093,perc_num_white,Housing and Mortgages
+39093,perc_num_white,Population and Demographics
+39093,perc_amt_white,Housing and Mortgages
+39093,perc_amt_white,Population and Demographics
+39093,perc_num_other_race,Housing and Mortgages
+39093,perc_num_other_race,Population and Demographics
+39093,perc_amt_other_race,Housing and Mortgages
+39093,perc_amt_other_race,Population and Demographics
+39093,perc_num_nodata_race,Housing and Mortgages
+39093,perc_num_nodata_race,Population and Demographics
+39093,perc_amt_nodata_race,Housing and Mortgages
+39093,perc_amt_nodata_race,Population and Demographics
+39093,perc_num_na_race,Housing and Mortgages
+39093,perc_num_na_race,Population and Demographics
+39093,perc_amt_na_race,Housing and Mortgages
+39093,perc_amt_na_race,Population and Demographics
+39093,perc_num_male,Housing and Mortgages
+39093,perc_num_male,Population and Demographics
+39093,perc_amt_male,Housing and Mortgages
+39093,perc_amt_male,Population and Demographics
+39093,perc_num_female,Housing and Mortgages
+39093,perc_num_female,Population and Demographics
+39093,perc_amt_female,Housing and Mortgages
+39093,perc_amt_female,Population and Demographics
+39093,perc_num_nodata_gender,Housing and Mortgages
+39093,perc_num_nodata_gender,Population and Demographics
+39093,perc_amt_nodata_gender,Housing and Mortgages
+39093,perc_amt_nodata_gender,Population and Demographics
+39093,perc_num_na_gender,Housing and Mortgages
+39093,perc_num_na_gender,Population and Demographics
+39093,perc_amt_na_gender,Housing and Mortgages
+39093,perc_amt_na_gender,Population and Demographics
+39378,totpop,Population and Demographics
+39378,aland,Land Cover and Urbanicity
+39378,count_hospitals,Health Care
+39378,den_hospitals,Health Care
+39378,aden_hospitals,Health Care
+39378,count_hospital_beds,Health Care
+39378,den_hospital_beds,Health Care
+39378,aden_hospital_beds,Health Care
+39378,count_owner_government_district,Health Care
+39378,den_owner_government_district,Health Care
+39378,aden_owner_government_district,Health Care
+39378,count_owner_government_fed,Health Care
+39378,den_owner_government_fed,Health Care
+39378,aden_owner_government_fed,Health Care
+39378,count_owner_government_local,Health Care
+39378,den_owner_government_local,Health Care
+39378,aden_owner_government_local,Health Care
+39378,count_owner_government_state,Health Care
+39378,den_owner_government_state,Health Care
+39378,aden_owner_government_state,Health Care
+39378,count_owner_nonprofit,Health Care
+39378,den_owner_nonprofit,Health Care
+39378,aden_owner_nonprofit,Health Care
+39378,count_owner_not_available,Health Care
+39378,den_owner_not_available,Health Care
+39378,aden_owner_not_available,Health Care
+39378,count_owner_proprietary,Health Care
+39378,den_owner_proprietary,Health Care
+39378,aden_owner_proprietary,Health Care
+39378,count_childrens_general,Health Care
+39378,den_childrens_general,Health Care
+39378,aden_childrens_general,Health Care
+39378,count_childrens_psychiatric,Health Care
+39378,den_childrens_psychiatric,Health Care
+39378,aden_childrens_psychiatric,Health Care
+39378,count_childrens_specialty,Health Care
+39378,den_childrens_specialty,Health Care
+39378,aden_childrens_specialty,Health Care
+39378,count_chronic_disease,Health Care
+39378,den_chronic_disease,Health Care
+39378,aden_chronic_disease,Health Care
+39378,count_extended_care,Health Care
+39378,den_extended_care,Health Care
+39378,aden_extended_care,Health Care
+39378,count_general_medical,Health Care
+39378,den_general_medical,Health Care
+39378,aden_general_medical,Health Care
+39378,count_addiction,Health Care
+39378,den_addiction,Health Care
+39378,aden_addiction,Health Care
+39378,count_psychiatric,Health Care
+39378,den_psychiatric,Health Care
+39378,aden_psychiatric,Health Care
+39378,count_psychiatric_pediatric,Health Care
+39378,den_psychiatric_pediatric,Health Care
+39378,aden_psychiatric_pediatric,Health Care
+39378,count_specialty,Health Care
+39378,den_specialty,Health Care
+39378,aden_specialty,Health Care
+39378,count_substance_abuse,Health Care
+39378,den_substance_abuse,Health Care
+39378,aden_substance_abuse,Health Care
+39378,count_maternity,Health Care
+39378,den_maternity,Health Care
+39378,aden_maternity,Health Care
+39378,count_orthopedic,Health Care
+39378,den_orthopedic,Health Care
+39378,aden_orthopedic,Health Care
+39378,count_psychiatric_sub_abuse,Health Care
+39378,den_psychiatric_sub_abuse,Health Care
+39378,aden_psychiatric_sub_abuse,Health Care
+39378,count_rehabilitation,Health Care
+39378,den_rehabilitation,Health Care
+39378,aden_rehabilitation,Health Care
+39378,count_specialty_except_psych,Health Care
+39378,den_specialty_except_psych,Health Care
+39378,aden_specialty_except_psych,Health Care
+39378,count_type_childrens,Health Care
+39378,den_type_childrens,Health Care
+39378,aden_type_childrens,Health Care
+39378,count_type_chronic_disease,Health Care
+39378,den_type_chronic_disease,Health Care
+39378,aden_type_chronic_disease,Health Care
+39378,count_type_critical_access,Health Care
+39378,den_type_critical_access,Health Care
+39378,aden_type_critical_access,Health Care
+39378,count_type_general_acute_care,Health Care
+39378,den_type_general_acute_care,Health Care
+39378,aden_type_general_acute_care,Health Care
+39378,count_type_long_term_care,Health Care
+39378,den_type_long_term_care,Health Care
+39378,aden_type_long_term_care,Health Care
+39378,count_type_military,Health Care
+39378,den_type_military,Health Care
+39378,aden_type_military,Health Care
+39378,count_type_psychiatric,Health Care
+39378,den_type_psychiatric,Health Care
+39378,aden_type_psychiatric,Health Care
+39378,count_type_rehabilitation,Health Care
+39378,den_type_rehabilitation,Health Care
+39378,aden_type_rehabilitation,Health Care
+39378,count_type_special,Health Care
+39378,den_type_special,Health Care
+39378,aden_type_special,Health Care
+39378,count_type_womens,Health Care
+39378,den_type_womens,Health Care
+39378,aden_type_womens,Health Care
+127681,population,Population and Demographics
+127681,aland10,Land Cover and Urbanicity
+127681,count_6111,Education and Job Training
+127681,count_sales_6111,Education and Job Training
+127681,count_emp_6111,Education and Job Training
+127681,popden_6111,Education and Job Training
+127681,popden_sales_6111,Education and Job Training
+127681,popden_emp_6111,Education and Job Training
+127681,aden_6111,Education and Job Training
+127681,aden_sales_6111,Education and Job Training
+127681,aden_emp_6111,Education and Job Training
+127681,count_6112,Education and Job Training
+127681,count_sales_6112,Education and Job Training
+127681,count_emp_6112,Education and Job Training
+127681,popden_6112,Education and Job Training
+127681,popden_sales_6112,Education and Job Training
+127681,popden_emp_6112,Education and Job Training
+127681,aden_6112,Education and Job Training
+127681,aden_sales_6112,Education and Job Training
+127681,aden_emp_6112,Education and Job Training
+127681,count_6113,Education and Job Training
+127681,count_sales_6113,Education and Job Training
+127681,count_emp_6113,Education and Job Training
+127681,popden_6113,Education and Job Training
+127681,popden_sales_6113,Education and Job Training
+127681,popden_emp_6113,Education and Job Training
+127681,aden_6113,Education and Job Training
+127681,aden_sales_6113,Education and Job Training
+127681,aden_emp_6113,Education and Job Training
+127681,count_611410,Education and Job Training
+127681,count_sales_611410,Education and Job Training
+127681,count_emp_611410,Education and Job Training
+127681,popden_611410,Education and Job Training
+127681,popden_sales_611410,Education and Job Training
+127681,popden_emp_611410,Education and Job Training
+127681,aden_611410,Education and Job Training
+127681,aden_sales_611410,Education and Job Training
+127681,aden_emp_611410,Education and Job Training
+127681,count_611420,Education and Job Training
+127681,count_sales_611420,Education and Job Training
+127681,count_emp_611420,Education and Job Training
+127681,popden_611420,Education and Job Training
+127681,popden_sales_611420,Education and Job Training
+127681,popden_emp_611420,Education and Job Training
+127681,aden_611420,Education and Job Training
+127681,aden_sales_611420,Education and Job Training
+127681,aden_emp_611420,Education and Job Training
+127681,count_611511,Education and Job Training
+127681,count_sales_611511,Education and Job Training
+127681,count_emp_611511,Education and Job Training
+127681,popden_611511,Education and Job Training
+127681,popden_sales_611511,Education and Job Training
+127681,popden_emp_611511,Education and Job Training
+127681,aden_611511,Education and Job Training
+127681,aden_sales_611511,Education and Job Training
+127681,aden_emp_611511,Education and Job Training
+127681,count_611512,Education and Job Training
+127681,count_sales_611512,Education and Job Training
+127681,count_emp_611512,Education and Job Training
+127681,popden_611512,Education and Job Training
+127681,popden_sales_611512,Education and Job Training
+127681,popden_emp_611512,Education and Job Training
+127681,aden_611512,Education and Job Training
+127681,aden_sales_611512,Education and Job Training
+127681,aden_emp_611512,Education and Job Training
+127681,count_611513,Education and Job Training
+127681,count_sales_611513,Education and Job Training
+127681,count_emp_611513,Education and Job Training
+127681,popden_611513,Education and Job Training
+127681,popden_sales_611513,Education and Job Training
+127681,popden_emp_611513,Education and Job Training
+127681,aden_611513,Education and Job Training
+127681,aden_sales_611513,Education and Job Training
+127681,aden_emp_611513,Education and Job Training
+127681,count_611519,Education and Job Training
+127681,count_sales_611519,Education and Job Training
+127681,count_emp_611519,Education and Job Training
+127681,popden_611519,Education and Job Training
+127681,popden_sales_611519,Education and Job Training
+127681,popden_emp_611519,Education and Job Training
+127681,aden_611519,Education and Job Training
+127681,aden_sales_611519,Education and Job Training
+127681,aden_emp_611519,Education and Job Training
+127681,count_611610,Education and Job Training
+127681,count_sales_611610,Education and Job Training
+127681,count_emp_611610,Education and Job Training
+127681,popden_611610,Education and Job Training
+127681,popden_sales_611610,Education and Job Training
+127681,popden_emp_611610,Education and Job Training
+127681,aden_611610,Education and Job Training
+127681,aden_sales_611610,Education and Job Training
+127681,aden_emp_611610,Education and Job Training
+127681,count_611620,Education and Job Training
+127681,count_sales_611620,Education and Job Training
+127681,count_emp_611620,Education and Job Training
+127681,popden_611620,Education and Job Training
+127681,popden_sales_611620,Education and Job Training
+127681,popden_emp_611620,Education and Job Training
+127681,aden_611620,Education and Job Training
+127681,aden_sales_611620,Education and Job Training
+127681,aden_emp_611620,Education and Job Training
+127681,count_611630,Education and Job Training
+127681,count_sales_611630,Education and Job Training
+127681,count_emp_611630,Education and Job Training
+127681,popden_611630,Education and Job Training
+127681,popden_sales_611630,Education and Job Training
+127681,popden_emp_611630,Education and Job Training
+127681,aden_611630,Education and Job Training
+127681,aden_sales_611630,Education and Job Training
+127681,aden_emp_611630,Education and Job Training
+127681,count_611691,Education and Job Training
+127681,count_sales_611691,Education and Job Training
+127681,count_emp_611691,Education and Job Training
+127681,popden_611691,Education and Job Training
+127681,popden_sales_611691,Education and Job Training
+127681,popden_emp_611691,Education and Job Training
+127681,aden_611691,Education and Job Training
+127681,aden_sales_611691,Education and Job Training
+127681,aden_emp_611691,Education and Job Training
+127681,count_611692,Education and Job Training
+127681,count_sales_611692,Education and Job Training
+127681,count_emp_611692,Education and Job Training
+127681,popden_611692,Education and Job Training
+127681,popden_sales_611692,Education and Job Training
+127681,popden_emp_611692,Education and Job Training
+127681,aden_611692,Education and Job Training
+127681,aden_sales_611692,Education and Job Training
+127681,aden_emp_611692,Education and Job Training
+127681,count_611699,Education and Job Training
+127681,count_sales_611699,Education and Job Training
+127681,count_emp_611699,Education and Job Training
+127681,popden_611699,Education and Job Training
+127681,popden_sales_611699,Education and Job Training
+127681,popden_emp_611699,Education and Job Training
+127681,aden_611699,Education and Job Training
+127681,aden_sales_611699,Education and Job Training
+127681,aden_emp_611699,Education and Job Training
+127682,population,Population and Demographics
+127682,aland10,Land Cover and Urbanicity
+127682,count_6111,Education and Job Training
+127682,count_sales_6111,Education and Job Training
+127682,count_emp_6111,Education and Job Training
+127682,popden_6111,Education and Job Training
+127682,popden_sales_6111,Education and Job Training
+127682,popden_emp_6111,Education and Job Training
+127682,aden_6111,Education and Job Training
+127682,aden_sales_6111,Education and Job Training
+127682,aden_emp_6111,Education and Job Training
+127682,count_6112,Education and Job Training
+127682,count_sales_6112,Education and Job Training
+127682,count_emp_6112,Education and Job Training
+127682,popden_6112,Education and Job Training
+127682,popden_sales_6112,Education and Job Training
+127682,popden_emp_6112,Education and Job Training
+127682,aden_6112,Education and Job Training
+127682,aden_sales_6112,Education and Job Training
+127682,aden_emp_6112,Education and Job Training
+127682,count_6113,Education and Job Training
+127682,count_sales_6113,Education and Job Training
+127682,count_emp_6113,Education and Job Training
+127682,popden_6113,Education and Job Training
+127682,popden_sales_6113,Education and Job Training
+127682,popden_emp_6113,Education and Job Training
+127682,aden_6113,Education and Job Training
+127682,aden_sales_6113,Education and Job Training
+127682,aden_emp_6113,Education and Job Training
+127682,count_611410,Education and Job Training
+127682,count_sales_611410,Education and Job Training
+127682,count_emp_611410,Education and Job Training
+127682,popden_611410,Education and Job Training
+127682,popden_sales_611410,Education and Job Training
+127682,popden_emp_611410,Education and Job Training
+127682,aden_611410,Education and Job Training
+127682,aden_sales_611410,Education and Job Training
+127682,aden_emp_611410,Education and Job Training
+127682,count_611420,Education and Job Training
+127682,count_sales_611420,Education and Job Training
+127682,count_emp_611420,Education and Job Training
+127682,popden_611420,Education and Job Training
+127682,popden_sales_611420,Education and Job Training
+127682,popden_emp_611420,Education and Job Training
+127682,aden_611420,Education and Job Training
+127682,aden_sales_611420,Education and Job Training
+127682,aden_emp_611420,Education and Job Training
+127682,count_611511,Education and Job Training
+127682,count_sales_611511,Education and Job Training
+127682,count_emp_611511,Education and Job Training
+127682,popden_611511,Education and Job Training
+127682,popden_sales_611511,Education and Job Training
+127682,popden_emp_611511,Education and Job Training
+127682,aden_611511,Education and Job Training
+127682,aden_sales_611511,Education and Job Training
+127682,aden_emp_611511,Education and Job Training
+127682,count_611512,Education and Job Training
+127682,count_sales_611512,Education and Job Training
+127682,count_emp_611512,Education and Job Training
+127682,popden_611512,Education and Job Training
+127682,popden_sales_611512,Education and Job Training
+127682,popden_emp_611512,Education and Job Training
+127682,aden_611512,Education and Job Training
+127682,aden_sales_611512,Education and Job Training
+127682,aden_emp_611512,Education and Job Training
+127682,count_611513,Education and Job Training
+127682,count_sales_611513,Education and Job Training
+127682,count_emp_611513,Education and Job Training
+127682,popden_611513,Education and Job Training
+127682,popden_sales_611513,Education and Job Training
+127682,popden_emp_611513,Education and Job Training
+127682,aden_611513,Education and Job Training
+127682,aden_sales_611513,Education and Job Training
+127682,aden_emp_611513,Education and Job Training
+127682,count_611519,Education and Job Training
+127682,count_sales_611519,Education and Job Training
+127682,count_emp_611519,Education and Job Training
+127682,popden_611519,Education and Job Training
+127682,popden_sales_611519,Education and Job Training
+127682,popden_emp_611519,Education and Job Training
+127682,aden_611519,Education and Job Training
+127682,aden_sales_611519,Education and Job Training
+127682,aden_emp_611519,Education and Job Training
+127682,count_611610,Education and Job Training
+127682,count_sales_611610,Education and Job Training
+127682,count_emp_611610,Education and Job Training
+127682,popden_611610,Education and Job Training
+127682,popden_sales_611610,Education and Job Training
+127682,popden_emp_611610,Education and Job Training
+127682,aden_611610,Education and Job Training
+127682,aden_sales_611610,Education and Job Training
+127682,aden_emp_611610,Education and Job Training
+127682,count_611620,Education and Job Training
+127682,count_sales_611620,Education and Job Training
+127682,count_emp_611620,Education and Job Training
+127682,popden_611620,Education and Job Training
+127682,popden_sales_611620,Education and Job Training
+127682,popden_emp_611620,Education and Job Training
+127682,aden_611620,Education and Job Training
+127682,aden_sales_611620,Education and Job Training
+127682,aden_emp_611620,Education and Job Training
+127682,count_611630,Education and Job Training
+127682,count_sales_611630,Education and Job Training
+127682,count_emp_611630,Education and Job Training
+127682,popden_611630,Education and Job Training
+127682,popden_sales_611630,Education and Job Training
+127682,popden_emp_611630,Education and Job Training
+127682,aden_611630,Education and Job Training
+127682,aden_sales_611630,Education and Job Training
+127682,aden_emp_611630,Education and Job Training
+127682,count_611691,Education and Job Training
+127682,count_sales_611691,Education and Job Training
+127682,count_emp_611691,Education and Job Training
+127682,popden_611691,Education and Job Training
+127682,popden_sales_611691,Education and Job Training
+127682,popden_emp_611691,Education and Job Training
+127682,aden_611691,Education and Job Training
+127682,aden_sales_611691,Education and Job Training
+127682,aden_emp_611691,Education and Job Training
+127682,count_611692,Education and Job Training
+127682,count_sales_611692,Education and Job Training
+127682,count_emp_611692,Education and Job Training
+127682,popden_611692,Education and Job Training
+127682,popden_sales_611692,Education and Job Training
+127682,popden_emp_611692,Education and Job Training
+127682,aden_611692,Education and Job Training
+127682,aden_sales_611692,Education and Job Training
+127682,aden_emp_611692,Education and Job Training
+127682,count_611699,Education and Job Training
+127682,count_sales_611699,Education and Job Training
+127682,count_emp_611699,Education and Job Training
+127682,popden_611699,Education and Job Training
+127682,popden_sales_611699,Education and Job Training
+127682,popden_emp_611699,Education and Job Training
+127682,aden_611699,Education and Job Training
+127682,aden_sales_611699,Education and Job Training
+127682,aden_emp_611699,Education and Job Training
+200038,totpop,Population and Demographics
+200038,aland10,Land Cover and Urbanicity
+200038,count_libraries,Community and Civic Life
+200038,popden_libraries,Community and Civic Life
+200038,aden_libraries,Community and Civic Life
+200038,aland20,Land Cover and Urbanicity
+207966,totpop,Population and Demographics
+207966,aland10,Land Cover and Urbanicity
+207966,count_civsoc,Community and Civic Life
+207966,emps_civsoc,Community and Civic Life
+207966,den_civsoc,Community and Civic Life
+207966,aden_civsoc,Community and Civic Life
+207966,count_youthorgs,Community and Civic Life
+207966,emps_youthorgs,Community and Civic Life
+207966,den_youthorgs,Community and Civic Life
+207966,aden_youthorgs,Community and Civic Life
+207966,count_veteransorgs,Community and Civic Life
+207966,emps_veteransorgs,Community and Civic Life
+207966,den_veteransorgs,Community and Civic Life
+207966,aden_veteransorgs,Community and Civic Life
+207966,count_totcivsoc,Community and Civic Life
+207966,emps_totcivsoc,Community and Civic Life
+207966,den_totcivsoc,Community and Civic Life
+207966,aden_totcivsoc,Community and Civic Life
+207966,count_religiousorgs,Community and Civic Life
+207966,emps_religiousorgs,Community and Civic Life
+207966,den_religiousorgs,Community and Civic Life
+207966,aden_religiousorgs,Community and Civic Life
+207966,aland20,Land Cover and Urbanicity
+208207,totpop,Population and Demographics
+208207,aland10,Land Cover and Urbanicity
+208207,count_totindivfamilyservices,Social Services
+208207,emps_totindivfamilyservices,Social Services
+208207,den_totindivfamilyservices,Social Services
+208207,aden_totindivfamilyservices,Social Services
+208207,count_elderservices,Social Services
+208207,emps_elderservices,Social Services
+208207,den_elderservices,Social Services
+208207,aden_elderservices,Social Services
+208207,count_disableservices,Social Services
+208207,emps_disableservices,Social Services
+208207,den_disableservices,Social Services
+208207,aden_disableservices,Social Services
+208207,count_childyouthservices,Social Services
+208207,emps_childyouthservices,Social Services
+208207,den_childyouthservices,Social Services
+208207,aden_childyouthservices,Social Services
+208207,count_emergencydisasterservices,Social Services
+208207,emps_emergencydisasterservices,Social Services
+208207,den_emergencydisasterservices,Social Services
+208207,aden_emergencydisasterservices,Social Services
+208207,count_mealdeliveryprograms,Social Services
+208207,emps_mealdeliveryprograms,Social Services
+208207,den_mealdeliveryprograms,Social Services
+208207,aden_mealdeliveryprograms,Social Services
+208207,count_commcentsocservsocworkcns,Social Services
+208207,emps_commcentsocservsocworkcns,Social Services
+208207,den_commcentsocservsocworkcns,Social Services
+208207,aden_commcentsocservsocworkcns,Social Services
+208207,count_substanceabusecounseling,Social Services
+208207,emps_substanceabusecounseling,Social Services
+208207,den_substanceabusecounseling,Social Services
+208207,aden_substanceabusecounseling,Social Services
+208207,count_childdaycareservices,Social Services
+208207,emps_childdaycareservices,Social Services
+208207,den_childdaycareservices,Social Services
+208207,aden_childdaycareservices,Social Services
+208207,aland20,Land Cover and Urbanicity
+208366,totpop,Population and Demographics
+208366,aland10,Land Cover and Urbanicity
+208366,count_postoffices,Stores and Services
+208366,emps_postoffices,Stores and Services
+208366,den_postoffices,Stores and Services
+208366,aden_postoffices,Stores and Services
+208366,count_banks,Stores and Services
+208366,emps_banks,Stores and Services
+208366,den_banks,Stores and Services
+208366,aden_banks,Stores and Services
+208366,count_creditunions,Stores and Services
+208366,emps_creditunions,Stores and Services
+208366,den_creditunions,Stores and Services
+208366,aden_creditunions,Stores and Services
+208366,aland20,Land Cover and Urbanicity
+208682,totpop,Population and Demographics
+208682,aland10,Land Cover and Urbanicity
+208682,count_clothingshoestores,Stores and Services
+208682,emps_clothingshoestores,Stores and Services
+208682,den_clothingshoestores,Stores and Services
+208682,aden_clothingshoestores,Stores and Services
+208682,count_furnitureappliance,Stores and Services
+208682,emps_furnitureappliance,Stores and Services
+208682,den_furnitureappliance,Stores and Services
+208682,aden_furnitureappliance,Stores and Services
+208682,count_musicstores,Stores and Services
+208682,emps_musicstores,Stores and Services
+208682,den_musicstores,Stores and Services
+208682,aden_musicstores,Stores and Services
+208682,count_hardwaregarden,Stores and Services
+208682,emps_hardwaregarden,Stores and Services
+208682,den_hardwaregarden,Stores and Services
+208682,aden_hardwaregarden,Stores and Services
+208682,count_deptvarietygeneral,Stores and Services
+208682,emps_deptvarietygeneral,Stores and Services
+208682,den_deptvarietygeneral,Stores and Services
+208682,aden_deptvarietygeneral,Stores and Services
+208682,count_usedmerchstores,Stores and Services
+208682,emps_usedmerchstores,Stores and Services
+208682,den_usedmerchstores,Stores and Services
+208682,aden_usedmerchstores,Stores and Services
+208682,count_petstorespetsupplies,Stores and Services
+208682,emps_petstorespetsupplies,Stores and Services
+208682,den_petstorespetsupplies,Stores and Services
+208682,aden_petstorespetsupplies,Stores and Services
+208682,count_shoerepairshops,Stores and Services
+208682,emps_shoerepairshops,Stores and Services
+208682,den_shoerepairshops,Stores and Services
+208682,aden_shoerepairshops,Stores and Services
+208682,count_totretail,Stores and Services
+208682,emps_totretail,Stores and Services
+208682,den_totretail,Stores and Services
+208682,aden_totretail,Stores and Services
+208682,aland20,Land Cover and Urbanicity
+208684,totpop,Population and Demographics
+208684,aland10,Land Cover and Urbanicity
+208684,count_policedepartments,Crime and Public Safety
+208684,emps_policedepartments,Crime and Public Safety
+208684,den_policedepartments,Crime and Public Safety
+208684,aden_policedepartments,Crime and Public Safety
+208684,count_firedepartments,Crime and Public Safety
+208684,emps_firedepartments,Crime and Public Safety
+208684,den_firedepartments,Crime and Public Safety
+208684,aden_firedepartments,Crime and Public Safety
+208684,count_courts,Crime and Public Safety
+208684,emps_courts,Crime and Public Safety
+208684,den_courts,Crime and Public Safety
+208684,aden_courts,Crime and Public Safety
+208684,count_correctionalfacilities,Crime and Public Safety
+208684,emps_correctionalfacilities,Crime and Public Safety
+208684,den_correctionalfacilities,Crime and Public Safety
+208684,aden_correctionalfacilities,Crime and Public Safety
+208684,count_legalcounselprosecution,Crime and Public Safety
+208684,emps_legalcounselprosecution,Crime and Public Safety
+208684,den_legalcounselprosecution,Crime and Public Safety
+208684,aden_legalcounselprosecution,Crime and Public Safety
+208684,aland20,Land Cover and Urbanicity
+208751,totpop,Population and Demographics
+208751,aland10,Land Cover and Urbanicity
+208751,count_barsnightclubslounges,Food Access
+208751,emps_barsnightclubslounges,Food Access
+208751,den_barsnightclubslounges,Food Access
+208751,aden_barsnightclubslounges,Food Access
+208751,count_retailbakeries,Food Access
+208751,emps_retailbakeries,Food Access
+208751,den_retailbakeries,Food Access
+208751,aden_retailbakeries,Food Access
+208751,count_coffeeshopscafes,Food Access
+208751,emps_coffeeshopscafes,Food Access
+208751,den_coffeeshopscafes,Food Access
+208751,aden_coffeeshopscafes,Food Access
+208751,count_fastfood,Food Access
+208751,emps_fastfood,Food Access
+208751,den_fastfood,Food Access
+208751,aden_fastfood,Food Access
+208751,count_delis,Food Access
+208751,emps_delis,Food Access
+208751,den_delis,Food Access
+208751,aden_delis,Food Access
+208751,count_pizza,Food Access
+208751,emps_pizza,Food Access
+208751,den_pizza,Food Access
+208751,aden_pizza,Food Access
+208751,count_sitdownrestaurants,Food Access
+208751,emps_sitdownrestaurants,Food Access
+208751,den_sitdownrestaurants,Food Access
+208751,aden_sitdownrestaurants,Food Access
+208751,count_totaleatingplaces,Food Access
+208751,emps_totaleatingplaces,Food Access
+208751,den_totaleatingplaces,Food Access
+208751,aden_totaleatingplaces,Food Access
+208751,aland20,Land Cover and Urbanicity
+208906,totpop,Population and Demographics
+208906,aland10,Land Cover and Urbanicity
+208906,count_barbershops,Stores and Services
+208906,emps_barbershops,Stores and Services
+208906,den_barbershops,Stores and Services
+208906,aden_barbershops,Stores and Services
+208906,count_beautyshops,Stores and Services
+208906,emps_beautyshops,Stores and Services
+208906,den_beautyshops,Stores and Services
+208906,aden_beautyshops,Stores and Services
+208906,count_laundrydrycleaning,Stores and Services
+208906,emps_laundrydrycleaning,Stores and Services
+208906,den_laundrydrycleaning,Stores and Services
+208906,aden_laundrydrycleaning,Stores and Services
+208906,count_coinlaundry,Stores and Services
+208906,emps_coinlaundry,Stores and Services
+208906,den_coinlaundry,Stores and Services
+208906,aden_coinlaundry,Stores and Services
+208906,aland20,Land Cover and Urbanicity
+208907,totpop,Population and Demographics
+208907,aland10,Land Cover and Urbanicity
+208907,count_liquorstores,Stores and Services
+208907,emps_liquorstores,Stores and Services
+208907,den_liquorstores,Stores and Services
+208907,aden_liquorstores,Stores and Services
+208907,count_tobaccostores,Stores and Services
+208907,emps_tobaccostores,Stores and Services
+208907,den_tobaccostores,Stores and Services
+208907,aden_tobaccostores,Stores and Services
+208907,count_conveniencestores,Stores and Services
+208907,emps_conveniencestores,Stores and Services
+208907,den_conveniencestores,Stores and Services
+208907,aden_conveniencestores,Stores and Services
+208907,count_marijuanastores,Stores and Services
+208907,emps_marijuanastores,Stores and Services
+208907,den_marijuanastores,Stores and Services
+208907,aden_marijuanastores,Stores and Services
+208907,count_ecigarettestores,Stores and Services
+208907,emps_ecigarettestores,Stores and Services
+208907,den_ecigarettestores,Stores and Services
+208907,aden_ecigarettestores,Stores and Services
+208907,aland20,Land Cover and Urbanicity
+209050,totpop,Population and Demographics
+209050,aland10,Land Cover and Urbanicity
+209050,count_allphysicians,Health Care
+209050,emps_allphysicians,Health Care
+209050,den_allphysicians,Health Care
+209050,aden_allphysicians,Health Care
+209050,count_physicalhealthphys,Health Care
+209050,emps_physicalhealthphys,Health Care
+209050,den_physicalhealthphys,Health Care
+209050,aden_physicalhealthphys,Health Care
+209050,count_mentalhealthphys,Health Care
+209050,emps_mentalhealthphys,Health Care
+209050,den_mentalhealthphys,Health Care
+209050,aden_mentalhealthphys,Health Care
+209050,count_allhealthpractitioners,Health Care
+209050,emps_allhealthpractitioners,Health Care
+209050,den_allhealthpractitioners,Health Care
+209050,aden_allhealthpractitioners,Health Care
+209050,count_mentalhealthpractitioners,Health Care
+209050,emps_mentalhealthpractitioners,Health Care
+209050,den_mentalhealthpractitioners,Health Care
+209050,aden_mentalhealthpractitioners,Health Care
+209050,count_rehabpractitioners,Health Care
+209050,emps_rehabpractitioners,Health Care
+209050,den_rehabpractitioners,Health Care
+209050,aden_rehabpractitioners,Health Care
+209050,count_altmedicinepractitioners,Health Care
+209050,emps_altmedicinepractitioners,Health Care
+209050,den_altmedicinepractitioners,Health Care
+209050,aden_altmedicinepractitioners,Health Care
+209050,count_chiropractors,Health Care
+209050,emps_chiropractors,Health Care
+209050,den_chiropractors,Health Care
+209050,aden_chiropractors,Health Care
+209050,count_optometrists,Health Care
+209050,emps_optometrists,Health Care
+209050,den_optometrists,Health Care
+209050,aden_optometrists,Health Care
+209050,count_dentists,Health Care
+209050,emps_dentists,Health Care
+209050,den_dentists,Health Care
+209050,aden_dentists,Health Care
+209050,count_outpatientclinics,Health Care
+209050,emps_outpatientclinics,Health Care
+209050,den_outpatientclinics,Health Care
+209050,aden_outpatientclinics,Health Care
+209050,count_physicaltherapyclinics,Health Care
+209050,emps_physicaltherapyclinics,Health Care
+209050,den_physicaltherapyclinics,Health Care
+209050,aden_physicaltherapyclinics,Health Care
+209050,count_mentalhealthclinics,Health Care
+209050,emps_mentalhealthclinics,Health Care
+209050,den_mentalhealthclinics,Health Care
+209050,aden_mentalhealthclinics,Health Care
+209050,count_homehealth,Health Care
+209050,emps_homehealth,Health Care
+209050,den_homehealth,Health Care
+209050,aden_homehealth,Health Care
+209050,count_pharmacies,Health Care
+209050,emps_pharmacies,Health Care
+209050,den_pharmacies,Health Care
+209050,aden_pharmacies,Health Care
+209050,count_opticalgoods,Health Care
+209050,emps_opticalgoods,Health Care
+209050,den_opticalgoods,Health Care
+209050,aden_opticalgoods,Health Care
+209050,count_medequipment,Health Care
+209050,emps_medequipment,Health Care
+209050,den_medequipment,Health Care
+209050,aden_medequipment,Health Care
+209050,count_allrescarefacilities,Health Care
+209050,emps_allrescarefacilities,Health Care
+209050,den_allrescarefacilities,Health Care
+209050,aden_allrescarefacilities,Health Care
+209050,count_resnursingfacilities,Health Care
+209050,emps_resnursingfacilities,Health Care
+209050,den_resnursingfacilities,Health Care
+209050,aden_resnursingfacilities,Health Care
+209050,count_otherresidentialcare,Health Care
+209050,emps_otherresidentialcare,Health Care
+209050,den_otherresidentialcare,Health Care
+209050,aden_otherresidentialcare,Health Care
+209050,aland20,Land Cover and Urbanicity
+209163,totpop,Population and Demographics
+209163,aland10,Land Cover and Urbanicity
+209163,count_theatricalproductions,Arts and Entertainment
+209163,emps_theatricalproductions,Arts and Entertainment
+209163,den_theatricalproductions,Arts and Entertainment
+209163,aden_theatricalproductions,Arts and Entertainment
+209163,count_amusementparks,Arts and Entertainment
+209163,emps_amusementparks,Arts and Entertainment
+209163,den_amusementparks,Arts and Entertainment
+209163,aden_amusementparks,Arts and Entertainment
+209163,count_movietheaters,Arts and Entertainment
+209163,emps_movietheaters,Arts and Entertainment
+209163,den_movietheaters,Arts and Entertainment
+209163,aden_movietheaters,Arts and Entertainment
+209163,count_zoosaquariumsgardens,Arts and Entertainment
+209163,emps_zoosaquariumsgardens,Arts and Entertainment
+209163,den_zoosaquariumsgardens,Arts and Entertainment
+209163,aden_zoosaquariumsgardens,Arts and Entertainment
+209163,count_bingocardsgambling,Arts and Entertainment
+209163,emps_bingocardsgambling,Arts and Entertainment
+209163,den_bingocardsgambling,Arts and Entertainment
+209163,aden_bingocardsgambling,Arts and Entertainment
+209163,count_poolhallsbowlingalleys,Arts and Entertainment
+209163,emps_poolhallsbowlingalleys,Arts and Entertainment
+209163,den_poolhallsbowlingalleys,Arts and Entertainment
+209163,aden_poolhallsbowlingalleys,Arts and Entertainment
+209163,count_totartsentertainment,Arts and Entertainment
+209163,emps_totartsentertainment,Arts and Entertainment
+209163,den_totartsentertainment,Arts and Entertainment
+209163,aden_totartsentertainment,Arts and Entertainment
+209163,count_hotels,Arts and Entertainment
+209163,emps_hotels,Arts and Entertainment
+209163,den_hotels,Arts and Entertainment
+209163,aden_hotels,Arts and Entertainment
+209163,count_casinohotels,Arts and Entertainment
+209163,emps_casinohotels,Arts and Entertainment
+209163,den_casinohotels,Arts and Entertainment
+209163,aden_casinohotels,Arts and Entertainment
+209163,count_museums,Arts and Entertainment
+209163,emps_museums,Arts and Entertainment
+209163,den_museums,Arts and Entertainment
+209163,aden_museums,Arts and Entertainment
+209163,aland20,Land Cover and Urbanicity
+209164,totpop,Population and Demographics
+209164,aland10,Land Cover and Urbanicity
+209164,count_recfitnesscenters,Parks and Recreation
+209164,emps_recfitnesscenters,Parks and Recreation
+209164,den_recfitnesscenters,Parks and Recreation
+209164,aden_recfitnesscenters,Parks and Recreation
+209164,count_pubgolfcoursesranges,Parks and Recreation
+209164,emps_pubgolfcoursesranges,Parks and Recreation
+209164,den_pubgolfcoursesranges,Parks and Recreation
+209164,aden_pubgolfcoursesranges,Parks and Recreation
+209164,count_pubskateswimtennis,Parks and Recreation
+209164,emps_pubskateswimtennis,Parks and Recreation
+209164,den_pubskateswimtennis,Parks and Recreation
+209164,aden_pubskateswimtennis,Parks and Recreation
+209164,count_membersportsrec,Parks and Recreation
+209164,emps_membersportsrec,Parks and Recreation
+209164,den_membersportsrec,Parks and Recreation
+209164,aden_membersportsrec,Parks and Recreation
+209164,count_specializedrecinstruct,Parks and Recreation
+209164,emps_specializedrecinstruct,Parks and Recreation
+209164,den_specializedrecinstruct,Parks and Recreation
+209164,aden_specializedrecinstruct,Parks and Recreation
+209164,count_totrecphysicalvenues,Parks and Recreation
+209164,emps_totrecphysicalvenues,Parks and Recreation
+209164,den_totrecphysicalvenues,Parks and Recreation
+209164,aden_totrecphysicalvenues,Parks and Recreation
+209164,aland20,Land Cover and Urbanicity
+209313,totpop,Population and Demographics
+209313,aland10,Land Cover and Urbanicity
+209313,count_grocery,Food Access
+209313,emps_grocery,Food Access
+209313,den_grocery,Food Access
+209313,aden_grocery,Food Access
+209313,count_supermarkets,Food Access
+209313,emps_supermarkets,Food Access
+209313,den_supermarkets,Food Access
+209313,aden_supermarkets,Food Access
+209313,count_meatfish,Food Access
+209313,emps_meatfish,Food Access
+209313,den_meatfish,Food Access
+209313,aden_meatfish,Food Access
+209313,count_fruitveg,Food Access
+209313,emps_fruitveg,Food Access
+209313,den_fruitveg,Food Access
+209313,aden_fruitveg,Food Access
+209313,count_warehousefood,Food Access
+209313,emps_warehousefood,Food Access
+209313,den_warehousefood,Food Access
+209313,aden_warehousefood,Food Access
+209313,count_totalfoodstores,Food Access
+209313,emps_totalfoodstores,Food Access
+209313,den_totalfoodstores,Food Access
+209313,aden_totalfoodstores,Food Access
+209313,aland20,Land Cover and Urbanicity
+209324,totpop,Population and Demographics
+209324,aland10,Land Cover and Urbanicity
+209324,count_dollarstores,Food Access
+209324,count_dollarstores,Stores and Services
+209324,emps_dollarstores,Food Access
+209324,emps_dollarstores,Stores and Services
+209324,den_dollarstores,Food Access
+209324,den_dollarstores,Stores and Services
+209324,aden_dollarstores,Food Access
+209324,aden_dollarstores,Stores and Services
+209324,aland20,Land Cover and Urbanicity
+210581,state_postal,Income and Poverty
+210581,adistd_ntl,Income and Poverty
+210581,adistd_state,Income and Poverty
+222263,totpop,Population and Demographics
+222263,aland10,Land Cover and Urbanicity
+222263,count_ophthalmologists,Health Care
+222263,emps_ophthalmologists,Health Care
+222263,den_ophthalmologists,Health Care
+222263,aden_ophthalmologists,Health Care
+222263,aland20,Land Cover and Urbanicity
+230941,ppt_pctl_005,Weather and Climate
+230941,ppt_pctl_01,Weather and Climate
+230941,ppt_pctl_50,Weather and Climate
+230941,ppt_pctl_95,Weather and Climate
+230941,ppt_pctl_99,Weather and Climate
+230941,ppt_pctl_995,Weather and Climate
+230941,ppt_day_005,Weather and Climate
+230941,ppt_day_01,Weather and Climate
+230941,ppt_day_50,Weather and Climate
+230941,ppt_day_95,Weather and Climate
+230941,ppt_day_99,Weather and Climate
+230941,ppt_day_995,Weather and Climate
+230941,tmax_pctl_005,Weather and Climate
+230941,tmax_pctl_01,Weather and Climate
+230941,tmax_pctl_50,Weather and Climate
+230941,tmax_pctl_95,Weather and Climate
+230941,tmax_pctl_99,Weather and Climate
+230941,tmax_pctl_995,Weather and Climate
+230941,tmax_day_005,Weather and Climate
+230941,tmax_day_01,Weather and Climate
+230941,tmax_day_50,Weather and Climate
+230941,tmax_day_95,Weather and Climate
+230941,tmax_day_99,Weather and Climate
+230941,tmax_day_995,Weather and Climate
+237305,mean_probcenac,Weather and Climate
+237305,mean_probcenac,Housing and Mortgages
+237305,min_probcenac,Weather and Climate
+237305,min_probcenac,Housing and Mortgages
+237305,max_probcenac,Weather and Climate
+237305,max_probcenac,Housing and Mortgages
+237305,median_probcenac,Weather and Climate
+237305,median_probcenac,Housing and Mortgages
+237305,pct25_probcenac,Weather and Climate
+237305,pct25_probcenac,Housing and Mortgages
+237305,pct75_probcenac,Weather and Climate
+237305,pct75_probcenac,Housing and Mortgages
+237305,count_val_probcenac,Weather and Climate
+237305,count_val_probcenac,Housing and Mortgages
+301419,totpop,Population and Demographics
+301419,aland10,Land Cover and Urbanicity
+301419,count_all_ebusines_c3,Stores and Services
+301419,count_all_ebusines_c3,COVID-19
+301419,emps_all_ebusines_c3,Stores and Services
+301419,emps_all_ebusines_c3,COVID-19
+301419,den_all_ebusines_c3,Stores and Services
+301419,den_all_ebusines_c3,COVID-19
+301419,aden_all_ebusines_c3,Stores and Services
+301419,aden_all_ebusines_c3,COVID-19
+301419,count_chemical_c3,Stores and Services
+301419,count_chemical_c3,COVID-19
+301419,emps_chemical_c3,Stores and Services
+301419,emps_chemical_c3,COVID-19
+301419,den_chemical_c3,Stores and Services
+301419,den_chemical_c3,COVID-19
+301419,aden_chemical_c3,Stores and Services
+301419,aden_chemical_c3,COVID-19
+301419,count_facilities_c3,Stores and Services
+301419,count_facilities_c3,COVID-19
+301419,emps_facilities_c3,Stores and Services
+301419,emps_facilities_c3,COVID-19
+301419,den_facilities_c3,Stores and Services
+301419,den_facilities_c3,COVID-19
+301419,aden_facilities_c3,Stores and Services
+301419,aden_facilities_c3,COVID-19
+301419,count_itcommunic_c3,Stores and Services
+301419,count_itcommunic_c3,COVID-19
+301419,emps_itcommunic_c3,Stores and Services
+301419,emps_itcommunic_c3,COVID-19
+301419,den_itcommunic_c3,Stores and Services
+301419,den_itcommunic_c3,COVID-19
+301419,aden_itcommunic_c3,Stores and Services
+301419,aden_itcommunic_c3,COVID-19
+301419,count_manufactur_c3,Stores and Services
+301419,count_manufactur_c3,COVID-19
+301419,emps_manufactur_c3,Stores and Services
+301419,emps_manufactur_c3,COVID-19
+301419,den_manufactur_c3,Stores and Services
+301419,den_manufactur_c3,COVID-19
+301419,aden_manufactur_c3,Stores and Services
+301419,aden_manufactur_c3,COVID-19
+301419,count_defense_c3,Stores and Services
+301419,count_defense_c3,COVID-19
+301419,emps_defense_c3,Stores and Services
+301419,emps_defense_c3,COVID-19
+301419,den_defense_c3,Stores and Services
+301419,den_defense_c3,COVID-19
+301419,aden_defense_c3,Stores and Services
+301419,aden_defense_c3,COVID-19
+301419,count_education_c3,Stores and Services
+301419,count_education_c3,COVID-19
+301419,emps_education_c3,Stores and Services
+301419,emps_education_c3,COVID-19
+301419,den_education_c3,Stores and Services
+301419,den_education_c3,COVID-19
+301419,aden_education_c3,Stores and Services
+301419,aden_education_c3,COVID-19
+301419,count_energy_c3,Stores and Services
+301419,count_energy_c3,COVID-19
+301419,emps_energy_c3,Stores and Services
+301419,emps_energy_c3,COVID-19
+301419,den_energy_c3,Stores and Services
+301419,den_energy_c3,COVID-19
+301419,aden_energy_c3,Stores and Services
+301419,aden_energy_c3,COVID-19
+301419,count_finance_c3,Stores and Services
+301419,count_finance_c3,COVID-19
+301419,emps_finance_c3,Stores and Services
+301419,emps_finance_c3,COVID-19
+301419,den_finance_c3,Stores and Services
+301419,den_finance_c3,COVID-19
+301419,aden_finance_c3,Stores and Services
+301419,aden_finance_c3,COVID-19
+301419,count_agrifood_c3,Stores and Services
+301419,count_agrifood_c3,COVID-19
+301419,emps_agrifood_c3,Stores and Services
+301419,emps_agrifood_c3,COVID-19
+301419,den_agrifood_c3,Stores and Services
+301419,den_agrifood_c3,COVID-19
+301419,aden_agrifood_c3,Stores and Services
+301419,aden_agrifood_c3,COVID-19
+301419,count_hazard_c3,Stores and Services
+301419,count_hazard_c3,COVID-19
+301419,emps_hazard_c3,Stores and Services
+301419,emps_hazard_c3,COVID-19
+301419,den_hazard_c3,Stores and Services
+301419,den_hazard_c3,COVID-19
+301419,aden_hazard_c3,Stores and Services
+301419,aden_hazard_c3,COVID-19
+301419,count_health_c3,Stores and Services
+301419,count_health_c3,COVID-19
+301419,emps_health_c3,Stores and Services
+301419,emps_health_c3,COVID-19
+301419,den_health_c3,Stores and Services
+301419,den_health_c3,COVID-19
+301419,aden_health_c3,Stores and Services
+301419,aden_health_c3,COVID-19
+301419,count_hygiene_c3,Stores and Services
+301419,count_hygiene_c3,COVID-19
+301419,emps_hygiene_c3,Stores and Services
+301419,emps_hygiene_c3,COVID-19
+301419,den_hygiene_c3,Stores and Services
+301419,den_hygiene_c3,COVID-19
+301419,aden_hygiene_c3,Stores and Services
+301419,aden_hygiene_c3,COVID-19
+301419,count_safety_c3,Stores and Services
+301419,count_safety_c3,COVID-19
+301419,emps_safety_c3,Stores and Services
+301419,emps_safety_c3,COVID-19
+301419,den_safety_c3,Stores and Services
+301419,den_safety_c3,COVID-19
+301419,aden_safety_c3,Stores and Services
+301419,aden_safety_c3,COVID-19
+301419,count_govops_c3,Stores and Services
+301419,count_govops_c3,COVID-19
+301419,emps_govops_c3,Stores and Services
+301419,emps_govops_c3,COVID-19
+301419,den_govops_c3,Stores and Services
+301419,den_govops_c3,COVID-19
+301419,aden_govops_c3,Stores and Services
+301419,aden_govops_c3,COVID-19
+301419,count_pubworks_c3,Stores and Services
+301419,count_pubworks_c3,COVID-19
+301419,emps_pubworks_c3,Stores and Services
+301419,emps_pubworks_c3,COVID-19
+301419,den_pubworks_c3,Stores and Services
+301419,den_pubworks_c3,COVID-19
+301419,aden_pubworks_c3,Stores and Services
+301419,aden_pubworks_c3,COVID-19
+301419,count_housing_c3,Stores and Services
+301419,count_housing_c3,COVID-19
+301419,emps_housing_c3,Stores and Services
+301419,emps_housing_c3,COVID-19
+301419,den_housing_c3,Stores and Services
+301419,den_housing_c3,COVID-19
+301419,aden_housing_c3,Stores and Services
+301419,aden_housing_c3,COVID-19
+301419,count_transport_c3,Stores and Services
+301419,count_transport_c3,COVID-19
+301419,emps_transport_c3,Stores and Services
+301419,emps_transport_c3,COVID-19
+301419,den_transport_c3,Stores and Services
+301419,den_transport_c3,COVID-19
+301419,aden_transport_c3,Stores and Services
+301419,aden_transport_c3,COVID-19
+301419,count_water_c3,Stores and Services
+301419,count_water_c3,COVID-19
+301419,emps_water_c3,Stores and Services
+301419,emps_water_c3,COVID-19
+301419,den_water_c3,Stores and Services
+301419,den_water_c3,COVID-19
+301419,aden_water_c3,Stores and Services
+301419,aden_water_c3,COVID-19
+301419,count_chemical_c4,Stores and Services
+301419,count_chemical_c4,COVID-19
+301419,emps_chemical_c4,Stores and Services
+301419,emps_chemical_c4,COVID-19
+301419,den_chemical_c4,Stores and Services
+301419,den_chemical_c4,COVID-19
+301419,aden_chemical_c4,Stores and Services
+301419,aden_chemical_c4,COVID-19
+301419,count_facilities_c4,Stores and Services
+301419,count_facilities_c4,COVID-19
+301419,emps_facilities_c4,Stores and Services
+301419,emps_facilities_c4,COVID-19
+301419,den_facilities_c4,Stores and Services
+301419,den_facilities_c4,COVID-19
+301419,aden_facilities_c4,Stores and Services
+301419,aden_facilities_c4,COVID-19
+301419,count_itcommunic_c4,Stores and Services
+301419,count_itcommunic_c4,COVID-19
+301419,emps_itcommunic_c4,Stores and Services
+301419,emps_itcommunic_c4,COVID-19
+301419,den_itcommunic_c4,Stores and Services
+301419,den_itcommunic_c4,COVID-19
+301419,aden_itcommunic_c4,Stores and Services
+301419,aden_itcommunic_c4,COVID-19
+301419,count_manufactur_c4,Stores and Services
+301419,count_manufactur_c4,COVID-19
+301419,emps_manufactur_c4,Stores and Services
+301419,emps_manufactur_c4,COVID-19
+301419,den_manufactur_c4,Stores and Services
+301419,den_manufactur_c4,COVID-19
+301419,aden_manufactur_c4,Stores and Services
+301419,aden_manufactur_c4,COVID-19
+301419,count_defense_c4,Stores and Services
+301419,count_defense_c4,COVID-19
+301419,emps_defense_c4,Stores and Services
+301419,emps_defense_c4,COVID-19
+301419,den_defense_c4,Stores and Services
+301419,den_defense_c4,COVID-19
+301419,aden_defense_c4,Stores and Services
+301419,aden_defense_c4,COVID-19
+301419,count_education_c4,Stores and Services
+301419,count_education_c4,COVID-19
+301419,emps_education_c4,Stores and Services
+301419,emps_education_c4,COVID-19
+301419,den_education_c4,Stores and Services
+301419,den_education_c4,COVID-19
+301419,aden_education_c4,Stores and Services
+301419,aden_education_c4,COVID-19
+301419,count_energy_c4,Stores and Services
+301419,count_energy_c4,COVID-19
+301419,emps_energy_c4,Stores and Services
+301419,emps_energy_c4,COVID-19
+301419,den_energy_c4,Stores and Services
+301419,den_energy_c4,COVID-19
+301419,aden_energy_c4,Stores and Services
+301419,aden_energy_c4,COVID-19
+301419,count_finance_c4,Stores and Services
+301419,count_finance_c4,COVID-19
+301419,emps_finance_c4,Stores and Services
+301419,emps_finance_c4,COVID-19
+301419,den_finance_c4,Stores and Services
+301419,den_finance_c4,COVID-19
+301419,aden_finance_c4,Stores and Services
+301419,aden_finance_c4,COVID-19
+301419,count_agrifood_c4,Stores and Services
+301419,count_agrifood_c4,COVID-19
+301419,emps_agrifood_c4,Stores and Services
+301419,emps_agrifood_c4,COVID-19
+301419,den_agrifood_c4,Stores and Services
+301419,den_agrifood_c4,COVID-19
+301419,aden_agrifood_c4,Stores and Services
+301419,aden_agrifood_c4,COVID-19
+301419,count_hazard_c4,Stores and Services
+301419,count_hazard_c4,COVID-19
+301419,emps_hazard_c4,Stores and Services
+301419,emps_hazard_c4,COVID-19
+301419,den_hazard_c4,Stores and Services
+301419,den_hazard_c4,COVID-19
+301419,aden_hazard_c4,Stores and Services
+301419,aden_hazard_c4,COVID-19
+301419,count_health_c4,Stores and Services
+301419,count_health_c4,COVID-19
+301419,emps_health_c4,Stores and Services
+301419,emps_health_c4,COVID-19
+301419,den_health_c4,Stores and Services
+301419,den_health_c4,COVID-19
+301419,aden_health_c4,Stores and Services
+301419,aden_health_c4,COVID-19
+301419,count_hygiene_c4,Stores and Services
+301419,count_hygiene_c4,COVID-19
+301419,emps_hygiene_c4,Stores and Services
+301419,emps_hygiene_c4,COVID-19
+301419,den_hygiene_c4,Stores and Services
+301419,den_hygiene_c4,COVID-19
+301419,aden_hygiene_c4,Stores and Services
+301419,aden_hygiene_c4,COVID-19
+301419,count_safety_c4,Stores and Services
+301419,count_safety_c4,COVID-19
+301419,emps_safety_c4,Stores and Services
+301419,emps_safety_c4,COVID-19
+301419,den_safety_c4,Stores and Services
+301419,den_safety_c4,COVID-19
+301419,aden_safety_c4,Stores and Services
+301419,aden_safety_c4,COVID-19
+301419,count_govops_c4,Stores and Services
+301419,count_govops_c4,COVID-19
+301419,emps_govops_c4,Stores and Services
+301419,emps_govops_c4,COVID-19
+301419,den_govops_c4,Stores and Services
+301419,den_govops_c4,COVID-19
+301419,aden_govops_c4,Stores and Services
+301419,aden_govops_c4,COVID-19
+301419,count_pubworks_c4,Stores and Services
+301419,count_pubworks_c4,COVID-19
+301419,emps_pubworks_c4,Stores and Services
+301419,emps_pubworks_c4,COVID-19
+301419,den_pubworks_c4,Stores and Services
+301419,den_pubworks_c4,COVID-19
+301419,aden_pubworks_c4,Stores and Services
+301419,aden_pubworks_c4,COVID-19
+301419,count_housing_c4,Stores and Services
+301419,count_housing_c4,COVID-19
+301419,emps_housing_c4,Stores and Services
+301419,emps_housing_c4,COVID-19
+301419,den_housing_c4,Stores and Services
+301419,den_housing_c4,COVID-19
+301419,aden_housing_c4,Stores and Services
+301419,aden_housing_c4,COVID-19
+301419,count_transport_c4,Stores and Services
+301419,count_transport_c4,COVID-19
+301419,emps_transport_c4,Stores and Services
+301419,emps_transport_c4,COVID-19
+301419,den_transport_c4,Stores and Services
+301419,den_transport_c4,COVID-19
+301419,aden_transport_c4,Stores and Services
+301419,aden_transport_c4,COVID-19
+301419,count_water_c4,Stores and Services
+301419,count_water_c4,COVID-19
+301419,emps_water_c4,Stores and Services
+301419,emps_water_c4,COVID-19
+301419,den_water_c4,Stores and Services
+301419,den_water_c4,COVID-19
+301419,aden_water_c4,Stores and Services
+301419,aden_water_c4,COVID-19
+301419,count_all_ebusines_c4,Stores and Services
+301419,count_all_ebusines_c4,COVID-19
+301419,emps_all_ebusines_c4,Stores and Services
+301419,emps_all_ebusines_c4,COVID-19
+301419,den_all_ebusines_c4,Stores and Services
+301419,den_all_ebusines_c4,COVID-19
+301419,aden_all_ebusines_c4,Stores and Services
+301419,aden_all_ebusines_c4,COVID-19
+301419,aland20,Land Cover and Urbanicity
+302178,wrkr,Jobs and Workers
+302178,wrkr,COVID-19
+302178,ewrkr_tot,Jobs and Workers
+302178,ewrkr_tot,COVID-19
+302178,ewrkr_prop,Jobs and Workers
+302178,ewrkr_prop,COVID-19
+302343,totpop,Population and Demographics
+302343,aland10,Land Cover and Urbanicity
+302343,count_businesscho,Education and Job Training
+302343,emps_businesscho,Education and Job Training
+302343,den_businesscho,Education and Job Training
+302343,aden_businesscho,Education and Job Training
+302343,count_datascho,Education and Job Training
+302343,emps_datascho,Education and Job Training
+302343,den_datascho,Education and Job Training
+302343,aden_datascho,Education and Job Training
+302343,count_eduservice,Education and Job Training
+302343,emps_eduservice,Education and Job Training
+302343,den_eduservice,Education and Job Training
+302343,aden_eduservice,Education and Job Training
+302343,count_beautyscho,Education and Job Training
+302343,emps_beautyscho,Education and Job Training
+302343,den_beautyscho,Education and Job Training
+302343,aden_beautyscho,Education and Job Training
+302343,count_vocationscho,Education and Job Training
+302343,emps_vocationscho,Education and Job Training
+302343,den_vocationscho,Education and Job Training
+302343,aden_vocationscho,Education and Job Training
+302343,count_dancescho,Education and Job Training
+302343,emps_dancescho,Education and Job Training
+302343,den_dancescho,Education and Job Training
+302343,aden_dancescho,Education and Job Training
+302343,count_skillsinstruct,Education and Job Training
+302343,emps_skillsinstruct,Education and Job Training
+302343,den_skillsinstruct,Education and Job Training
+302343,aden_skillsinstruct,Education and Job Training
+302343,count_craftsscho,Education and Job Training
+302343,emps_craftsscho,Education and Job Training
+302343,den_craftsscho,Education and Job Training
+302343,aden_craftsscho,Education and Job Training
+302343,count_musicscho,Education and Job Training
+302343,emps_musicscho,Education and Job Training
+302343,den_musicscho,Education and Job Training
+302343,aden_musicscho,Education and Job Training
+302343,count_drivingscho,Education and Job Training
+302343,emps_drivingscho,Education and Job Training
+302343,den_drivingscho,Education and Job Training
+302343,aden_drivingscho,Education and Job Training
+302343,count_readscho,Education and Job Training
+302343,emps_readscho,Education and Job Training
+302343,den_readscho,Education and Job Training
+302343,aden_readscho,Education and Job Training
+302343,count_develscho,Education and Job Training
+302343,emps_develscho,Education and Job Training
+302343,den_develscho,Education and Job Training
+302343,aden_develscho,Education and Job Training
+302343,aland20,Land Cover and Urbanicity
+302937,totpop,Population and Demographics
+302937,tothhs,Housing and Mortgages
+302937,tothus,Housing and Mortgages
+302937,aland20,Land Cover and Urbanicity
+302937,any_providers,Internet and Broadband
+302937,nprov,Internet and Broadband
+302937,prp_hu_any_providers,Internet and Broadband
+302937,prp_al_any_providers,Land Cover and Urbanicity
+302937,prp_hu_low_latency,Internet and Broadband
+302937,prp_al_low_latency,Land Cover and Urbanicity
+302937,prp_hu_max_adv_dl_speed8c1,Internet and Broadband
+302937,prp_hu_max_adv_dl_speed8c2,Internet and Broadband
+302937,prp_hu_max_adv_dl_speed8c3,Internet and Broadband
+302937,prp_hu_max_adv_dl_speed8c4,Internet and Broadband
+302937,prp_hu_max_adv_dl_speed8c5,Internet and Broadband
+302937,prp_hu_max_adv_dl_speed8c6,Internet and Broadband
+302937,prp_hu_max_adv_dl_speed8c7,Internet and Broadband
+302937,prp_hu_max_adv_dl_speed8c8,Internet and Broadband
+302937,prp_al_max_adv_dl_speed8c1,Internet and Broadband
+302937,prp_al_max_adv_dl_speed8c2,Internet and Broadband
+302937,prp_al_max_adv_dl_speed8c3,Internet and Broadband
+302937,prp_al_max_adv_dl_speed8c4,Internet and Broadband
+302937,prp_al_max_adv_dl_speed8c5,Internet and Broadband
+302937,prp_al_max_adv_dl_speed8c6,Internet and Broadband
+302937,prp_al_max_adv_dl_speed8c7,Internet and Broadband
+302937,prp_al_max_adv_dl_speed8c8,Internet and Broadband
+302937,prp_hu_max_adv_dl_speed7c1,Internet and Broadband
+302937,prp_hu_max_adv_dl_speed7c2,Internet and Broadband
+302937,prp_hu_max_adv_dl_speed7c3,Internet and Broadband
+302937,prp_hu_max_adv_dl_speed7c4,Internet and Broadband
+302937,prp_hu_max_adv_dl_speed7c5,Internet and Broadband
+302937,prp_hu_max_adv_dl_speed7c6,Internet and Broadband
+302937,prp_hu_max_adv_dl_speed7c7,Internet and Broadband
+302937,prp_al_max_adv_dl_speed7c1,Internet and Broadband
+302937,prp_al_max_adv_dl_speed7c2,Internet and Broadband
+302937,prp_al_max_adv_dl_speed7c3,Internet and Broadband
+302937,prp_al_max_adv_dl_speed7c4,Internet and Broadband
+302937,prp_al_max_adv_dl_speed7c5,Internet and Broadband
+302937,prp_al_max_adv_dl_speed7c6,Internet and Broadband
+302937,prp_al_max_adv_dl_speed7c7,Internet and Broadband
+302937,prp_hu_max_adv_ul_speed6c1,Internet and Broadband
+302937,prp_hu_max_adv_ul_speed6c2,Internet and Broadband
+302937,prp_hu_max_adv_ul_speed6c3,Internet and Broadband
+302937,prp_hu_max_adv_ul_speed6c4,Internet and Broadband
+302937,prp_hu_max_adv_ul_speed6c5,Internet and Broadband
+302937,prp_hu_max_adv_ul_speed6c6,Internet and Broadband
+302937,prp_al_max_adv_ul_speed6c1,Internet and Broadband
+302937,prp_al_max_adv_ul_speed6c2,Internet and Broadband
+302937,prp_al_max_adv_ul_speed6c3,Internet and Broadband
+302937,prp_al_max_adv_ul_speed6c4,Internet and Broadband
+302937,prp_al_max_adv_ul_speed6c5,Internet and Broadband
+302937,prp_al_max_adv_ul_speed6c6,Internet and Broadband
+302937,prp_hu_max_ad_dl_ul_speed3c1,Internet and Broadband
+302937,prp_hu_max_ad_dl_ul_speed3c2,Internet and Broadband
+302937,prp_hu_max_ad_dl_ul_speed3c3,Internet and Broadband
+302937,prp_al_max_ad_dl_ul_speed3c1,Internet and Broadband
+302937,prp_al_max_ad_dl_ul_speed3c2,Internet and Broadband
+302937,prp_al_max_ad_dl_ul_speed3c3,Internet and Broadband
+302937,prp_hu_max_ad_dl_ul_speed7c1,Internet and Broadband
+302937,prp_hu_max_ad_dl_ul_speed7c2,Internet and Broadband
+302937,prp_hu_max_ad_dl_ul_speed7c3,Internet and Broadband
+302937,prp_hu_max_ad_dl_ul_speed7c4,Internet and Broadband
+302937,prp_hu_max_ad_dl_ul_speed7c5,Internet and Broadband
+302937,prp_hu_max_ad_dl_ul_speed7c6,Internet and Broadband
+302937,prp_hu_max_ad_dl_ul_speed7c7,Internet and Broadband
+302937,prp_al_max_ad_dl_ul_speed7c1,Internet and Broadband
+302937,prp_al_max_ad_dl_ul_speed7c2,Internet and Broadband
+302937,prp_al_max_ad_dl_ul_speed7c3,Internet and Broadband
+302937,prp_al_max_ad_dl_ul_speed7c4,Internet and Broadband
+302937,prp_al_max_ad_dl_ul_speed7c5,Internet and Broadband
+302937,prp_al_max_ad_dl_ul_speed7c6,Internet and Broadband
+302937,prp_al_max_ad_dl_ul_speed7c7,Internet and Broadband
+302937,prp_hu_technology_code0,Internet and Broadband
+302937,prp_hu_technology_code10,Internet and Broadband
+302937,prp_hu_technology_code40,Internet and Broadband
+302937,prp_hu_technology_code50,Internet and Broadband
+302937,prp_hu_technology_code60,Internet and Broadband
+302937,prp_hu_technology_code61,Internet and Broadband
+302937,prp_hu_technology_code70,Internet and Broadband
+302937,prp_hu_technology_code71,Internet and Broadband
+302937,prp_hu_technology_code72,Internet and Broadband
+302937,prp_al_technology_code0,Internet and Broadband
+302937,prp_al_technology_code10,Internet and Broadband
+302937,prp_al_technology_code40,Internet and Broadband
+302937,prp_al_technology_code50,Internet and Broadband
+302937,prp_al_technology_code60,Internet and Broadband
+302937,prp_al_technology_code61,Internet and Broadband
+302937,prp_al_technology_code70,Internet and Broadband
+302937,prp_al_technology_code71,Internet and Broadband
+302937,prp_al_technology_code72,Internet and Broadband
+302937,hu_any_provider,Internet and Broadband
+302937,al_any_provider,Land Cover and Urbanicity
+302937,hu_lowlatency,Internet and Broadband
+302937,al_lowlatency,Land Cover and Urbanicity
+302937,hu_dl_lt10,Internet and Broadband
+302937,hu_dl_10to24,Internet and Broadband
+302937,hu_dl_25to99,Internet and Broadband
+302937,hu_dl_100to199,Internet and Broadband
+302937,hu_dl_200to499,Internet and Broadband
+302937,hu_dl_500to999,Internet and Broadband
+302937,hu_dl_1000to1999,Internet and Broadband
+302937,hu_dl_2000plus,Internet and Broadband
+302937,al_dl_lt10,Internet and Broadband
+302937,al_dl_10to24,Internet and Broadband
+302937,al_dl_25to99,Internet and Broadband
+302937,al_dl_100to199,Internet and Broadband
+302937,al_dl_200to499,Internet and Broadband
+302937,al_dl_500to999,Internet and Broadband
+302937,al_dl_1000to1999,Internet and Broadband
+302937,al_dl_2000plus,Internet and Broadband
+302937,hu_ul_le1,Internet and Broadband
+302937,hu_ul_2to3,Internet and Broadband
+302937,hu_ul_4to5,Internet and Broadband
+302937,hu_ul_6to25,Internet and Broadband
+302937,hu_ul_26to99,Internet and Broadband
+302937,hu_ul_100plus,Internet and Broadband
+302937,al_ul_le1,Internet and Broadband
+302937,al_ul_2to3,Internet and Broadband
+302937,al_ul_4to5,Internet and Broadband
+302937,al_ul_6to25,Internet and Broadband
+302937,al_ul_26to99,Internet and Broadband
+302937,al_ul_100plus,Internet and Broadband
+302937,hu_unserved,Internet and Broadband
+302937,hu_underserved,Internet and Broadband
+302937,hu_served,Internet and Broadband
+302937,al_unserved,Internet and Broadband
+302937,al_underserved,Internet and Broadband
+302937,al_served,Internet and Broadband
+302937,hu_dlul_lt0_2,Internet and Broadband
+302937,hu_dlul_0_2to10,Internet and Broadband
+302937,hu_dlul_10to25,Internet and Broadband
+302937,hu_dlul_25to100,Internet and Broadband
+302937,hu_dlul_100to250,Internet and Broadband
+302937,hu_dlul_250to1000,Internet and Broadband
+302937,hu_dlul_1000plus,Internet and Broadband
+302937,al_dlul_lt0_2,Internet and Broadband
+302937,al_dlul_0_2to10,Internet and Broadband
+302937,al_dlul_10to25,Internet and Broadband
+302937,al_dlul_25to100,Internet and Broadband
+302937,al_dlul_100to250,Internet and Broadband
+302937,al_dlul_250to1000,Internet and Broadband
+302937,al_dlul_1000plus,Internet and Broadband
+302937,hu_tech_other,Internet and Broadband
+302937,hu_tech_copper,Internet and Broadband
+302937,hu_tech_coax,Internet and Broadband
+302937,hu_tech_fiber,Internet and Broadband
+302937,hu_tech_sat_geo,Internet and Broadband
+302937,hu_tech_sat_nongeo,Internet and Broadband
+302937,hu_tech_wireless_unlic,Internet and Broadband
+302937,hu_tech_wireless_lic,Internet and Broadband
+302937,hu_tech_wireless_lbr,Internet and Broadband
+302937,al_tech_other,Internet and Broadband
+302937,al_tech_copper,Internet and Broadband
+302937,al_tech_coax,Internet and Broadband
+302937,al_tech_fiber,Internet and Broadband
+302937,al_tech_sat_geo,Internet and Broadband
+302937,al_tech_sat_nongeo,Internet and Broadband
+302937,al_tech_wireless_unlic,Internet and Broadband
+302937,al_tech_wireless_lic,Internet and Broadband
+302937,al_tech_wireless_lbr,Internet and Broadband
+305511,any_open_park,Parks and Recreation
+305511,count_open_parks,Parks and Recreation
+305511,count_open_parks_tc5,Parks and Recreation
+305511,count_open_parks_tc3,Parks and Recreation
+305511,tract_area_sqmiles,Land Cover and Urbanicity
+305511,tot_park_int_area_sqmiles,Land Cover and Urbanicity
+305511,prop_park_area_tract,Parks and Recreation
+305511,tot_any_tri_zeromi,Parks and Recreation
+305511,tot_any_tri_zeromi,Pollution
+305511,prop_parks_with_tri_zeromi,Parks and Recreation
+305511,prop_parks_with_tri_zeromi,Pollution
+305511,tot_any_sfs_zeromi,Parks and Recreation
+305511,tot_any_sfs_zeromi,Pollution
+305511,prop_parks_with_sfs_zeromi,Parks and Recreation
+305511,prop_parks_with_sfs_zeromi,Pollution
+305511,tot_any_pollution_zeromi,Parks and Recreation
+305511,tot_any_pollution_zeromi,Pollution
+305511,prop_parks_any_pollution_zeromi,Parks and Recreation
+305511,prop_parks_any_pollution_zeromi,Pollution
+305511,tot_any_tri_halfmi,Parks and Recreation
+305511,tot_any_tri_halfmi,Pollution
+305511,prop_parks_with_tri_halfmi,Parks and Recreation
+305511,prop_parks_with_tri_halfmi,Pollution
+305511,tot_any_sfs_halfmi,Parks and Recreation
+305511,tot_any_sfs_halfmi,Pollution
+305511,prop_parks_with_sfs_halfmi,Parks and Recreation
+305511,prop_parks_with_sfs_halfmi,Pollution
+305511,tot_any_pollution_halfmi,Parks and Recreation
+305511,tot_any_pollution_halfmi,Pollution
+305511,prop_parks_any_pollution_halfmi,Parks and Recreation
+305511,prop_parks_any_pollution_halfmi,Pollution
+305511,tot_any_tri_onemi,Parks and Recreation
+305511,tot_any_tri_onemi,Pollution
+305511,prop_parks_with_tri_onemi,Parks and Recreation
+305511,prop_parks_with_tri_onemi,Pollution
+305511,tot_any_sfs_onemi,Parks and Recreation
+305511,tot_any_sfs_onemi,Pollution
+305511,prop_parks_with_sfs_onemi,Parks and Recreation
+305511,prop_parks_with_sfs_onemi,Pollution
+305511,tot_any_pollution_onemi,Parks and Recreation
+305511,tot_any_pollution_onemi,Pollution
+305511,prop_parks_any_pollution_onemi,Parks and Recreation
+305511,prop_parks_any_pollution_onemi,Pollution
+305511,tot_any_tri_twomi,Parks and Recreation
+305511,tot_any_tri_twomi,Pollution
+305511,prop_parks_with_tri_twomi,Parks and Recreation
+305511,prop_parks_with_tri_twomi,Pollution
+305511,tot_any_sfs_twomi,Parks and Recreation
+305511,tot_any_sfs_twomi,Pollution
+305511,prop_parks_with_sfs_twomi,Parks and Recreation
+305511,prop_parks_with_sfs_twomi,Pollution
+305511,tot_any_pollution_twomi,Parks and Recreation
+305511,tot_any_pollution_twomi,Pollution
+305511,prop_parks_any_pollution_twomi,Parks and Recreation
+305511,prop_parks_any_pollution_twomi,Pollution
+305511,count_open_parks_tc10,Parks and Recreation
+305511,zcta_area_sqmiles,Land Cover and Urbanicity
+305511,prop_park_area_zcta,Parks and Recreation
+322836,state,Transportation and Walkability
+322836,city,Transportation and Walkability
+322836,ci_accommodation,Transportation and Walkability
+322836,ci_adjacency,Transportation and Walkability
+322836,ci_affordability,Transportation and Walkability
+322836,ci_availability,Transportation and Walkability
+322836,ci_accommodation_binned,Transportation and Walkability
+322836,ci_adjacency_binned,Transportation and Walkability
+322836,ci_affordability_binned,Transportation and Walkability
+322836,ci_availability_binned,Transportation and Walkability
+322836,ci_accessibility,Transportation and Walkability
+322836,ci_accommodation_rank,Transportation and Walkability
+322836,ci_adjacency_rank,Transportation and Walkability
+322836,ci_affordability_rank,Transportation and Walkability
+322836,ci_availability_rank,Transportation and Walkability
+322836,ci_avg_dimension_rank,Transportation and Walkability
+322836,ci_accessibility_rank,Transportation and Walkability
+322836,ci_total_population,Transportation and Walkability
+322836,ci_access_population,Transportation and Walkability
+322836,ci_prop_population_access,Transportation and Walkability
+322836,ci_stops,Transportation and Walkability
+322836,ntd_id,Transportation and Walkability
+322836,ts_accommodation,Transportation and Walkability
+322836,ts_adjacency,Transportation and Walkability
+322836,ts_affordability,Transportation and Walkability
+322836,ts_availability,Transportation and Walkability
+322836,ts_accommodation_binned,Transportation and Walkability
+322836,ts_adjacency_binned,Transportation and Walkability
+322836,ts_affordability_binned,Transportation and Walkability
+322836,ts_availability_binned,Transportation and Walkability
+322836,ts_accessibility,Transportation and Walkability
+322836,ts_accommodation_rank,Transportation and Walkability
+322836,ts_adjacency_rank,Transportation and Walkability
+322836,ts_affordability_rank,Transportation and Walkability
+322836,ts_availability_rank,Transportation and Walkability
+322836,ts_avg_dimension_rank,Transportation and Walkability
+322836,ts_accessibility_rank,Transportation and Walkability
+322836,ts_total_population,Transportation and Walkability
+322836,ts_access_population,Transportation and Walkability
+322836,ts_prop_population_access,Transportation and Walkability
+322836,ts_stops,Transportation and Walkability
+322836,ct_accommodation,Transportation and Walkability
+322836,ct_adjacency,Transportation and Walkability
+322836,ct_affordability,Transportation and Walkability
+322836,ct_availability,Transportation and Walkability
+322836,ct_accommodation_binned,Transportation and Walkability
+322836,ct_adjacency_binned,Transportation and Walkability
+322836,ct_affordability_binned,Transportation and Walkability
+322836,ct_availability_binned,Transportation and Walkability
+322836,ct_accessibility,Transportation and Walkability
+322836,ct_total_population,Transportation and Walkability
+322836,ct_access_population,Transportation and Walkability
+322836,ct_prop_population_access,Transportation and Walkability
+322836,ct_stops,Transportation and Walkability
+322836,agency,Transportation and Walkability
+322836,name,Transportation and Walkability
+322836,modes,Transportation and Walkability
+322836,fac_total,Transportation and Walkability
+322836,fac_rank,Transportation and Walkability
+322836,fac_acpr,Transportation and Walkability
+322836,fac_acrr,Transportation and Walkability
+322836,fac_altf,Transportation and Walkability
+322836,fac_dwar,Transportation and Walkability
+322836,fac_elev,Transportation and Walkability
+322836,fac_fltr,Transportation and Walkability
+322836,fac_gate,Transportation and Walkability
+322836,fac_hast,Transportation and Walkability
+322836,fac_hlop,Transportation and Walkability
+322836,fac_illu,Transportation and Walkability
+322836,fac_lvbr,Transportation and Walkability
+322836,fac_slip,Transportation and Walkability
+322836,fac_stav,Transportation and Walkability
+322836,fac_tick,Transportation and Walkability
+322836,fac_tico,Transportation and Walkability
+322836,fac_ticp,Transportation and Walkability
+322836,fac_ttpg,Transportation and Walkability
+322836,fac_upd,Transportation and Walkability
+322836,fac_othr,Transportation and Walkability
+322836,fac_wayf,Transportation and Walkability
+322836,para_total,Transportation and Walkability
+322836,para_rank,Transportation and Walkability
+322836,q271_r,Transportation and Walkability
+322836,q272_r,Transportation and Walkability
+322836,para_hrs,Transportation and Walkability
+322836,q274_r,Transportation and Walkability
+322836,policy_total,Transportation and Walkability
+322836,policy_rank,Transportation and Walkability
+322836,q19_r,Transportation and Walkability
+322836,q312_r,Transportation and Walkability
+322836,q41_r,Transportation and Walkability
+322836,q36_r,Transportation and Walkability
+322836,q37_r,Transportation and Walkability
+322836,q38_emai,Transportation and Walkability
+322836,q38_iper,Transportation and Walkability
+322836,q38_mail,Transportation and Walkability
+322836,q38_webf,Transportation and Walkability
+322836,q38_tele,Transportation and Walkability
+322836,q310_r,Transportation and Walkability
+322836,q38_oth,Transportation and Walkability
+322836,accom_total,Transportation and Walkability
+322836,accom_rank,Transportation and Walkability
+322836,q31_r,Transportation and Walkability
+322836,q32_emai,Transportation and Walkability
+322836,q32_iper,Transportation and Walkability
+322836,q32_mail,Transportation and Walkability
+322836,q32_webf,Transportation and Walkability
+322836,q32_tele,Transportation and Walkability
+322836,q34_r,Transportation and Walkability
+322836,q32_oth,Transportation and Walkability
+322836,q217_mean,Transportation and Walkability
+322836,overall_total,Transportation and Walkability
+322836,overall_rank,Transportation and Walkability
+322836,veh_total,Transportation and Walkability
+322836,veh_rank,Transportation and Walkability
+322836,website_total,Transportation and Walkability
+322836,website_rank,Transportation and Walkability
+322836,veh_dwar,Transportation and Walkability
+322836,veh_boar,Transportation and Walkability
+322836,veh_lift,Transportation and Walkability
+322836,veh_oban,Transportation and Walkability
+322836,veh_obvi,Transportation and Walkability
+322836,veh_secu,Transportation and Walkability
+322836,veh_vsrs,Transportation and Walkability
+322836,veh_othr,Transportation and Walkability
+322836,veh_which,Transportation and Walkability
+322836,AutomaticScore,Transportation and Walkability
+322836,ManualImpactScore,Transportation and Walkability
+322836,AIMScore,Transportation and Walkability
+322836,adjacency_older,Transportation and Walkability
+322836,adjacency_disability,Transportation and Walkability
+322836,total_population,Transportation and Walkability
+322836,access_population_older,Transportation and Walkability
+322836,prop_population_access_older,Transportation and Walkability
+322836,access_population_disability,Transportation and Walkability
+322836,prop_pop_access_disability,Transportation and Walkability
+322836,fare_allmodes,Transportation and Walkability
+322836,upt_allmodes,Transportation and Walkability
+322836,avgfarepertrip_allmodes,Transportation and Walkability
+322836,fare_dr,Transportation and Walkability
+322836,upt_dr,Transportation and Walkability
+322836,avgfarepertrip_dr,Transportation and Walkability
+322836,availability_older,Transportation and Walkability
+322836,availability_disability,Transportation and Walkability
+322836,stops_older,Transportation and Walkability
+322836,stops_disability,Transportation and Walkability
+322836,federal_funds,Transportation and Walkability
+322836,state_funds,Transportation and Walkability
+322836,local_funds,Transportation and Walkability
+322836,other_funds,Transportation and Walkability

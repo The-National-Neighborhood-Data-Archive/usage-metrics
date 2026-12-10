@@ -1,16 +1,19 @@
 """
 Build the public NaNDA variable search page, docs/variables.html, from public_inventory/.
 
-Reads three of the tidy CSVs that nanda-inventory's export_public_inventory.py writes:
+Reads four of the tidy CSVs that nanda-inventory's export_public_inventory.py writes:
   datasets.csv        for each dataset's title and link
   variables.csv       one row per variable per dataset: label, type, role, notes
   variable_files.csv  which data file each variable is in, with its geography and vintage
+  variable_topics.csv the topics each variable covers (optional; tagged automatically by
+                      nanda-inventory's tag_topics.py from keyword rules)
 
 The page answers "which datasets have X at geography Y": one row per variable per dataset,
-with a search box (variable name, label, notes, or dataset title), a geography filter, and
-a switch for ID and time variables, which are hidden by default. The table is plain HTML,
-so it reads without JavaScript; the filters add to it. Copies of variables.csv and
-variable_files.csv go to docs/inventory-data/ for download.
+with a search box (variable name, label, notes, topics, or dataset title), a topic filter, a
+geography filter, and a switch for ID and time variables, which are hidden by default. The
+table is plain HTML, so it reads without JavaScript; the filters add to it. Copies of
+variables.csv, variable_files.csv, and variable_topics.csv go to docs/inventory-data/ for
+download. Without variable_topics.csv the page still builds, with no Topic filter.
 
 Run by build_inventory_page.py, so the same workflow step rebuilds both pages. A
 public_inventory/ without variables.csv (an export from before the variable tables) skips
@@ -30,6 +33,7 @@ from build_inventory_page import (DOWNLOAD_DIR_NAME, GITHUB_REPO, INPUT_DIR, NAN
                                   NANDA_PREFIX, OUTPUT_DIR, STYLE, read_csv)
 
 TABLES = ("variables", "variable_files")
+OPTIONAL_TABLES = ("variable_topics",)
 HIDDEN_ROLES = ("geography id", "time")
 
 # Why a published dataset has no variables here, by study_id. Any other dataset without
@@ -49,9 +53,10 @@ td code { font-size: 0.9rem; overflow-wrap: anywhere; }
 .var-notes p { margin: 0.35rem 0 0; font-size: 0.85rem; }
 .filter-row .check { font-weight: 400; display: inline-flex; align-items: center; gap: 0.4rem; }
 .filter-row input[type="checkbox"] { width: 1.1rem; height: 1.1rem; }
-table.vars { min-width: 820px; }
-col.col-label { width: 34%; }
-col.col-dataset { width: 28%; }
+table.vars { min-width: 960px; }
+col.col-label { width: 30%; }
+col.col-dataset { width: 24%; }
+col.col-topics { width: 14%; }
 """
 
 
@@ -72,6 +77,11 @@ def load(input_dir: Path) -> tuple[list[dict], int]:
         if f.get("geography"):
             geos.setdefault((f["study_id"], f["variable"]), set()).add(
                 (f["geography"], f.get("vintage", "")))
+    topics: dict[tuple[str, str], list[str]] = {}
+    topics_csv = input_dir / "variable_topics.csv"
+    if topics_csv.exists():
+        for t in read_csv(topics_csv):
+            topics.setdefault((t["study_id"], t["variable"]), []).append(t["topic"])
     records = []
     for v in read_csv(input_dir / "variables.csv"):
         sid = v["study_id"]
@@ -79,6 +89,8 @@ def load(input_dir: Path) -> tuple[list[dict], int]:
             continue
         title, link = titles[sid]
         records.append({**v, "title": title, "link": link,
+                        "topics": sorted(set(topics.get((sid, v["variable"]), [])),
+                                         key=str.casefold),
                         "geographies": sorted(geos.get((sid, v["variable"]), set()),
                                               key=geo_sort_key)})
     records.sort(key=lambda r: (r["title"].casefold(), r["variable"].casefold()))
@@ -102,13 +114,16 @@ def row_html(r: dict) -> str:
     notes = notes_html(r.get("notes", ""))
     notes_block = (f'<details class="var-notes"><summary>Notes<span class="visually-hidden"> on '
                    f'{e(r["variable"])}</span></summary><p>{notes}</p></details>') if notes else ""
+    topics = r.get("topics", [])
+    topics_html = e(", ".join(topics)) if topics else '<span class="muted">None</span>'
     search_text = " ".join([r["variable"], r.get("label", ""), r.get("notes", ""), r["title"],
-                            r["study_id"]]).casefold()
-    return f"""<tr data-role="{e(r.get("role", ""))}" data-geo="{e("|".join(g[0] for g in r["geographies"]))}" data-search="{e(search_text)}">
+                            r["study_id"], *topics]).casefold()
+    return f"""<tr data-role="{e(r.get("role", ""))}" data-geo="{e("|".join(g[0] for g in r["geographies"]))}" data-topics="{e("|".join(topics))}" data-search="{e(search_text)}">
   <td><code>{e(r["variable"])}</code></td>
   <td>{label}{notes_block}</td>
   <td>{dataset}<br><span class="muted small">Study {e(r["study_id"])}</span></td>
   <td>{geos_html}</td>
+  <td>{topics_html}</td>
   <td>{e(r.get("type", ""))}</td>
 </tr>"""
 
@@ -123,7 +138,8 @@ def without_variables(input_dir: Path, records: list[dict]) -> list[tuple[str, s
 
 
 def page_html(records: list[dict], n_datasets: int, built: str, n_published: int | None = None,
-              missing: list[tuple[str, str, str]] | None = None) -> str:
+              missing: list[tuple[str, str, str]] | None = None,
+              tables: tuple[str, ...] = TABLES) -> str:
     e = html.escape
     rows = "\n".join(row_html(r) for r in records)
     n = len(records)
@@ -131,6 +147,13 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
     geo_names = sorted({g[0] for r in records for g in r["geographies"]},
                        key=lambda g: geo_sort_key((g, "")))
     options = "".join(f'<option value="{e(g)}">{e(g)}</option>' for g in geo_names)
+    topic_names = sorted({t for r in records for t in r.get("topics", [])}, key=str.casefold)
+    topic_options = "".join(f'<option value="{e(t)}">{e(t)}</option>' for t in topic_names)
+    topic_filter = (f'\n    <label for="var-topic">Topic</label>\n    <select id="var-topic">'
+                    f'<option value="">All</option>{topic_options}</select>') if topic_names else ""
+    topic_note = (" Topics are assigned automatically from each variable's dataset and "
+                  "description, so a few may be loose. ID and time variables have no topic."
+                  ) if topic_names else ""
     missing_html = ""
     if missing:
         items = "".join(f"<li><strong>{e(t)}</strong> (study {e(sid)}). {e(why)}</li>"
@@ -145,7 +168,7 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
         ("Measures", f"{n_measures:,}", f"plus {n - n_measures:,} ID and time variables"),
     ])
     downloads = "".join(
-        f'<li><a href="{DOWNLOAD_DIR_NAME}/{t}.csv" download>{t}.csv</a></li>' for t in TABLES)
+        f'<li><a href="{DOWNLOAD_DIR_NAME}/{t}.csv" download>{t}.csv</a></li>' for t in tables)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -179,7 +202,7 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
   <h2 id="vars-heading">Variables in {n_datasets} datasets</h2>
   <div class="filter-row">
     <label for="var-search">Search</label>
-    <input type="search" id="var-search" placeholder="For example: poverty, broadband, parks" aria-describedby="var-count">
+    <input type="search" id="var-search" placeholder="For example: poverty, broadband, parks" aria-describedby="var-count">{topic_filter}
     <label for="var-geo">Geography</label>
     <select id="var-geo"><option value="">All</option>{options}</select>
     <label class="check"><input type="checkbox" id="var-ids"> Show ID and time variables</label>
@@ -188,13 +211,14 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
   <div class="table-scroll">
     <table class="vars">
       <caption class="visually-hidden">Variables in published NaNDA datasets, sorted by dataset title</caption>
-      <colgroup><col><col class="col-label"><col class="col-dataset"><col><col></colgroup>
+      <colgroup><col><col class="col-label"><col class="col-dataset"><col><col class="col-topics"><col></colgroup>
       <thead>
         <tr>
           <th scope="col">Variable</th>
           <th scope="col">Description</th>
           <th scope="col">Dataset</th>
           <th scope="col">Geographies</th>
+          <th scope="col">Topics</th>
           <th scope="col">Type</th>
         </tr>
       </thead>
@@ -207,7 +231,7 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
 
 <section aria-labelledby="about-heading">
   <h2 id="about-heading">About this list</h2>
-  <p>Each row is one variable in one dataset, taken from that dataset's data dictionary. Geographies list every data file the variable appears in, with its boundary year where the file states one. See the <a href="inventory.html">dataset inventory</a> for every published dataset.</p>{missing_html}
+  <p>Each row is one variable in one dataset, taken from that dataset's data dictionary. Geographies list every data file the variable appears in, with its boundary year where the file states one.{topic_note} See the <a href="inventory.html">dataset inventory</a> for every published dataset.</p>{missing_html}
   <p>Download the variable tables. They join to the inventory files on <code>study_id</code>:</p>
   <ul>{downloads}</ul>
 </section>
@@ -226,6 +250,7 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
 (function () {{
   const search = document.getElementById("var-search");
   const geo = document.getElementById("var-geo");
+  const topic = document.getElementById("var-topic");
   const ids = document.getElementById("var-ids");
   const count = document.getElementById("var-count");
   const rows = Array.from(document.querySelectorAll("tbody tr"));
@@ -233,10 +258,12 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
   function apply() {{
     const q = search.value.trim().toLowerCase();
     const g = geo.value;
+    const t = topic ? topic.value : "";
     let shown = 0;
     rows.forEach(function (r) {{
       const ok = (!q || r.dataset.search.includes(q)) &&
                  (!g || r.dataset.geo.split("|").includes(g)) &&
+                 (!t || r.dataset.topics.split("|").includes(t)) &&
                  (ids.checked || !hidden.includes(r.dataset.role));
       r.classList.toggle("row-hidden", !ok);
       if (ok) shown++;
@@ -246,6 +273,7 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
   }}
   search.addEventListener("input", apply);
   geo.addEventListener("change", apply);
+  if (topic) topic.addEventListener("change", apply);
   ids.addEventListener("change", apply);
   apply();
 }})();
@@ -262,14 +290,15 @@ def build(input_dir: Path = INPUT_DIR, output_dir: Path = OUTPUT_DIR,
     if not (input_dir / "variables.csv").exists():
         return None
     records, n_datasets = load(input_dir)
+    tables = TABLES + tuple(t for t in OPTIONAL_TABLES if (input_dir / f"{t}.csv").exists())
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "variables.html").write_text(
         page_html(records, n_datasets, built or date.today().isoformat(),
                   len(read_csv(input_dir / "datasets.csv")),
-                  without_variables(input_dir, records)), encoding="utf-8")
+                  without_variables(input_dir, records), tables), encoding="utf-8")
     dl = output_dir / DOWNLOAD_DIR_NAME
     dl.mkdir(exist_ok=True)
-    for t in TABLES:
+    for t in tables:
         shutil.copyfile(input_dir / f"{t}.csv", dl / f"{t}.csv")
     return len(records)
 
