@@ -1,35 +1,59 @@
-# NaNDA Usage Metrics
+<p align="center">
+  <img src="docs/assets/nanda-logo.svg" alt="NaNDA: National Neighborhood Data Archive" width="420">
+</p>
 
-The National Neighborhood Data Archive (NaNDA) publishes contextual data on US neighborhoods — pollution, parks, schools, transit, demographics, and more. This repository tracks who's actually using each dataset: monthly download counts, related publications, unique institutions, and historical trends, pulled from ICPSR and openICPSR.
+# NaNDA Usage Metrics, Dataset Inventory, and Variable Search
 
-**Live dashboard:** [the-national-neighborhood-data-archive.github.io/usage-metrics](https://the-national-neighborhood-data-archive.github.io/usage-metrics/)
+The National Neighborhood Data Archive (NaNDA) publishes free, citable data on U.S. neighborhoods: pollution, parks, schools, transit, demographics, and more, at the census tract, ZIP code tabulation area (ZCTA), county, and other levels. The data are distributed through [ICPSR](https://www.icpsr.umich.edu/). This repository runs three public pages about those datasets.
 
-**Public dataset inventory:** [NaNDA Dataset Inventory page](https://the-national-neighborhood-data-archive.github.io/usage-metrics/inventory.html)
+## Explore NaNDA data
 
-**Public variable search:** [NaNDA Variable Search page](https://the-national-neighborhood-data-archive.github.io/usage-metrics/variables.html)
+- **[NaNDA Dataset Inventory](https://the-national-neighborhood-data-archive.github.io/usage-metrics/inventory.html):** every published NaNDA dataset, with a short description, authors, years, geographies, state coverage, topics, and a ready-made citation. Filter by topic, geography, or year, or search by keyword.
+- **[NaNDA Variable Search](https://the-national-neighborhood-data-archive.github.io/usage-metrics/variables.html):** find which datasets measure what you need, and at which geography. Search the variables in every dataset's data dictionary, filtered by topic, dataset, geography, or year.
+- **[NaNDA Usage Dashboard](https://the-national-neighborhood-data-archive.github.io/usage-metrics/):** monthly downloads, unique users, and related publications for each dataset, as reported by ICPSR.
 
-Terms (`status`, `scrape_status`, `archive`, `deposit_via`, curated, self-published) are defined in [VOCABULARY.md](VOCABULARY.md).
+All three pages are built for keyboard and screen reader use and pass automated accessibility checks (axe, WCAG 2.1 AA).
 
-## What's in this repo
+## Download the lists
+
+The inventory and variable tables are available as CSV files, joined on `study_id`, plus an Excel workbook of the inventory. Find them in the Download sections of the [inventory page](https://the-national-neighborhood-data-archive.github.io/usage-metrics/inventory.html#download-heading) and the [variable search page](https://the-national-neighborhood-data-archive.github.io/usage-metrics/variables.html#about-heading), or in [`docs/inventory-data/`](docs/inventory-data/). To get the datasets themselves, follow each dataset's DOI link to ICPSR.
+
+## How often the pages update
+
+Download counts refresh monthly, after ICPSR's usage figures are collected. The inventory and variable lists update whenever NaNDA publishes or revises a dataset. Each page shows the date it was last built.
+
+## Questions
+
+Email the NaNDA team at [nandahelp@umich.edu](mailto:nandahelp@umich.edu). Visit the [NaNDA website](https://nanda.isr.umich.edu/) for project background, news, and how to cite NaNDA.
+
+NaNDA is produced at the University of Michigan Institute for Social Research, with funding from the National Institute on Aging (R01AG109115) and the National Institute of Nursing Research and National Institute on Minority Health and Health Disparities (U01NR020556). The code in this repository is released under the [MIT License](LICENSE).
+
+---
+
+## For maintainers
+
+The rest of this page explains how the pipeline works. Terms (`status`, `scrape_status`, `archive`, `deposit_via`, curated, self-published) are defined in [VOCABULARY.md](VOCABULARY.md).
+
+### What's in this repo
 
 A Python scraper (`nanda_usage_scraper.py`) runs monthly via GitHub Actions, hitting ICPSR's PCMS APIs for every dataset listed in `inventory.csv`. It produces a monthly snapshot CSV, a long-format monthly time-series CSV, a running download history rebuilt from every saved scrape, a Markdown delta report comparing the latest run to the previous one, and a self-contained HTML dashboard. `inventory.csv` lists what gets tracked. It is generated weekly from the private `nanda-inventory` repo's `deposit_status.csv`, where the dataset list is kept; see "Maintaining the inventory".
 
-## Outputs
+### Outputs
 
 All under `data/` unless noted:
 
-- **Monthly snapshot** — `nanda_usage_stats_YYYY-MM-DD.csv` (dated) and `nanda_usage_stats_latest.csv` (always overwritten). One row per dataset.
+- **Monthly snapshot**, `nanda_usage_stats_YYYY-MM-DD.csv` (dated) and `nanda_usage_stats_latest.csv` (always overwritten). One row per dataset.
 - **Time-series:** `nanda_usage_timeseries_*.csv`. Long-format monthly buckets per curated dataset, covering only the window ICPSR currently serves (roughly the past three years).
 - **Download history:** `nanda_download_history.csv`. One running month-by-month history per curated dataset, rebuilt after every scrape from all the dated time-series files. It keeps months ICPSR has since dropped, and the dashboard takes its curated download totals and trend chart from it. Generated by `build_history.py`; don't hand-edit it.
-- **Delta report** — `delta_*.md`. Plain-English summary of what changed since the last snapshot: total downloads, biggest movers, suspicious zeros, newly tracked datasets.
+- **Delta report**, `delta_*.md`. Plain-English summary of what changed since the last snapshot: total downloads, biggest movers, suspicious zeros, newly tracked datasets.
 - **Dashboard**: `docs/index.html`. KPI cards, an aggregate monthly downloads chart, and a sortable table of every dataset. Published via GitHub Pages. Each row's title, version, DOI, and URL come from `inventory.csv` at build time, not from the snapshot, so a correction in the dataset list shows at the next build; the snapshot's values are used only for a study the inventory does not list. The dashboard is rebuilt whenever `inventory.csv` changes on `main` (`.github/workflows/build-dashboard.yml`, build steps only, no scrape) and after every monthly scrape.
 
 - **Public dataset inventory**: `docs/inventory.html`, plus downloadable copies in `docs/inventory-data/`. One row per published dataset (current deposits only, so each dataset appears once) with a one-line description under the title, authors, years, geographies, coverage, topics, all-time downloads, version, DOI, and a citation. A row of topic buttons (All, then the 20 approved NaNDA topics that at least one dataset carries, in alphabetical order) filters the table; the search box narrows further and also matches descriptions and topic names. The Dataset, Years, Downloads, and Version columns sort, and each row with variables links to them in the variable search. The Downloads column shows the same figure as the usage dashboard's table for each study, through `build_dashboard.load_current()`, and links to that row; without a snapshot it reads "Not available". Built by `build_inventory_page.py` from `public_inventory/`, five tidy CSVs (`datasets`, `authors`, `geographies`, `coverage`, `topics`, joined on `study_id`) that the private `nanda-inventory` repo's `export_public_inventory.py` writes from its database tables and pushes with `inventory.csv`. Don't hand-edit `public_inventory/`; fix the source in `nanda-inventory` (descriptions in its `data/dataset_descriptions.csv`, topics in `data/dataset_topics.csv`). The Download section offers the five CSVs and one Excel workbook, `nanda-dataset-inventory.xlsx` (a Datasets sheet plus the Authors, Geographies, Coverage, and Topics tables), rebuilt with the page. The page is rebuilt whenever `public_inventory/` changes on `main` (same workflow as the dashboard rebuild) and after every monthly scrape, so the download counts stay current.
 - **Public variable search**: `docs/variables.html`. One row per variable per published dataset, from each dataset's data dictionary, grouped under each dataset's title, with a search box, a topic filter (the 20 NaNDA topics), a dataset filter that lists short names without geography and years, one option per name even when two datasets share it (`variables.html?dataset=<study_id>` opens with one dataset picked), a geography filter, a year filter (a four-digit word in the search also matches datasets whose years cover it), and a switch for ID and time variables (hidden by default). Built by `build_variables_page.py` (run from `build_inventory_page.py`) from `public_inventory/variables.csv`, `variable_files.csv`, and `variable_topics.csv`, which the same export writes. Variable topics are tagged automatically in nanda-inventory (`tag_topics.py`); without `variable_topics.csv` the page builds with no topic filter. Copies of all three go to `docs/inventory-data/`.
 
-## CSV schema
+### CSV schema
 
-### Monthly snapshot (`nanda_usage_stats_*.csv`)
+#### Monthly snapshot (`nanda_usage_stats_*.csv`)
 
 | Column | Description |
 |--------|-------------|
@@ -46,13 +70,13 @@ All under `data/` unless noted:
 | `num_institutions` | Distinct institutions that downloaded (curated only; blank for openICPSR) |
 | `earlier_version_downloads` | openICPSR rows only, since the 2026-12 snapshot: downloads of the earlier version of the dataset, from the openICPSR usage endpoint. Blank for curated rows and in older snapshots |
 | `current_deposit_downloads` | openICPSR rows only, since the 2026-12 snapshot: downloads of the current deposit, from the usage-statistics endpoint of ICPSR's self-deposit system. Blank for curated rows and in older snapshots |
-| `scrape_status` | `success` or `error` — did this row's scrape work (snapshots dated before 2026-08 call this column `status`) |
+| `scrape_status` | `success` or `error`, did this row's scrape work (snapshots dated before 2026-08 call this column `status`) |
 | `error_message` | Populated when `scrape_status == error`, or for non-fatal sub-fetch failures (e.g., publications fetch error, unknown archive value, a usage source that failed and whose prior value was kept) |
 | `timestamp` | When this row was scraped |
 
-### Time-series (`nanda_usage_timeseries_*.csv`)
+#### Time-series (`nanda_usage_timeseries_*.csv`)
 
-Long-format with one row per `(study_id, year, month)`. Months with zero activity are omitted. Curated ICPSR datasets only — PCMS doesn't expose a per-month feed for openICPSR.
+Long-format with one row per `(study_id, year, month)`. Months with zero activity are omitted. Curated ICPSR datasets only, PCMS doesn't expose a per-month feed for openICPSR.
 
 | Column | Description |
 |--------|-------------|
@@ -64,7 +88,7 @@ Long-format with one row per `(study_id, year, month)`. Months with zero activit
 | `total_downloads` | Sum of the two |
 | `timestamp` | When this snapshot was scraped (same value for every row in a run) |
 
-### Download history (`nanda_download_history.csv`)
+#### Download history (`nanda_download_history.csv`)
 
 Long-format with one row per `(study_id, year, month)`, built by `build_history.py` from every dated time-series file (never `_latest`). When several snapshots contain the same month, the newest snapshot wins, because a later scrape is the better measurement of a month ICPSR still serves (it supersedes partial-month counts from mid-month runs). A month ICPSR no longer serves keeps the value from the last snapshot that had it. Curated ICPSR datasets only; sorted by `study_id`, `year`, `month`.
 
@@ -79,7 +103,7 @@ Long-format with one row per `(study_id, year, month)`, built by `build_history.
 | `source_snapshot` | Date (`YYYY-MM-DD`) of the dated time-series file this row's counts come from: the newest one that contains this month |
 | `in_latest_snapshot` | `True` if the newest snapshot still contains this month. `False` means the month survives only in this history, usually because ICPSR has dropped it (it can also mean the latest scrape missed that study) |
 
-## How it works
+### How it works
 
 Routing goes by `archive` first. Self-published rows ask two usage sources and add them; curated rows pick one source by `deposit_via`.
 
@@ -112,7 +136,7 @@ To test a quarantined scrape by hand: `python check_scrape.py --stats data/quara
 
 The scraper prints a `WARN <study_id>` line for every request that ends in a non-200 response (with the status, server, and Cloudflare `cf-mitigated` header) and for every PCMS response with no monthly buckets. It retries 403, 429, 5xx, and timeouts twice, with a short wait, before giving up.
 
-## Maintaining the inventory
+### Maintaining the inventory
 
 `inventory.csv` is generated. Every Monday the private `nanda-inventory` repo's weekly job writes it from scratch from that repo's `deposit_status.csv`, the one place the NaNDA dataset list is kept, and pushes it here. Each row carries `study_id`, `archive` (`ICPSR` or `openICPSR`), `deposit_via` (`legacy` or `RDE`), `status` (`published` or `unpublished`), `title`, `version`, `version_date`, `doi`, and `url`. The scraper derives the list of studies to scrape from `study_id` at runtime, joins titles by ID, and routes API calls by `archive`.
 
@@ -124,7 +148,7 @@ Do not hand-edit `inventory.csv`: the next weekly run overwrites it. Adds, fixes
 
 The `add_to_inventory.ps1` and `add_to_inventory.py` helpers that used to append rows here were retired on 2026-11-23, since they wrote to a file that is now regenerated weekly. They remain in git history.
 
-## Running locally
+### Running locally
 
 GitHub Actions runs the full pipeline (scraper, download history, delta report, dashboard build, inventory page build) on the 1st of every month at 9 AM UTC and commits results back to the repo (`.github/workflows/monthly-scrape.yml`). A second workflow (`.github/workflows/build-dashboard.yml`) runs only `build_dashboard.py` and `build_inventory_page.py` and commits the pages under `docs/` whenever `inventory.csv` or `public_inventory/` changes on `main`; it never scrapes and never writes under `data/`. Neither workflow requests the NaNDA website or an ICPSR study page; those refuse GitHub's runners. Manual runs of either happen from the **Actions** tab.
 
@@ -142,7 +166,7 @@ python build_inventory_page.py    # writes docs/inventory.html, docs/variables.h
 
 To publish the dashboard, enable GitHub Pages: **Settings → Pages → Source: Deploy from a branch → Branch: `main` / folder: `/docs`**. Pages only allows publishing from `/` or `/docs`, which is why the file lives in `docs/`.
 
-## Limitations
+### Limitations
 
 - **No per-institution download counts.** PCMS's `/institution` endpoint returns institution metadata (name, location, type) but no download counts per institution. We expose `num_institutions` but not a top-institutions list.
 - **openICPSR has no documentation/data split.** The openICPSR usage endpoint returns one `totalDownloads` figure with no breakdown.
@@ -150,7 +174,7 @@ To publish the dashboard, enable GitHub Pages: **Settings → Pages → Source: 
 - **Self-deposit (RDE) counts are GA4-only.** The usage-statistics endpoint of ICPSR's self-deposit system only captures activity since GA4 tracking went live there. For self-published datasets the scraper adds the earlier version's openICPSR count to it, so their totals include both periods, but the two parts may overlap by a small number of downloads. A curated study routed by `deposit_via=RDE` gets the GA4 number alone, which is much smaller than its PCMS history (curated 38528 shows thousands of lifetime downloads in PCMS but about a hundred on the GA4 endpoint); don't compare such a row to a legacy curated row without that caveat. The GA4 endpoint also returns 500 for very new studies until ingestion catches up (logged in `error_message`; the prior value is kept for openICPSR rows, counts stay at 0 for curated RDE rows).
 - **Self-published and RDE rows have no per-month time-series, publications, or institutions.** Neither the openICPSR usage endpoint nor the usage-statistics endpoint exposes monthly buckets, so these rows are excluded from `nanda_usage_timeseries_*.csv` and leave `publications`, `unique_users`, and `num_institutions` blank. Views come from the openICPSR endpoint only, so curated RDE rows have none.
 
-## Notes
+### Notes
 
 **Date window: read before comparing to the PCMS page.** The scraper still asks PCMS for everything since `01/01/2020`, but ICPSR keeps only a rolling three-year window of download history and periodically removes older months, whatever the request asks for. So ICPSR-reported totals (`total_downloads` in the snapshot CSVs and the delta report) now roughly match the default three-year view on the public utilization page at `pcms.icpsr.umich.edu/pcms/metrics/studies/{id}/utilization`. They can run slightly higher, because ICPSR trims in batches rather than monthly, so between trims its window reaches back a little more than three years. To see the same window the scraper gets, set the page's Start Date to `01/01/2020` and click **Go**. The dashboard's curated totals run higher than both, by the downloads preserved in `nanda_download_history.csv` from months ICPSR no longer reports.
 
