@@ -47,6 +47,24 @@ STATS_CSS = """.kpis { display: grid; grid-template-columns: repeat(auto-fit, mi
 """
 
 
+# One-line summary for the inventory and variable pages, so the search box sits near the top
+# of the page instead of below a row of tiles. The usage dashboard keeps its tiles.
+STATS_LINE_CSS = """.stats-line { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem;
+  margin: 0 0 1.25rem; padding: 0; color: var(--muted); }
+.stats-line strong { color: var(--text); font-variant-numeric: tabular-nums; }
+"""
+
+
+def stats_line_html(items: list[tuple[str, str, str]]) -> str:
+    """A one-line summary from (value, label, note) triples: "<strong>47</strong> published
+    datasets (note)". The note may be empty. Everything is escaped here."""
+    from html import escape as e
+    lis = "".join(f"<li><strong>{e(value)}</strong> {e(label)}"
+                  + (f" ({e(note)})" if note else "") + "</li>"
+                  for value, label, note in items)
+    return f'<ul class="stats-line" aria-label="Summary">{lis}</ul>'
+
+
 def geo_levels_text(levels: set[str]) -> str:
     """'Block Group, Census Tract, County', smallest first."""
     order = {g: i for i, g in enumerate(GEO_ORDER)}

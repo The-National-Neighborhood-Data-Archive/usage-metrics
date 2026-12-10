@@ -27,7 +27,7 @@ import shutil
 from datetime import date
 from pathlib import Path
 
-from page_parts import GEO_ORDER, STATS_CSS, geo_levels_text, nav_html, stats_html
+from page_parts import GEO_ORDER, nav_html, stats_line_html
 
 from build_inventory_page import (DOWNLOAD_DIR_NAME, GITHUB_REPO, INPUT_DIR, NANDA_HOMEPAGE,
                                   NANDA_PREFIX, OUTPUT_DIR, STYLE, read_csv)
@@ -51,12 +51,18 @@ td code { font-size: 0.9rem; overflow-wrap: anywhere; }
 .var-notes { margin-top: 0.3rem; }
 .var-notes summary { cursor: pointer; font-size: 0.85rem; color: var(--nanda-blue-dark); }
 .var-notes p { margin: 0.35rem 0 0; font-size: 0.85rem; }
+.filter-row .field { display: inline-flex; align-items: center; gap: 0.5rem; min-width: 0; max-width: 100%; }
+.filter-row .field select { min-width: 0; max-width: 100%; }
+#var-dataset { width: 20rem; }
 .filter-row .check { font-weight: 400; display: inline-flex; align-items: center; gap: 0.4rem; }
 .filter-row input[type="checkbox"] { width: 1.1rem; height: 1.1rem; }
-table.vars { min-width: 960px; }
-col.col-label { width: 30%; }
-col.col-dataset { width: 24%; }
-col.col-topics { width: 14%; }
+table.vars { min-width: 760px; }
+col.col-label { width: 38%; }
+col.col-topics { width: 18%; }
+tr.ds-head th { background: var(--row-hover); font-size: 1rem; padding-top: 0.85rem; }
+tr.ds-head:hover { background: transparent; }
+tr.ds-head .muted { font-weight: 400; }
+
 """
 
 
@@ -105,8 +111,6 @@ def notes_html(notes: str) -> str:
 
 def row_html(r: dict) -> str:
     e = html.escape
-    title = e(r["title"])
-    dataset = f'<a href="{e(r["link"])}">{title}</a>' if r["link"] else title
     geo_labels = [" ".join(p for p in g if p) for g in r["geographies"]]
     geos = "".join(f"<li>{e(g)}</li>" for g in geo_labels)
     geos_html = f'<ul class="plain">{geos}</ul>' if geos else '<span class="muted">Not listed</span>'
@@ -116,16 +120,42 @@ def row_html(r: dict) -> str:
                    f'{e(r["variable"])}</span></summary><p>{notes}</p></details>') if notes else ""
     topics = r.get("topics", [])
     topics_html = e(", ".join(topics)) if topics else '<span class="muted">None</span>'
-    search_text = " ".join([r["variable"], r.get("label", ""), r.get("notes", ""), r["title"],
-                            r["study_id"], *topics]).casefold()
+    # The dataset title and study ID are searched on the dataset's group, not on each row.
+    search_text = " ".join([r["variable"], r.get("label", ""), r.get("notes", ""),
+                            *topics]).casefold()
     return f"""<tr data-role="{e(r.get("role", ""))}" data-geo="{e("|".join(g[0] for g in r["geographies"]))}" data-topics="{e("|".join(topics))}" data-search="{e(search_text)}">
   <td><code>{e(r["variable"])}</code></td>
   <td>{label}{notes_block}</td>
-  <td>{dataset}<br><span class="muted small">Study {e(r["study_id"])}</span></td>
   <td>{geos_html}</td>
   <td>{topics_html}</td>
   <td>{e(r.get("type", ""))}</td>
 </tr>"""
+
+
+def groups_html(records: list[dict]) -> str:
+    """One <tbody> per dataset, in the records' order (by title): a heading row with the
+    dataset's title and study ID, then its variables. The title is written once per dataset
+    rather than on every row, which keeps the page small; the page script searches it on the
+    group."""
+    e = html.escape
+    out = []
+    i = 0
+    while i < len(records):
+        sid = records[i]["study_id"]
+        j = i
+        while j < len(records) and records[j]["study_id"] == sid:
+            j += 1
+        r = records[i]
+        title = e(r["title"])
+        name = f'<a href="{e(r["link"])}">{title}</a>' if r["link"] else title
+        search = e(f'{r["title"]} {sid}'.casefold())
+        rows = "\n".join(row_html(x) for x in records[i:j])
+        out.append(f"""<tbody class="ds-group" id="study-{e(sid)}" data-study="{e(sid)}" data-search="{search}">
+<tr class="ds-head"><th scope="rowgroup" colspan="5">{name} <span class="muted small">Study {e(sid)}</span></th></tr>
+{rows}
+</tbody>""")
+        i = j
+    return "\n".join(out)
 
 
 def without_variables(input_dir: Path, records: list[dict]) -> list[tuple[str, str, str]]:
@@ -141,7 +171,7 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
               missing: list[tuple[str, str, str]] | None = None,
               tables: tuple[str, ...] = TABLES) -> str:
     e = html.escape
-    rows = "\n".join(row_html(r) for r in records)
+    groups = groups_html(records)
     n = len(records)
     n_measures = sum(1 for r in records if r.get("role") not in HIDDEN_ROLES)
     geo_names = sorted({g[0] for r in records for g in r["geographies"]},
@@ -149,8 +179,8 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
     options = "".join(f'<option value="{e(g)}">{e(g)}</option>' for g in geo_names)
     topic_names = sorted({t for r in records for t in r.get("topics", [])}, key=str.casefold)
     topic_options = "".join(f'<option value="{e(t)}">{e(t)}</option>' for t in topic_names)
-    topic_filter = (f'\n    <label for="var-topic">Topic</label>\n    <select id="var-topic">'
-                    f'<option value="">All</option>{topic_options}</select>') if topic_names else ""
+    topic_filter = (f'\n    <span class="field"><label for="var-topic">Topic</label>\n    <select id="var-topic">'
+                    f'<option value="">All</option>{topic_options}</select></span>') if topic_names else ""
     topic_note = (" Topics are assigned automatically from each variable's dataset and "
                   "description, so a few may be loose. ID and time variables have no topic."
                   ) if topic_names else ""
@@ -160,13 +190,18 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
                         for sid, t, why in missing)
         missing_html = ("\n  <p>These published datasets have no variables listed:</p>"
                         f'\n  <ul>{items}</ul>')
-    stats = stats_html([
-        ("Variables", f"{n:,}", ""),
-        ("Datasets with variables", f"{n_datasets:,}",
+    # One line rather than tiles, so the search box is near the top of the page.
+    stats = stats_line_html([
+        (f"{n:,}", "variables", ""),
+        (f"{n_datasets:,}", "datasets with variables",
          f"of {n_published:,} published" if n_published else ""),
-        ("Geography levels", str(len(geo_names)), geo_levels_text(set(geo_names))),
-        ("Measures", f"{n_measures:,}", f"plus {n - n_measures:,} ID and time variables"),
+        (str(len(geo_names)), "geography levels", ""),
+        (f"{n_measures:,}", "measures", f"plus {n - n_measures:,} ID and time variables"),
     ])
+    dataset_options = "".join(
+        f'<option value="{e(sid)}">{e(t)}</option>'
+        for sid, t in sorted({(r["study_id"], r["title"]) for r in records},
+                             key=lambda x: x[1].casefold()))
     downloads = "".join(
         f'<li><a href="{DOWNLOAD_DIR_NAME}/{t}.csv" download>{t}.csv</a></li>' for t in tables)
     return f"""<!DOCTYPE html>
@@ -180,7 +215,7 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
-{STYLE}{STATS_CSS}{EXTRA_STYLE}</style>
+{STYLE}{EXTRA_STYLE}</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -202,36 +237,37 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
   <h2 id="vars-heading">Variables in {n_datasets} datasets</h2>
   <div class="filter-row">
     <label for="var-search">Search</label>
-    <input type="search" id="var-search" placeholder="For example: poverty, broadband, parks" aria-describedby="var-count">{topic_filter}
-    <label for="var-geo">Geography</label>
-    <select id="var-geo"><option value="">All</option>{options}</select>
+    <input type="search" id="var-search" placeholder="For example: poverty, broadband, parks" aria-describedby="var-count">
+  </div>
+  <div class="filter-row">{topic_filter}
+    <span class="field"><label for="var-dataset">Dataset</label>
+    <select id="var-dataset"><option value="">All</option>{dataset_options}</select></span>
+    <span class="field"><label for="var-geo">Geography</label>
+    <select id="var-geo"><option value="">All</option>{options}</select></span>
     <label class="check"><input type="checkbox" id="var-ids"> Show ID and time variables</label>
   </div>
   <p class="filter-count" id="var-count" aria-live="polite">Showing all {n} variables</p>
   <div class="table-scroll">
     <table class="vars">
-      <caption class="visually-hidden">Variables in published NaNDA datasets, sorted by dataset title</caption>
-      <colgroup><col><col class="col-label"><col class="col-dataset"><col><col class="col-topics"><col></colgroup>
+      <caption class="visually-hidden">Variables in published NaNDA datasets, grouped by dataset and sorted by dataset title</caption>
+      <colgroup><col><col class="col-label"><col><col class="col-topics"><col></colgroup>
       <thead>
         <tr>
           <th scope="col">Variable</th>
           <th scope="col">Description</th>
-          <th scope="col">Dataset</th>
           <th scope="col">Geographies</th>
           <th scope="col">Topics</th>
           <th scope="col">Type</th>
         </tr>
       </thead>
-      <tbody>
-{rows}
-      </tbody>
+{groups}
     </table>
   </div>
 </section>
 
 <section aria-labelledby="about-heading">
   <h2 id="about-heading">About this list</h2>
-  <p>Each row is one variable in one dataset, taken from that dataset's data dictionary. Geographies list every data file the variable appears in, with its boundary year where the file states one.{topic_note} See the <a href="inventory.html">dataset inventory</a> for every published dataset.</p>{missing_html}
+  <p>Variables are grouped under their dataset. Each row is one variable in one dataset, taken from that dataset's data dictionary. Geographies list every data file the variable appears in, with its boundary year where the file states one.{topic_note} See the <a href="inventory.html">dataset inventory</a> for every published dataset.</p>{missing_html}
   <p>Download the variable tables. They join to the inventory files on <code>study_id</code>:</p>
   <ul>{downloads}</ul>
 </section>
@@ -253,24 +289,44 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
   const topic = document.getElementById("var-topic");
   const ids = document.getElementById("var-ids");
   const count = document.getElementById("var-count");
-  const rows = Array.from(document.querySelectorAll("tbody tr"));
+  const dataset = document.getElementById("var-dataset");
+  const groups = Array.from(document.querySelectorAll("tbody.ds-group"));
   const hidden = {list(HIDDEN_ROLES)!r};
+  // ?dataset=<study ID> (the inventory page links here that way) picks the dataset.
+  const wanted = new URLSearchParams(location.search).get("dataset");
+  if (wanted && dataset.querySelector('option[value="' + CSS.escape(wanted) + '"]')) dataset.value = wanted;
   function apply() {{
     const q = search.value.trim().toLowerCase();
     const g = geo.value;
     const t = topic ? topic.value : "";
+    const d = dataset.value;
     let shown = 0;
-    rows.forEach(function (r) {{
-      const ok = (!q || r.dataset.search.includes(q)) &&
-                 (!g || r.dataset.geo.split("|").includes(g)) &&
-                 (!t || r.dataset.topics.split("|").includes(t)) &&
-                 (ids.checked || !hidden.includes(r.dataset.role));
-      r.classList.toggle("row-hidden", !ok);
-      if (ok) shown++;
+    groups.forEach(function (grp) {{
+      const inSet = !d || grp.dataset.study === d;
+      // A query that matches the dataset's title or study ID shows all of its variables.
+      const titleHit = q && grp.dataset.search.includes(q);
+      let inGroup = 0;
+      grp.querySelectorAll("tr[data-role]").forEach(function (r) {{
+        const ok = inSet && (!q || titleHit || r.dataset.search.includes(q)) &&
+                   (!g || r.dataset.geo.split("|").includes(g)) &&
+                   (!t || r.dataset.topics.split("|").includes(t)) &&
+                   (ids.checked || !hidden.includes(r.dataset.role));
+        r.classList.toggle("row-hidden", !ok);
+        if (ok) inGroup++;
+      }});
+      grp.classList.toggle("row-hidden", inGroup === 0);
+      shown += inGroup;
     }});
     count.textContent = "Showing " + shown + " variable" + (shown === 1 ? "" : "s") +
       (ids.checked ? "" : " (ID and time variables hidden)");
   }}
+  dataset.addEventListener("change", function () {{
+    const url = new URL(location.href);
+    if (dataset.value) url.searchParams.set("dataset", dataset.value);
+    else url.searchParams.delete("dataset");
+    history.replaceState(null, "", url);
+    apply();
+  }});
   search.addEventListener("input", apply);
   geo.addEventListener("change", apply);
   if (topic) topic.addEventListener("change", apply);

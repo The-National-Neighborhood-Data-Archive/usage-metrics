@@ -55,3 +55,21 @@ def test_variable_page_lists_datasets_without_variables(tmp_path):
     missing = bvp.without_variables(tmp_path, [{"study_id": "1"}])
     assert missing == [("120088", "Code", bvp.NO_VARIABLES_REASON["120088"]),
                        ("9", "Voting", bvp.NOT_ON_FILE)]
+
+
+def test_stats_line_escapes_and_skips_empty_note():
+    from page_parts import stats_line_html
+    out = stats_line_html([("47", "published datasets", ""), ("5", "levels <x>", "a & b")])
+    assert out.startswith('<ul class="stats-line" aria-label="Summary">')
+    assert "<li><strong>47</strong> published datasets</li>" in out
+    assert "levels &lt;x&gt; (a &amp; b)" in out
+
+
+def test_chart_summary_compares_the_latest_12_months():
+    import build_dashboard as bd
+    labels = [f"{2024 + (i // 12)}-{i % 12 + 1:02d}" for i in range(24)]
+    values = [100] * 12 + [50] * 12
+    text = bd.chart_trend_summary(labels, values)
+    assert "The latest 12 months had 600 downloads, down from 1,200 in the 12 months before." in text
+    assert "Trend is" not in text
+    assert "latest 12 months" not in bd.chart_trend_summary(labels[:6], values[:6])

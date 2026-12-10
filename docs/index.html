@@ -11,8 +11,8 @@
 <style>
 :root {
   /* NaNDA brand */
-  --nanda-blue-dark: #01528a;
-  --nanda-blue-light: #1499d6;
+  --nanda-blue-dark: #004a98;
+  --nanda-blue-light: #1d9add;
   --nanda-white: #ffffff;
   /* Semantic aliases */
   --bg: var(--nanda-white);
@@ -21,10 +21,10 @@
   --muted: #555555;
   --accent: var(--nanda-blue-light);
   --border: #d0d7de;
-  --pos: #16a34a;
+  --pos: #15803d;
   --neg: #b42318;
   --row-hover: #eaf4fb;
-  --focus: #ff8a00;
+  --focus: #004a98;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; overflow-x: hidden; }
@@ -431,7 +431,7 @@ footer p { margin: 0; }
 
 <section aria-labelledby="chart-heading">
   <h2 id="chart-heading">Monthly downloads, all curated datasets</h2>
-  <div class="chart-wrap" role="img" aria-label="Aggregate monthly downloads of curated NaNDA datasets, September 2022 through November 2026. Started at 106 downloads in September 2022, peaked at 13,694 in December 2023, ended at 854 in November 2026. Trend is increasing overall.">
+  <div class="chart-wrap" role="img" aria-label="Aggregate monthly downloads of curated NaNDA datasets, September 2022 through November 2026. Started at 106 downloads in September 2022, peaked at 13,694 in December 2023, ended at 854 in November 2026. The latest 12 months had 28,828 downloads, down from 41,242 in the 12 months before.">
     <canvas id="ts-chart"></canvas>
   </div>
   <table class="visually-hidden">
@@ -748,14 +748,14 @@ new Chart(document.getElementById("ts-chart"), {
     datasets: [{
       label: "Downloads",
       data: tsValues,
-      borderColor: "#1499d6",
+      borderColor: "#1d9add",
       backgroundColor: "rgba(20, 153, 214, 0.15)",
       borderWidth: 2,
       fill: true,
       tension: 0.25,
       pointRadius: 2,
-      pointBackgroundColor: "#1499d6",
-      pointBorderColor: "#1499d6",
+      pointBackgroundColor: "#1d9add",
+      pointBorderColor: "#1d9add",
     }],
   },
   options: {

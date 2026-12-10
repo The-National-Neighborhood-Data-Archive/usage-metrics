@@ -10,15 +10,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 :root {
-  --nanda-blue-dark: #01528a;
-  --nanda-blue-light: #1499d6;
+  --nanda-blue-dark: #004a98;
+  --nanda-blue-light: #1d9add;
   --bg: #ffffff;
   --surface: #ffffff;
   --text: #1a2c5b;
   --muted: #555555;
   --border: #d0d7de;
   --row-hover: #eaf4fb;
-  --focus: #ff8a00;
+  --focus: #004a98;
 }
 * { box-sizing: border-box; }
 html { overflow-x: hidden; }
@@ -95,18 +95,20 @@ footer p { margin: 0; }
   section { padding: 1.1rem; }
   th, td { padding: 0.5rem 0.55rem; }
 }
+.sort-btn { appearance: none; background: transparent; border: 0; padding: 0; margin: 0; font: inherit;
+  font-weight: 700; color: inherit; cursor: pointer; text-align: inherit; display: inline-flex;
+  align-items: center; gap: 0.35rem; }
+th.num .sort-btn { justify-content: flex-end; width: 100%; }
+.sort-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+th[aria-sort="ascending"] .sort-btn::after { content: "\25B2"; font-size: 0.75em; color: var(--nanda-blue-dark); }
+th[aria-sort="descending"] .sort-btn::after { content: "\25BC"; font-size: 0.75em; color: var(--nanda-blue-dark); }
+th[aria-sort="none"] .sort-btn::after { content: "\2195"; font-size: 0.8em; color: var(--muted); }
 nav.site-nav ul { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; gap: 1.5rem; flex-wrap: wrap; }
 nav.site-nav a { font-weight: 700; }
 nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text); }
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 0 0 1.5rem;
-  padding: 0; border: 0; background: transparent; box-shadow: none; }
-.kpi { border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; background: #fff; }
-.kpi dl { margin: 0; }
-.kpi dt { margin: 0; color: var(--muted); font-size: 0.9rem; font-weight: 700; }
-.kpi .kpi-value { margin: 0.35rem 0 0; font-size: 2rem; font-weight: 700; color: var(--text);
-  font-variant-numeric: tabular-nums; line-height: 1.1; }
-.kpi .kpi-note { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--muted); }
-@media (max-width: 640px) { .kpi { padding: 1rem 1.1rem; } .kpi .kpi-value { font-size: 1.4rem; } }
+.stats-line { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem;
+  margin: 0 0 1.25rem; padding: 0; color: var(--muted); }
+.stats-line strong { color: var(--text); font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
@@ -130,31 +132,9 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
 </header>
 
 <main id="main">
-<section class="kpis" aria-label="Summary">
-  <div class="kpi">
-    <dl>
-      <dt>Published datasets</dt>
-      <dd class="kpi-value">47</dd>
-    </dl>
-  </div>
-  <div class="kpi">
-    <dl>
-      <dt>Geography levels</dt>
-      <dd class="kpi-value">7</dd>
-      <dd class="kpi-note">Block Group, Census Tract, ZCTA, School District, County, City, Transit System</dd>
-    </dl>
-  </div>
-  <div class="kpi">
-    <dl>
-      <dt>Years covered</dt>
-      <dd class="kpi-value">1963–2026</dd>
-      <dd class="kpi-note">earliest to latest data year</dd>
-    </dl>
-  </div>
-</section>
+<ul class="stats-line" aria-label="Summary"><li><strong>47</strong> published datasets</li><li><strong>7</strong> geography levels</li><li><strong>1963–2026</strong> years covered</li></ul>
 <section aria-labelledby="datasets-heading">
   <h2 id="datasets-heading">47 published datasets</h2>
-  <div class="topic-filter" id="topic-filter" role="group" aria-label="Filter by topic"></div>
   <div class="filter-row">
     <label for="inv-search">Search</label>
     <input type="search" id="inv-search" placeholder="Title, topic, author, state, geography, year, or DOI" aria-describedby="inv-count">
@@ -167,26 +147,28 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </div>
     <p class="filter-count" id="inv-count" aria-live="polite">Showing all 47 datasets</p>
   </div>
+  <div class="topic-filter" id="topic-filter" role="group" aria-label="Filter by topic"></div>
   <div class="table-scroll">
     <table>
-      <caption class="visually-hidden">Published NaNDA datasets, sorted by title</caption>
+      <caption class="visually-hidden">Published NaNDA datasets, sorted by title. Column headers with buttons sort the table.</caption>
       <colgroup><col class="col-title"><col><col><col><col><col><col><col></colgroup>
       <thead>
         <tr>
-          <th scope="col">Dataset</th>
+          <th scope="col" aria-sort="ascending"><button type="button" class="sort-btn" data-type="text">Dataset</button></th>
           <th scope="col">Authors</th>
-          <th scope="col">Years</th>
+          <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-type="num">Years</button></th>
           <th scope="col">Geographies</th>
           <th scope="col">Coverage</th>
           <th scope="col">Topics</th>
-          <th scope="col" class="num">Downloads</th>
-          <th scope="col">Version</th>
+          <th scope="col" class="num" aria-sort="none"><button type="button" class="sort-btn" data-type="num">Downloads</button></th>
+          <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-type="num">Version</button></th>
         </tr>
       </thead>
       <tbody>
 <tr data-search="national neighborhood data archive (nanda): air conditioning probability by census tract, united states, 2016 estimates of the probability that housing units have central air conditioning (central ac) across united states census tracts weather and climate housing and mortgages carina gronlund robert melendez philippa clarke lindsay gypin census tract 2010 48 states and dc 48 states and dc alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming 2016 10.3886/e237305v1 237305" data-topics="Weather and Climate|Housing and Mortgages" data-geo="Census Tract" data-start="2016" data-end="2016">
-  <td class="title-cell"><a href="https://doi.org/10.3886/E237305V1">National Neighborhood Data Archive (NaNDA): Air Conditioning Probability by Census Tract, United States, 2016</a>
+  <td class="title-cell" data-sort="air conditioning probability by census tract, united states, 2016"><a href="https://doi.org/10.3886/E237305V1">National Neighborhood Data Archive (NaNDA): Air Conditioning Probability by Census Tract, United States, 2016</a>
     <p class="description">Estimates of the probability that housing units have central air conditioning (central AC) across United States Census Tracts</p><p class="small">DOI: <a href="https://doi.org/10.3886/E237305V1">10.3886/E237305V1</a></p>
+    <p class="small"><a href="variables.html?dataset=237305">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Air Conditioning Probability by Census Tract, United States, 2016</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Air Conditioning Probability by Census Tract, United States, 2016</span></summary>
       <p id="cite-237305" class="citation">Gronlund, Carina, Melendez, Robert, Clarke, Philippa, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Air Conditioning Probability by Census Tract, United States, 2016. Inter-university Consortium for Political and Social Research [distributor], 2025-08-21. https://doi.org/10.3886/E237305V1</p>
@@ -195,16 +177,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Carina Gronlund, Robert Melendez, Philippa Clarke, Lindsay Gypin</td>
-  <td>2016</td>
+  <td data-sort="2016">2016</td>
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
   <td>48 states and DC</td>
   <td>Weather and Climate, Housing and Mortgages</td>
-  <td class="num"><a href="index.html#study-237305">55<span class="visually-hidden"> downloads, see the usage dashboard row for Air Conditioning Probability by Census Tract, United States, 2016</span></a></td>
-  <td>V1.1<br><time class="muted small" datetime="2025-08-21">2025-08-21</time></td>
+  <td class="num" data-sort="55"><a href="index.html#study-237305">55<span class="visually-hidden"> downloads, see the usage dashboard row for Air Conditioning Probability by Census Tract, United States, 2016</span></a></td>
+  <td data-sort="20250821">V1.1<br><time class="muted small" datetime="2025-08-21">2025-08-21</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): arts, entertainment, and leisure establishments by census tract and zcta, united states, 1990-2022 libraries, sports teams, fitness centers, performing arts centers, etc. arts and entertainment robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 1990–2022 10.3886/icpsr209163.v4 209163" data-topics="Arts and Entertainment" data-geo="Census Tract|ZCTA" data-start="1990" data-end="2022">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR209163.V4">National Neighborhood Data Archive (NaNDA): Arts, Entertainment, and Leisure Establishments by Census Tract and ZCTA, United States, 1990-2022</a>
+  <td class="title-cell" data-sort="arts, entertainment, and leisure establishments by census tract and zcta, united states, 1990-2022"><a href="https://doi.org/10.3886/ICPSR209163.V4">National Neighborhood Data Archive (NaNDA): Arts, Entertainment, and Leisure Establishments by Census Tract and ZCTA, United States, 1990-2022</a>
     <p class="description">Libraries, sports teams, fitness centers, performing arts centers, etc.</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR209163.V4">10.3886/ICPSR209163.V4</a></p>
+    <p class="small"><a href="variables.html?dataset=209163">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Arts, Entertainment, and Leisure Establishments by Census Tract and ZCTA, United States, 1990-2022</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Arts, Entertainment, and Leisure Establishments by Census Tract and ZCTA, United States, 1990-2022</span></summary>
       <p id="cite-209163" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Arts, Entertainment, and Leisure Establishments by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-07-16. https://doi.org/10.3886/ICPSR209163.V4</p>
@@ -213,16 +196,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
-  <td>1990–2022</td>
+  <td data-sort="1990">1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Arts and Entertainment</td>
-  <td class="num"><a href="index.html#study-209163">258<span class="visually-hidden"> downloads, see the usage dashboard row for Arts, Entertainment, and Leisure Establishments by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
-  <td>V4.0<br><time class="muted small" datetime="2026-07-16">2026-07-16</time></td>
+  <td class="num" data-sort="258"><a href="index.html#study-209163">258<span class="visually-hidden"> downloads, see the usage dashboard row for Arts, Entertainment, and Leisure Establishments by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
+  <td data-sort="20260716">V4.0<br><time class="muted small" datetime="2026-07-16">2026-07-16</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): broadband availability by census tract and zip code tabulation area (zcta), united states, 2025 based on number of providers of and subscribers to high-speed internet internet and broadband robert melendez philippa clarke grace noppert lindsay gypin census tract 2020 census tract 2022 zcta 2020 48 states and dc alaska hawaii puerto rico 50 states and dc, puerto rico alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming 2025 10.3886/icpsr302937.v1 302937" data-topics="Internet and Broadband" data-geo="Census Tract|ZCTA" data-start="2025" data-end="2025">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR302937.v1">National Neighborhood Data Archive (NaNDA): Broadband Availability by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2025</a>
+  <td class="title-cell" data-sort="broadband availability by census tract and zip code tabulation area (zcta), united states, 2025"><a href="https://doi.org/10.3886/ICPSR302937.v1">National Neighborhood Data Archive (NaNDA): Broadband Availability by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2025</a>
     <p class="description">Based on number of providers of and subscribers to high-speed internet</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR302937.v1">10.3886/ICPSR302937.v1</a></p>
+    <p class="small"><a href="variables.html?dataset=302937">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Broadband Availability by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2025</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Broadband Availability by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2025</span></summary>
       <p id="cite-302937" class="citation">Melendez, Robert, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Broadband Availability by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2025. Inter-university Consortium for Political and Social Research [distributor], 2026-02-23. https://doi.org/10.3886/ICPSR302937.v1</p>
@@ -231,16 +215,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
-  <td>2025</td>
+  <td data-sort="2025">2025</td>
   <td><ul class="plain"><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico</td>
   <td>Internet and Broadband</td>
-  <td class="num"><a href="index.html#study-302937">13<span class="visually-hidden"> downloads, see the usage dashboard row for Broadband Availability by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2025</span></a></td>
-  <td>V1.1<br><time class="muted small" datetime="2026-02-23">2026-02-23</time></td>
+  <td class="num" data-sort="13"><a href="index.html#study-302937">13<span class="visually-hidden"> downloads, see the usage dashboard row for Broadband Availability by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2025</span></a></td>
+  <td data-sort="20260223">V1.1<br><time class="muted small" datetime="2026-02-23">2026-02-23</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): broadband internet availability, speed, and adoption by census tract and zip code tabulation area, united states, 2014-2020 based on number of providers of and subscribers to high-speed internet internet and broadband mao li iris n. gomez-lopez anam mashaal khan philippa clarke megan chenoweth census tract 2010 zcta 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 2014–2020 10.3886/icpsr38567.v1 38567" data-topics="Internet and Broadband" data-geo="Census Tract|ZCTA" data-start="2014" data-end="2020">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38567.v1">National Neighborhood Data Archive (NaNDA): Broadband Internet Availability, Speed, and Adoption by Census Tract and ZIP Code Tabulation Area, United States, 2014-2020</a>
+  <td class="title-cell" data-sort="broadband internet availability, speed, and adoption by census tract and zip code tabulation area, united states, 2014-2020"><a href="https://doi.org/10.3886/ICPSR38567.v1">National Neighborhood Data Archive (NaNDA): Broadband Internet Availability, Speed, and Adoption by Census Tract and ZIP Code Tabulation Area, United States, 2014-2020</a>
     <p class="description">Based on number of providers of and subscribers to high-speed internet</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38567.v1">10.3886/ICPSR38567.v1</a></p>
+    <p class="small"><a href="variables.html?dataset=38567">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Broadband Internet Availability, Speed, and Adoption by Census Tract and ZIP Code Tabulation Area, United States, 2014-2020</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Broadband Internet Availability, Speed, and Adoption by Census Tract and ZIP Code Tabulation Area, United States, 2014-2020</span></summary>
       <p id="cite-38567" class="citation">Li, Mao, Gomez-Lopez, Iris N., Khan, Anam Mashaal, Clarke, Philippa, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): Broadband Internet Availability, Speed, and Adoption by Census Tract and ZIP Code Tabulation Area, United States, 2014-2020. Inter-university Consortium for Political and Social Research [distributor], 2022-11-14. https://doi.org/10.3886/ICPSR38567.v1</p>
@@ -249,16 +234,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Mao Li, Iris N. Gomez-Lopez, Anam Mashaal Khan, Philippa Clarke, Megan Chenoweth</td>
-  <td>2014–2020</td>
+  <td data-sort="2014">2014–2020</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>ZCTA</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Internet and Broadband</td>
-  <td class="num"><a href="index.html#study-38567">1,619<span class="visually-hidden"> downloads, see the usage dashboard row for Broadband Internet Availability, Speed, and Adoption by Census Tract and ZIP Code Tabulation Area, United States, 2014-2020</span></a></td>
-  <td>V1<br><time class="muted small" datetime="2022-11-14">2022-11-14</time></td>
+  <td class="num" data-sort="1619"><a href="index.html#study-38567">1,619<span class="visually-hidden"> downloads, see the usage dashboard row for Broadband Internet Availability, Speed, and Adoption by Census Tract and ZIP Code Tabulation Area, United States, 2014-2020</span></a></td>
+  <td data-sort="20221114">V1<br><time class="muted small" datetime="2022-11-14">2022-11-14</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): civic, social, and religious organizations by census tract and zcta, united states, 1990-2022 churches, mosques, synagogues, veteran&#x27;s organizations, youth centers, boys and girls clubs, boy scouts, girl scouts, etc. community and civic life robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 1990–2022 10.3886/icpsr207966.v2 207966" data-topics="Community and Civic Life" data-geo="Census Tract|ZCTA" data-start="1990" data-end="2022">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR207966.V2">National Neighborhood Data Archive (NaNDA): Civic, Social, and Religious Organizations by Census Tract and ZCTA, United States, 1990-2022</a>
+  <td class="title-cell" data-sort="civic, social, and religious organizations by census tract and zcta, united states, 1990-2022"><a href="https://doi.org/10.3886/ICPSR207966.V2">National Neighborhood Data Archive (NaNDA): Civic, Social, and Religious Organizations by Census Tract and ZCTA, United States, 1990-2022</a>
     <p class="description">Churches, mosques, synagogues, veteran’s organizations, youth centers, boys and girls clubs, boy scouts, girl scouts, etc.</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR207966.V2">10.3886/ICPSR207966.V2</a></p>
+    <p class="small"><a href="variables.html?dataset=207966">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Civic, Social, and Religious Organizations by Census Tract and ZCTA, United States, 1990-2022</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Civic, Social, and Religious Organizations by Census Tract and ZCTA, United States, 1990-2022</span></summary>
       <p id="cite-207966" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Civic, Social, and Religious Organizations by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-07. https://doi.org/10.3886/ICPSR207966.V2</p>
@@ -267,15 +253,15 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
-  <td>1990–2022</td>
+  <td data-sort="1990">1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Community and Civic Life</td>
-  <td class="num"><a href="index.html#study-207966">311<span class="visually-hidden"> downloads, see the usage dashboard row for Civic, Social, and Religious Organizations by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
-  <td>V2.2<br><time class="muted small" datetime="2026-04-07">2026-04-07</time></td>
+  <td class="num" data-sort="311"><a href="index.html#study-207966">311<span class="visually-hidden"> downloads, see the usage dashboard row for Civic, Social, and Religious Organizations by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
+  <td data-sort="20260407">V2.2<br><time class="muted small" datetime="2026-04-07">2026-04-07</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): code for merging zcta level datasets with the uds mapper zip code to zcta crosswalk stata and sas code for merging zcta-level datasets with the uds mapper zip code to zcta crosswalk  megan chenoweth anam mashaal khan      10.3886/e120088v2 120088" data-topics="" data-geo="">
-  <td class="title-cell"><a href="https://doi.org/10.3886/E120088V2">National Neighborhood Data Archive (NaNDA): Code for merging ZCTA level datasets with the UDS Mapper ZIP code to ZCTA crosswalk</a>
+  <td class="title-cell" data-sort="code for merging zcta level datasets with the uds mapper zip code to zcta crosswalk"><a href="https://doi.org/10.3886/E120088V2">National Neighborhood Data Archive (NaNDA): Code for merging ZCTA level datasets with the UDS Mapper ZIP code to ZCTA crosswalk</a>
     <p class="description">Stata and SAS code for merging ZCTA-level datasets with the UDS Mapper ZIP Code to ZCTA crosswalk</p><p class="small">DOI: <a href="https://doi.org/10.3886/E120088V2">10.3886/E120088V2</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Code for merging ZCTA level datasets with the UDS Mapper ZIP code to ZCTA crosswalk</span></summary>
@@ -285,16 +271,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Megan Chenoweth, Anam Mashaal Khan</td>
-  <td><span class="muted">Not listed</span></td>
+  <td data-sort=""><span class="muted">Not listed</span></td>
   <td><span class="muted">Not listed</span></td>
   <td><span class="muted">Not listed</span></td>
   <td><span class="muted">None</span></td>
-  <td class="num"><a href="index.html#study-120088">233<span class="visually-hidden"> downloads, see the usage dashboard row for Code for merging ZCTA level datasets with the UDS Mapper ZIP code to ZCTA crosswalk</span></a></td>
-  <td>V2.1<br><time class="muted small" datetime="2021-03-10">2021-03-10</time></td>
+  <td class="num" data-sort="233"><a href="index.html#study-120088">233<span class="visually-hidden"> downloads, see the usage dashboard row for Code for merging ZCTA level datasets with the UDS Mapper ZIP code to ZCTA crosswalk</span></a></td>
+  <td data-sort="20210310">V2.1<br><time class="muted small" datetime="2021-03-10">2021-03-10</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): crimes by county, united states, 2002-2014 county-level totals for eight types of crime as reported by the fbi: murder, rape, robbery, aggravated assault, burglary, larceny, motor vehicle theft, arson. crime and public safety philippa clarke robert melendez megan chenoweth county 48 states and dc alaska hawaii 50 states and dc alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming 2002–2014 10.3886/icpsr38649.v1 38649" data-topics="Crime and Public Safety" data-geo="County" data-start="2002" data-end="2014">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38649.v1">National Neighborhood Data Archive (NaNDA): Crimes by County, United States, 2002-2014</a>
+  <td class="title-cell" data-sort="crimes by county, united states, 2002-2014"><a href="https://doi.org/10.3886/ICPSR38649.v1">National Neighborhood Data Archive (NaNDA): Crimes by County, United States, 2002-2014</a>
     <p class="description">County-level totals for eight types of crime as reported by the FBI: murder, rape, robbery, aggravated assault, burglary, larceny, motor vehicle theft, arson.</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38649.v1">10.3886/ICPSR38649.v1</a></p>
+    <p class="small"><a href="variables.html?dataset=38649">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Crimes by County, United States, 2002-2014</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Crimes by County, United States, 2002-2014</span></summary>
       <p id="cite-38649" class="citation">Clarke, Philippa, Melendez, Robert, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): Crimes by County, United States, 2002-2014. Inter-university Consortium for Political and Social Research [distributor], 2023-01-30. https://doi.org/10.3886/ICPSR38649.v1</p>
@@ -303,16 +290,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Philippa Clarke, Robert Melendez, Megan Chenoweth</td>
-  <td>2002–2014</td>
+  <td data-sort="2002">2002–2014</td>
   <td><ul class="plain"><li>County</li></ul></td>
   <td>50 states and DC</td>
   <td>Crime and Public Safety</td>
-  <td class="num"><a href="index.html#study-38649">2,282<span class="visually-hidden"> downloads, see the usage dashboard row for Crimes by County, United States, 2002-2014</span></a></td>
-  <td>V1<br><time class="muted small" datetime="2023-01-30">2023-01-30</time></td>
+  <td class="num" data-sort="2282"><a href="index.html#study-38649">2,282<span class="visually-hidden"> downloads, see the usage dashboard row for Crimes by County, United States, 2002-2014</span></a></td>
+  <td data-sort="20230130">V1<br><time class="muted small" datetime="2023-01-30">2023-01-30</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): dollar stores by census tract and zcta, united states, 1990-2022 dollar stores food access stores and services robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 1990–2022 10.3886/icpsr209324.v2 209324" data-topics="Food Access|Stores and Services" data-geo="Census Tract|ZCTA" data-start="1990" data-end="2022">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR209324.V2">National Neighborhood Data Archive (NaNDA): Dollar Stores by Census Tract and ZCTA, United States, 1990-2022</a>
+  <td class="title-cell" data-sort="dollar stores by census tract and zcta, united states, 1990-2022"><a href="https://doi.org/10.3886/ICPSR209324.V2">National Neighborhood Data Archive (NaNDA): Dollar Stores by Census Tract and ZCTA, United States, 1990-2022</a>
     <p class="description">Dollar stores</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR209324.V2">10.3886/ICPSR209324.V2</a></p>
+    <p class="small"><a href="variables.html?dataset=209324">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Dollar Stores by Census Tract and ZCTA, United States, 1990-2022</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Dollar Stores by Census Tract and ZCTA, United States, 1990-2022</span></summary>
       <p id="cite-209324" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Dollar Stores by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-03-31. https://doi.org/10.3886/ICPSR209324.V2</p>
@@ -321,16 +309,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
-  <td>1990–2022</td>
+  <td data-sort="1990">1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Food Access, Stores and Services</td>
-  <td class="num"><a href="index.html#study-209324">115<span class="visually-hidden"> downloads, see the usage dashboard row for Dollar Stores by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
-  <td>V2.1<br><time class="muted small" datetime="2026-03-31">2026-03-31</time></td>
+  <td class="num" data-sort="115"><a href="index.html#study-209324">115<span class="visually-hidden"> downloads, see the usage dashboard row for Dollar Stores by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
+  <td data-sort="20260331">V2.1<br><time class="muted small" datetime="2026-03-31">2026-03-31</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): eating and drinking places by census tract and zcta, united states, 1990-2022 restaurant, fast food, coffee shops, bars, etc. food access robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 1990–2022 10.3886/icpsr208751.v3 208751" data-topics="Food Access" data-geo="Census Tract|ZCTA" data-start="1990" data-end="2022">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208751.V3">National Neighborhood Data Archive (NaNDA): Eating and Drinking Places by Census Tract and ZCTA, United States, 1990-2022</a>
+  <td class="title-cell" data-sort="eating and drinking places by census tract and zcta, united states, 1990-2022"><a href="https://doi.org/10.3886/ICPSR208751.V3">National Neighborhood Data Archive (NaNDA): Eating and Drinking Places by Census Tract and ZCTA, United States, 1990-2022</a>
     <p class="description">Restaurant, fast food, coffee shops, bars, etc.</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208751.V3">10.3886/ICPSR208751.V3</a></p>
+    <p class="small"><a href="variables.html?dataset=208751">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Eating and Drinking Places by Census Tract and ZCTA, United States, 1990-2022</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Eating and Drinking Places by Census Tract and ZCTA, United States, 1990-2022</span></summary>
       <p id="cite-208751" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Eating and Drinking Places by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-08-24. https://doi.org/10.3886/ICPSR208751.V3</p>
@@ -339,16 +328,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
-  <td>1990–2022</td>
+  <td data-sort="1990">1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Food Access</td>
-  <td class="num"><a href="index.html#study-208751">330<span class="visually-hidden"> downloads, see the usage dashboard row for Eating and Drinking Places by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
-  <td>V3.0<br><time class="muted small" datetime="2026-08-24">2026-08-24</time></td>
+  <td class="num" data-sort="330"><a href="index.html#study-208751">330<span class="visually-hidden"> downloads, see the usage dashboard row for Eating and Drinking Places by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
+  <td data-sort="20260824">V3.0<br><time class="muted small" datetime="2026-08-24">2026-08-24</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): education and training services by census tract, united states, 2003-2017 k-12 schools (public, private, charter), colleges, tutoring services, professional programs, etc. education and job training jessica m. finlay mao li michael esposito iris n. gomez-lopez anam mashaal khan philippa clarke megan chenoweth census tract 2010 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 2003–2017 10.3886/e127681v1 127681" data-topics="Education and Job Training" data-geo="Census Tract" data-start="2003" data-end="2017">
-  <td class="title-cell"><a href="https://doi.org/10.3886/E127681V1">National Neighborhood Data Archive (NaNDA): Education and Training Services by Census Tract, United States, 2003-2017</a>
+  <td class="title-cell" data-sort="education and training services by census tract, united states, 2003-2017"><a href="https://doi.org/10.3886/E127681V1">National Neighborhood Data Archive (NaNDA): Education and Training Services by Census Tract, United States, 2003-2017</a>
     <p class="description">K-12 schools (public, private, charter), colleges, tutoring services, professional programs, etc.</p><p class="small">DOI: <a href="https://doi.org/10.3886/E127681V1">10.3886/E127681V1</a></p>
+    <p class="small"><a href="variables.html?dataset=127681">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Education and Training Services by Census Tract, United States, 2003-2017</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Education and Training Services by Census Tract, United States, 2003-2017</span></summary>
       <p id="cite-127681" class="citation">Finlay, Jessica M., Li, Mao, Esposito, Michael, Gomez-Lopez, Iris N., Khan, Anam Mashaal, Clarke, Philippa, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): Education and Training Services by Census Tract, United States, 2003-2017. Inter-university Consortium for Political and Social Research [distributor], 2020-12-07. https://doi.org/10.3886/E127681V1</p>
@@ -357,16 +347,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Jessica M. Finlay, Mao Li, Michael Esposito, Iris N. Gomez-Lopez, Anam Mashaal Khan, Philippa Clarke, Megan Chenoweth</td>
-  <td>2003–2017</td>
+  <td data-sort="2003">2003–2017</td>
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Education and Job Training</td>
-  <td class="num"><a href="index.html#study-127681">188<span class="visually-hidden"> downloads, see the usage dashboard row for Education and Training Services by Census Tract, United States, 2003-2017</span></a></td>
-  <td>V1.4<br><time class="muted small" datetime="2020-12-07">2020-12-07</time></td>
+  <td class="num" data-sort="188"><a href="index.html#study-127681">188<span class="visually-hidden"> downloads, see the usage dashboard row for Education and Training Services by Census Tract, United States, 2003-2017</span></a></td>
+  <td data-sort="20201207">V1.4<br><time class="muted small" datetime="2020-12-07">2020-12-07</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): education and training services by zip code tabulation area, united states, 2003-2017 k-12 schools (public, private, charter), colleges, tutoring services, professional programs, etc. education and job training jessica m. finlay mao li michael esposito iris n. gomez-lopez anam mashaal khan philippa clarke megan chenoweth zcta 2019 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 2003–2017 10.3886/e127682v1 127682" data-topics="Education and Job Training" data-geo="ZCTA" data-start="2003" data-end="2017">
-  <td class="title-cell"><a href="https://doi.org/10.3886/E127682V1">National Neighborhood Data Archive (NaNDA): Education and Training Services by ZIP Code Tabulation Area, United States, 2003-2017</a>
+  <td class="title-cell" data-sort="education and training services by zip code tabulation area, united states, 2003-2017"><a href="https://doi.org/10.3886/E127682V1">National Neighborhood Data Archive (NaNDA): Education and Training Services by ZIP Code Tabulation Area, United States, 2003-2017</a>
     <p class="description">K-12 schools (public, private, charter), colleges, tutoring services, professional programs, etc.</p><p class="small">DOI: <a href="https://doi.org/10.3886/E127682V1">10.3886/E127682V1</a></p>
+    <p class="small"><a href="variables.html?dataset=127682">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Education and Training Services by ZIP Code Tabulation Area, United States, 2003-2017</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Education and Training Services by ZIP Code Tabulation Area, United States, 2003-2017</span></summary>
       <p id="cite-127682" class="citation">Finlay, Jessica M., Li, Mao, Esposito, Michael, Gomez-Lopez, Iris N., Khan, Anam Mashaal, Clarke, Philippa, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): Education and Training Services by ZIP Code Tabulation Area, United States, 2003-2017. Inter-university Consortium for Political and Social Research [distributor], 2020-12-07. https://doi.org/10.3886/E127682V1</p>
@@ -375,16 +366,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Jessica M. Finlay, Mao Li, Michael Esposito, Iris N. Gomez-Lopez, Anam Mashaal Khan, Philippa Clarke, Megan Chenoweth</td>
-  <td>2003–2017</td>
+  <td data-sort="2003">2003–2017</td>
   <td><ul class="plain"><li>ZCTA 2019</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Education and Job Training</td>
-  <td class="num"><a href="index.html#study-127682">33<span class="visually-hidden"> downloads, see the usage dashboard row for Education and Training Services by ZIP Code Tabulation Area, United States, 2003-2017</span></a></td>
-  <td>V1.4<br><time class="muted small" datetime="2020-12-07">2020-12-07</time></td>
+  <td class="num" data-sort="33"><a href="index.html#study-127682">33<span class="visually-hidden"> downloads, see the usage dashboard row for Education and Training Services by ZIP Code Tabulation Area, United States, 2003-2017</span></a></td>
+  <td data-sort="20201207">V1.4<br><time class="muted small" datetime="2020-12-07">2020-12-07</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): essential businesses in census tracts or zip code tabulation areas, united states, 2020 all business establishments active in january 2020 in the united states (50 states, alaska, hawaii, and u.s. island territories) as recorded in the national establishment time series (nets) database, aggregated to census tract or zip code tabulation area level. stores and services covid-19 robert melendez philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 2020 10.3886/icpsr301419.v1 301419" data-topics="Stores and Services|COVID-19" data-geo="Census Tract|ZCTA" data-start="2020" data-end="2020">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR301419.V1">National Neighborhood Data Archive (NaNDA): Essential Businesses in Census Tracts or ZIP Code Tabulation Areas, United States, 2020</a>
+  <td class="title-cell" data-sort="essential businesses in census tracts or zip code tabulation areas, united states, 2020"><a href="https://doi.org/10.3886/ICPSR301419.V1">National Neighborhood Data Archive (NaNDA): Essential Businesses in Census Tracts or ZIP Code Tabulation Areas, United States, 2020</a>
     <p class="description">All business establishments active in January 2020 in the United States (50 states, Alaska, Hawaii, and U.S. island territories) as recorded in the National Establishment Time Series (NETS) database, aggregated to Census Tract or ZIP Code Tabulation Area level.</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR301419.V1">10.3886/ICPSR301419.V1</a></p>
+    <p class="small"><a href="variables.html?dataset=301419">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Essential Businesses in Census Tracts or ZIP Code Tabulation Areas, United States, 2020</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Essential Businesses in Census Tracts or ZIP Code Tabulation Areas, United States, 2020</span></summary>
       <p id="cite-301419" class="citation">Melendez, Robert, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Essential Businesses in Census Tracts or ZIP Code Tabulation Areas, United States, 2020. Inter-university Consortium for Political and Social Research [distributor], 2026-01-12. https://doi.org/10.3886/ICPSR301419.V1</p>
@@ -393,16 +385,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
-  <td>2020</td>
+  <td data-sort="2020">2020</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Stores and Services, COVID-19</td>
-  <td class="num"><a href="index.html#study-301419">31<span class="visually-hidden"> downloads, see the usage dashboard row for Essential Businesses in Census Tracts or ZIP Code Tabulation Areas, United States, 2020</span></a></td>
-  <td>V1.1<br><time class="muted small" datetime="2026-01-12">2026-01-12</time></td>
+  <td class="num" data-sort="31"><a href="index.html#study-301419">31<span class="visually-hidden"> downloads, see the usage dashboard row for Essential Businesses in Census Tracts or ZIP Code Tabulation Areas, United States, 2020</span></a></td>
+  <td data-sort="20260112">V1.1<br><time class="muted small" datetime="2026-01-12">2026-01-12</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): essential workers by census tract and zip code tabulation area, united states, 2016-2020 the number and proportion of essential workers in census tracts or zip code tabulation areas (zctas) in the united states in 2016-2020 or 2018-2022 who were employed in the following &quot;covid-essential&quot; occupations. jobs and workers covid-19 kate duchowny robert melendez grace noppert philippa clarke lindsay gypin census tract 2020 zcta 2020 48 states and dc alaska hawaii puerto rico 50 states and dc, puerto rico alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming 2016–2020 10.3886/icpsr38974.v1 38974" data-topics="Jobs and Workers|COVID-19" data-geo="Census Tract|ZCTA" data-start="2016" data-end="2020">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38974.v1">National Neighborhood Data Archive (NaNDA): Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2016-2020</a>
+  <td class="title-cell" data-sort="essential workers by census tract and zip code tabulation area, united states, 2016-2020"><a href="https://doi.org/10.3886/ICPSR38974.v1">National Neighborhood Data Archive (NaNDA): Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2016-2020</a>
     <p class="description">The number and proportion of essential workers in census tracts or ZIP Code tabulation areas (ZCTAs) in the United States in 2016-2020 or 2018-2022 who were employed in the following “COVID-essential” occupations.</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38974.v1">10.3886/ICPSR38974.v1</a></p>
+    <p class="small"><a href="variables.html?dataset=38974">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2016-2020</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2016-2020</span></summary>
       <p id="cite-38974" class="citation">Duchowny, Kate, Melendez, Robert, Noppert, Grace, Clarke, Philippa, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2016-2020. Inter-university Consortium for Political and Social Research [distributor], 2024-01-16. https://doi.org/10.3886/ICPSR38974.v1</p>
@@ -411,16 +404,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Kate Duchowny, Robert Melendez, Grace Noppert, Philippa Clarke, Lindsay Gypin</td>
-  <td>2016–2020</td>
+  <td data-sort="2016">2016–2020</td>
   <td><ul class="plain"><li>Census Tract 2020</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico</td>
   <td>Jobs and Workers, COVID-19</td>
-  <td class="num"><a href="index.html#study-38974">377<span class="visually-hidden"> downloads, see the usage dashboard row for Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2016-2020</span></a></td>
-  <td>V1<br><time class="muted small" datetime="2024-01-16">2024-01-16</time></td>
+  <td class="num" data-sort="377"><a href="index.html#study-38974">377<span class="visually-hidden"> downloads, see the usage dashboard row for Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2016-2020</span></a></td>
+  <td data-sort="20240116">V1<br><time class="muted small" datetime="2024-01-16">2024-01-16</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): essential workers by census tract and zip code tabulation area, united states, 2018-2022 the number and proportion of essential workers in census tracts or zip code tabulation areas (zctas) in the united states in 2016-2020 or 2018-2022 who were employed in the following &quot;covid-essential&quot; occupations. jobs and workers covid-19 kate duchowny robert melendez grace noppert philippa clarke lindsay gypin william milton clary ii census tract 2020 census tract 2022 zcta 2020 48 states and dc alaska hawaii puerto rico 50 states and dc, puerto rico alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming 2018–2022 10.3886/icpsr302178.v1 302178" data-topics="Jobs and Workers|COVID-19" data-geo="Census Tract|ZCTA" data-start="2018" data-end="2022">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR302178.V1">National Neighborhood Data Archive (NaNDA): Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2018-2022</a>
+  <td class="title-cell" data-sort="essential workers by census tract and zip code tabulation area, united states, 2018-2022"><a href="https://doi.org/10.3886/ICPSR302178.V1">National Neighborhood Data Archive (NaNDA): Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2018-2022</a>
     <p class="description">The number and proportion of essential workers in census tracts or ZIP Code tabulation areas (ZCTAs) in the United States in 2016-2020 or 2018-2022 who were employed in the following “COVID-essential” occupations.</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR302178.V1">10.3886/ICPSR302178.V1</a></p>
+    <p class="small"><a href="variables.html?dataset=302178">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2018-2022</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2018-2022</span></summary>
       <p id="cite-302178" class="citation">Duchowny, Kate, Melendez, Robert, Noppert, Grace, Clarke, Philippa, Gypin, Lindsay, and Clary, William Milton, II. National Neighborhood Data Archive (NaNDA): Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2018-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-01-29. https://doi.org/10.3886/ICPSR302178.V1</p>
@@ -429,16 +423,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Kate Duchowny, Robert Melendez, Grace Noppert, Philippa Clarke, Lindsay Gypin, William Milton Clary II</td>
-  <td>2018–2022</td>
+  <td data-sort="2018">2018–2022</td>
   <td><ul class="plain"><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico</td>
   <td>Jobs and Workers, COVID-19</td>
-  <td class="num"><a href="index.html#study-302178">11<span class="visually-hidden"> downloads, see the usage dashboard row for Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2018-2022</span></a></td>
-  <td>V1.0<br><time class="muted small" datetime="2026-01-29">2026-01-29</time></td>
+  <td class="num" data-sort="11"><a href="index.html#study-302178">11<span class="visually-hidden"> downloads, see the usage dashboard row for Essential Workers by Census Tract and ZIP Code Tabulation Area, United States, 2018-2022</span></a></td>
+  <td data-sort="20260129">V1.0<br><time class="muted small" datetime="2026-01-29">2026-01-29</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): grocery and food stores by census tract and zcta, united states, 1990-2022 fresh food stores, inc. supermarkets, meat markets, warehouse clubs, etc. food access robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 1990–2022 10.3886/icpsr209313.v2 209313" data-topics="Food Access" data-geo="Census Tract|ZCTA" data-start="1990" data-end="2022">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR209313.V2">National Neighborhood Data Archive (NaNDA): Grocery and Food Stores by Census Tract and ZCTA, United States, 1990-2022</a>
+  <td class="title-cell" data-sort="grocery and food stores by census tract and zcta, united states, 1990-2022"><a href="https://doi.org/10.3886/ICPSR209313.V2">National Neighborhood Data Archive (NaNDA): Grocery and Food Stores by Census Tract and ZCTA, United States, 1990-2022</a>
     <p class="description">Fresh food stores, inc. Supermarkets, meat markets, warehouse clubs, etc.</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR209313.V2">10.3886/ICPSR209313.V2</a></p>
+    <p class="small"><a href="variables.html?dataset=209313">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Grocery and Food Stores by Census Tract and ZCTA, United States, 1990-2022</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Grocery and Food Stores by Census Tract and ZCTA, United States, 1990-2022</span></summary>
       <p id="cite-209313" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Grocery and Food Stores by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-06-19. https://doi.org/10.3886/ICPSR209313.V2</p>
@@ -447,16 +442,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
-  <td>1990–2022</td>
+  <td data-sort="1990">1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Food Access</td>
-  <td class="num"><a href="index.html#study-209313">580<span class="visually-hidden"> downloads, see the usage dashboard row for Grocery and Food Stores by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
-  <td>V2.1<br><time class="muted small" datetime="2026-06-19">2026-06-19</time></td>
+  <td class="num" data-sort="580"><a href="index.html#study-209313">580<span class="visually-hidden"> downloads, see the usage dashboard row for Grocery and Food Stores by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
+  <td data-sort="20260619">V2.1<br><time class="muted small" datetime="2026-06-19">2026-06-19</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): healthcare services by census tract and zcta, united states, 1990-2022 healthcare providers, residential care facilities, diagnostic labs, ambulances, etc. health care robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 1990–2022 10.3886/icpsr209050.v2 209050" data-topics="Health Care" data-geo="Census Tract|ZCTA" data-start="1990" data-end="2022">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR209050.V2">National Neighborhood Data Archive (NaNDA): Healthcare Services by Census Tract and ZCTA, United States, 1990-2022</a>
+  <td class="title-cell" data-sort="healthcare services by census tract and zcta, united states, 1990-2022"><a href="https://doi.org/10.3886/ICPSR209050.V2">National Neighborhood Data Archive (NaNDA): Healthcare Services by Census Tract and ZCTA, United States, 1990-2022</a>
     <p class="description">Healthcare providers, residential care facilities, diagnostic labs, ambulances, etc.</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR209050.V2">10.3886/ICPSR209050.V2</a></p>
+    <p class="small"><a href="variables.html?dataset=209050">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Healthcare Services by Census Tract and ZCTA, United States, 1990-2022</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Healthcare Services by Census Tract and ZCTA, United States, 1990-2022</span></summary>
       <p id="cite-209050" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Healthcare Services by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-03-31. https://doi.org/10.3886/ICPSR209050.V2</p>
@@ -465,15 +461,15 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
-  <td>1990–2022</td>
+  <td data-sort="1990">1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Health Care</td>
-  <td class="num"><a href="index.html#study-209050">574<span class="visually-hidden"> downloads, see the usage dashboard row for Healthcare Services by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
-  <td>V2.1<br><time class="muted small" datetime="2026-03-31">2026-03-31</time></td>
+  <td class="num" data-sort="574"><a href="index.html#study-209050">574<span class="visually-hidden"> downloads, see the usage dashboard row for Healthcare Services by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
+  <td data-sort="20260331">V2.1<br><time class="muted small" datetime="2026-03-31">2026-03-31</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): historic redlining indicator for 2000, 2010, and 2020 us census tracts historic redlining indicator: 1930s home owners&#x27; loan corporation residential security grades applied to census tracts housing and mortgages helen c.s. meier bruce coffyn mitchell  48 states and dc alaska hawaii 50 states and dc alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming 2000–2020 10.3886/icpsr141121.v3 141121" data-topics="Housing and Mortgages" data-geo="" data-start="2000" data-end="2020">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR141121.V3">National Neighborhood Data Archive (NaNDA): Historic Redlining Indicator for 2000, 2010, and 2020 US Census Tracts</a>
+  <td class="title-cell" data-sort="historic redlining indicator for 2000, 2010, and 2020 us census tracts"><a href="https://doi.org/10.3886/ICPSR141121.V3">National Neighborhood Data Archive (NaNDA): Historic Redlining Indicator for 2000, 2010, and 2020 US Census Tracts</a>
     <p class="description">Historic Redlining Indicator: 1930s Home Owners&#x27; Loan Corporation residential security grades applied to census tracts</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR141121.V3">10.3886/ICPSR141121.V3</a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Historic Redlining Indicator for 2000, 2010, and 2020 US Census Tracts</span></summary>
@@ -483,16 +479,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Helen C.S. Meier, Bruce Coffyn Mitchell</td>
-  <td>2000–2020</td>
+  <td data-sort="2000">2000–2020</td>
   <td><span class="muted">Not listed</span></td>
   <td>50 states and DC</td>
   <td>Housing and Mortgages</td>
-  <td class="num"><a href="index.html#study-141121">2,958<span class="visually-hidden"> downloads, see the usage dashboard row for Historic Redlining Indicator for 2000, 2010, and 2020 US Census Tracts</span></a></td>
-  <td>V3.6<br><time class="muted small" datetime="2023-09-25">2023-09-25</time></td>
+  <td class="num" data-sort="2958"><a href="index.html#study-141121">2,958<span class="visually-hidden"> downloads, see the usage dashboard row for Historic Redlining Indicator for 2000, 2010, and 2020 US Census Tracts</span></a></td>
+  <td data-sort="20230925">V3.6<br><time class="muted small" datetime="2023-09-25">2023-09-25</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): home mortgage disclosure act longitudinal dataset by census tract, united states, 1981-2021 the hld includes hmda aggregated data by census tract for each decade and hmda aggregated data by census tract for individual years. data includes borrower income values, mortgages by loan type (e.g., conventional, federal housing administration (fha), veterans affairs (va), refinances), and mortgages by borrower race and gender. housing and mortgages income and poverty population and demographics jad edlebi bruce coffyn mitchell jason richardson helen c.s. meier liang chen grace noppert lindsay gypin census tract 2010 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 1981–2021 10.3886/icpsr39093.v2 39093" data-topics="Housing and Mortgages|Income and Poverty|Population and Demographics" data-geo="Census Tract" data-start="1981" data-end="2021">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR39093.v2">National Neighborhood Data Archive (NaNDA): Home Mortgage Disclosure Act Longitudinal Dataset by Census Tract, United States, 1981-2021</a>
+  <td class="title-cell" data-sort="home mortgage disclosure act longitudinal dataset by census tract, united states, 1981-2021"><a href="https://doi.org/10.3886/ICPSR39093.v2">National Neighborhood Data Archive (NaNDA): Home Mortgage Disclosure Act Longitudinal Dataset by Census Tract, United States, 1981-2021</a>
     <p class="description">The HLD includes HMDA aggregated data by census tract for each decade and HMDA aggregated data by census tract for individual years. Data includes borrower income values, mortgages by loan type (e.g., conventional, Federal Housing Administration (FHA), Veterans Affairs (VA), refinances), and mortgages by borrower race and gender.</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR39093.v2">10.3886/ICPSR39093.v2</a></p>
+    <p class="small"><a href="variables.html?dataset=39093">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Home Mortgage Disclosure Act Longitudinal Dataset by Census Tract, United States, 1981-2021</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Home Mortgage Disclosure Act Longitudinal Dataset by Census Tract, United States, 1981-2021</span></summary>
       <p id="cite-39093" class="citation">Edlebi, Jad, Mitchell, Bruce Coffyn, Richardson, Jason, Meier, Helen C.S., Chen, Liang, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Home Mortgage Disclosure Act Longitudinal Dataset by Census Tract, United States, 1981-2021. Inter-university Consortium for Political and Social Research [distributor], 2024-09-12. https://doi.org/10.3886/ICPSR39093.v2</p>
@@ -501,16 +498,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Jad Edlebi, Bruce Coffyn Mitchell, Jason Richardson, Helen C.S. Meier, Liang Chen, Grace Noppert, Lindsay Gypin</td>
-  <td>1981–2021</td>
+  <td data-sort="1981">1981–2021</td>
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Housing and Mortgages, Income and Poverty, Population and Demographics</td>
-  <td class="num"><a href="index.html#study-39093">29,781<span class="visually-hidden"> downloads, see the usage dashboard row for Home Mortgage Disclosure Act Longitudinal Dataset by Census Tract, United States, 1981-2021</span></a></td>
-  <td>V2<br><time class="muted small" datetime="2024-09-12">2024-09-12</time></td>
+  <td class="num" data-sort="29781"><a href="index.html#study-39093">29,781<span class="visually-hidden"> downloads, see the usage dashboard row for Home Mortgage Disclosure Act Longitudinal Dataset by Census Tract, United States, 1981-2021</span></a></td>
+  <td data-sort="20240912">V2<br><time class="muted small" datetime="2024-09-12">2024-09-12</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): hospitals by census tract and zip code tabulation area, united states, 2023 this dataset shows how many hospitals are in each u.s. neighborhood (census tract or zip code area) in 2023. it also includes how densely they are spread out in those areas. health care robert melendez longrong pan philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 2023 10.3886/icpsr39378.v1 39378" data-topics="Health Care" data-geo="Census Tract|ZCTA" data-start="2023" data-end="2023">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR39378.v1">National Neighborhood Data Archive (NaNDA): Hospitals by Census Tract and ZIP Code Tabulation Area, United States, 2023</a>
+  <td class="title-cell" data-sort="hospitals by census tract and zip code tabulation area, united states, 2023"><a href="https://doi.org/10.3886/ICPSR39378.v1">National Neighborhood Data Archive (NaNDA): Hospitals by Census Tract and ZIP Code Tabulation Area, United States, 2023</a>
     <p class="description">This dataset shows how many hospitals are in each U.S. neighborhood (Census Tract or ZIP Code area) in 2023. It also includes how densely they are spread out in those areas.</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR39378.v1">10.3886/ICPSR39378.v1</a></p>
+    <p class="small"><a href="variables.html?dataset=39378">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Hospitals by Census Tract and ZIP Code Tabulation Area, United States, 2023</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Hospitals by Census Tract and ZIP Code Tabulation Area, United States, 2023</span></summary>
       <p id="cite-39378" class="citation">Melendez, Robert, Pan, Longrong, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Hospitals by Census Tract and ZIP Code Tabulation Area, United States, 2023. Inter-university Consortium for Political and Social Research [distributor], 2025-05-22. https://doi.org/10.3886/ICPSR39378.v1</p>
@@ -519,16 +517,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, Longrong Pan, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
-  <td>2023</td>
+  <td data-sort="2023">2023</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Health Care</td>
-  <td class="num"><a href="index.html#study-39378">954<span class="visually-hidden"> downloads, see the usage dashboard row for Hospitals by Census Tract and ZIP Code Tabulation Area, United States, 2023</span></a></td>
-  <td>V1<br><time class="muted small" datetime="2025-05-22">2025-05-22</time></td>
+  <td class="num" data-sort="954"><a href="index.html#study-39378">954<span class="visually-hidden"> downloads, see the usage dashboard row for Hospitals by Census Tract and ZIP Code Tabulation Area, United States, 2023</span></a></td>
+  <td data-sort="20250522">V1<br><time class="muted small" datetime="2025-05-22">2025-05-22</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): internet access by census tract and zip code tabulation area, united states, 2015-2019 households with any internet subscription, with broadband, and with a computer or smartphone, from the american community survey internet and broadband mao li iris n. gomez-lopez anam mashaal khan philippa clarke megan chenoweth census tract 2010 zcta 2019 48 states and dc alaska hawaii puerto rico 50 states and dc, puerto rico alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming 2015–2019 10.3886/icpsr38559.v1 38559" data-topics="Internet and Broadband" data-geo="Census Tract|ZCTA" data-start="2015" data-end="2019">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38559.v1">National Neighborhood Data Archive (NaNDA): Internet Access by Census Tract and ZIP Code Tabulation Area, United States, 2015-2019</a>
+  <td class="title-cell" data-sort="internet access by census tract and zip code tabulation area, united states, 2015-2019"><a href="https://doi.org/10.3886/ICPSR38559.v1">National Neighborhood Data Archive (NaNDA): Internet Access by Census Tract and ZIP Code Tabulation Area, United States, 2015-2019</a>
     <p class="description">Households with any internet subscription, with broadband, and with a computer or smartphone, from the American Community Survey</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38559.v1">10.3886/ICPSR38559.v1</a></p>
+    <p class="small"><a href="variables.html?dataset=38559">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Internet Access by Census Tract and ZIP Code Tabulation Area, United States, 2015-2019</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Internet Access by Census Tract and ZIP Code Tabulation Area, United States, 2015-2019</span></summary>
       <p id="cite-38559" class="citation">Li, Mao, Gomez-Lopez, Iris N., Khan, Anam Mashaal, Clarke, Philippa, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): Internet Access by Census Tract and ZIP Code Tabulation Area, United States, 2015-2019. Inter-university Consortium for Political and Social Research [distributor], 2022-09-29. https://doi.org/10.3886/ICPSR38559.v1</p>
@@ -537,16 +536,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Mao Li, Iris N. Gomez-Lopez, Anam Mashaal Khan, Philippa Clarke, Megan Chenoweth</td>
-  <td>2015–2019</td>
+  <td data-sort="2015">2015–2019</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>ZCTA 2019</li></ul></td>
   <td>50 states and DC, Puerto Rico</td>
   <td>Internet and Broadband</td>
-  <td class="num"><a href="index.html#study-38559">1,016<span class="visually-hidden"> downloads, see the usage dashboard row for Internet Access by Census Tract and ZIP Code Tabulation Area, United States, 2015-2019</span></a></td>
-  <td>V1<br><time class="muted small" datetime="2022-09-29">2022-09-29</time></td>
+  <td class="num" data-sort="1016"><a href="index.html#study-38559">1,016<span class="visually-hidden"> downloads, see the usage dashboard row for Internet Access by Census Tract and ZIP Code Tabulation Area, United States, 2015-2019</span></a></td>
+  <td data-sort="20220929">V1<br><time class="muted small" datetime="2022-09-29">2022-09-29</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): land cover by census tract and zip code tabulation area, united states, 1985-2023 green and blue space, developed space, etc. land cover and urbanicity robert melendez philippa clarke longrong pan mao li anam mashaal khan iris n. gomez-lopez grace noppert megan chenoweth lindsay gypin census tract 2010 census tract 2020 zcta 2010 zcta 2020 48 states and dc 48 states and dc alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming 1985–2023 10.3886/icpsr38598.v2 38598" data-topics="Land Cover and Urbanicity" data-geo="Census Tract|ZCTA" data-start="1985" data-end="2023">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38598.v2">National Neighborhood Data Archive (NaNDA): Land Cover by Census Tract and ZIP Code Tabulation Area, United States, 1985-2023</a>
+  <td class="title-cell" data-sort="land cover by census tract and zip code tabulation area, united states, 1985-2023"><a href="https://doi.org/10.3886/ICPSR38598.v2">National Neighborhood Data Archive (NaNDA): Land Cover by Census Tract and ZIP Code Tabulation Area, United States, 1985-2023</a>
     <p class="description">Green and blue space, developed space, etc.</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38598.v2">10.3886/ICPSR38598.v2</a></p>
+    <p class="small"><a href="variables.html?dataset=38598">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Land Cover by Census Tract and ZIP Code Tabulation Area, United States, 1985-2023</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Land Cover by Census Tract and ZIP Code Tabulation Area, United States, 1985-2023</span></summary>
       <p id="cite-38598" class="citation">Melendez, Robert, Clarke, Philippa, Pan, Longrong, Li, Mao, Khan, Anam Mashaal, Gomez-Lopez, Iris N., Noppert, Grace, Chenoweth, Megan, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Land Cover by Census Tract and ZIP Code Tabulation Area, United States, 1985-2023. Inter-university Consortium for Political and Social Research [distributor], 2025-04-07. https://doi.org/10.3886/ICPSR38598.v2</p>
@@ -555,16 +555,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, Philippa Clarke, Longrong Pan, Mao Li, Anam Mashaal Khan, Iris N. Gomez-Lopez, Grace Noppert, Megan Chenoweth, Lindsay Gypin</td>
-  <td>1985–2023</td>
+  <td data-sort="1985">1985–2023</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>48 states and DC</td>
   <td>Land Cover and Urbanicity</td>
-  <td class="num"><a href="index.html#study-38598">3,473<span class="visually-hidden"> downloads, see the usage dashboard row for Land Cover by Census Tract and ZIP Code Tabulation Area, United States, 1985-2023</span></a></td>
-  <td>V2<br><time class="muted small" datetime="2025-04-07">2025-04-07</time></td>
+  <td class="num" data-sort="3473"><a href="index.html#study-38598">3,473<span class="visually-hidden"> downloads, see the usage dashboard row for Land Cover by Census Tract and ZIP Code Tabulation Area, United States, 1985-2023</span></a></td>
+  <td data-sort="20250407">V2<br><time class="muted small" datetime="2025-04-07">2025-04-07</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): law enforcement by census tract and zcta, united states, 1990-2022 courts, police departments, lawyers, prisons, fire departments, etc crime and public safety robert melendez philippa clarke grace noppert lindsay gypin william milton clary ii census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 1990–2022 10.3886/icpsr208684.v2 208684" data-topics="Crime and Public Safety" data-geo="Census Tract|ZCTA" data-start="1990" data-end="2022">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208684.V2">National Neighborhood Data Archive (NaNDA): Law Enforcement by Census Tract and ZCTA, United States, 1990-2022</a>
+  <td class="title-cell" data-sort="law enforcement by census tract and zcta, united states, 1990-2022"><a href="https://doi.org/10.3886/ICPSR208684.V2">National Neighborhood Data Archive (NaNDA): Law Enforcement by Census Tract and ZCTA, United States, 1990-2022</a>
     <p class="description">Courts, police departments, lawyers, prisons, fire departments, etc</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208684.V2">10.3886/ICPSR208684.V2</a></p>
+    <p class="small"><a href="variables.html?dataset=208684">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Law Enforcement by Census Tract and ZCTA, United States, 1990-2022</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Law Enforcement by Census Tract and ZCTA, United States, 1990-2022</span></summary>
       <p id="cite-208684" class="citation">Melendez, Robert, Clarke, Philippa, Noppert, Grace, Gypin, Lindsay, and Clary, William Milton, II. National Neighborhood Data Archive (NaNDA): Law Enforcement by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-07. https://doi.org/10.3886/ICPSR208684.V2</p>
@@ -573,16 +574,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, Philippa Clarke, Grace Noppert, Lindsay Gypin, William Milton Clary II</td>
-  <td>1990–2022</td>
+  <td data-sort="1990">1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Crime and Public Safety</td>
-  <td class="num"><a href="index.html#study-208684">170<span class="visually-hidden"> downloads, see the usage dashboard row for Law Enforcement by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
-  <td>V2.2<br><time class="muted small" datetime="2026-04-07">2026-04-07</time></td>
+  <td class="num" data-sort="170"><a href="index.html#study-208684">170<span class="visually-hidden"> downloads, see the usage dashboard row for Law Enforcement by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
+  <td data-sort="20260407">V2.2<br><time class="muted small" datetime="2026-04-07">2026-04-07</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): libraries by census tract and zip code tabulation area, united states, 1992-2021 counts of libraries, per capita density (libraries per 1,000 population), area density (libraries per square mile) community and civic life robert melendez philippa clarke william milton clary ii grace noppert lindsay gypin census tract 2010 census tract 2020 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 1992–2021 10.3886/icpsr200038.v5 200038" data-topics="Community and Civic Life" data-geo="Census Tract|ZCTA" data-start="1992" data-end="2021">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR200038.V5">National Neighborhood Data Archive (NaNDA): Libraries by Census Tract and ZIP Code Tabulation Area, United States, 1992-2021</a>
+  <td class="title-cell" data-sort="libraries by census tract and zip code tabulation area, united states, 1992-2021"><a href="https://doi.org/10.3886/ICPSR200038.V5">National Neighborhood Data Archive (NaNDA): Libraries by Census Tract and ZIP Code Tabulation Area, United States, 1992-2021</a>
     <p class="description">Counts of libraries, per capita density (libraries per 1,000 population), area density (libraries per square mile)</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR200038.V5">10.3886/ICPSR200038.V5</a></p>
+    <p class="small"><a href="variables.html?dataset=200038">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Libraries by Census Tract and ZIP Code Tabulation Area, United States, 1992-2021</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Libraries by Census Tract and ZIP Code Tabulation Area, United States, 1992-2021</span></summary>
       <p id="cite-200038" class="citation">Melendez, Robert, Clarke, Philippa, Clary, William Milton, II, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Libraries by Census Tract and ZIP Code Tabulation Area, United States, 1992-2021. Inter-university Consortium for Political and Social Research [distributor], 2025-11-05. https://doi.org/10.3886/ICPSR200038.V5</p>
@@ -591,16 +593,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, Philippa Clarke, William Milton Clary II, Grace Noppert, Lindsay Gypin</td>
-  <td>1992–2021</td>
+  <td data-sort="1992">1992–2021</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Community and Civic Life</td>
-  <td class="num"><a href="index.html#study-200038">73<span class="visually-hidden"> downloads, see the usage dashboard row for Libraries by Census Tract and ZIP Code Tabulation Area, United States, 1992-2021</span></a></td>
-  <td>V5.0<br><time class="muted small" datetime="2025-11-05">2025-11-05</time></td>
+  <td class="num" data-sort="73"><a href="index.html#study-200038">73<span class="visually-hidden"> downloads, see the usage dashboard row for Libraries by Census Tract and ZIP Code Tabulation Area, United States, 1992-2021</span></a></td>
+  <td data-sort="20251105">V5.0<br><time class="muted small" datetime="2025-11-05">2025-11-05</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): liquor, tobacco, cannabis, vape, and convenience stores by census tract and zcta, united states, 1990-2022 liquor stores, tobacco stores, e-cigarette or vaping stores, cannabis stores, convenience stores with and without gas. stores and services robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 1990–2022 10.3886/icpsr208907.v2 208907" data-topics="Stores and Services" data-geo="Census Tract|ZCTA" data-start="1990" data-end="2022">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208907.V2">National Neighborhood Data Archive (NaNDA): Liquor, Tobacco, Cannabis, Vape, and Convenience Stores by Census Tract and ZCTA, United States, 1990-2022</a>
+  <td class="title-cell" data-sort="liquor, tobacco, cannabis, vape, and convenience stores by census tract and zcta, united states, 1990-2022"><a href="https://doi.org/10.3886/ICPSR208907.V2">National Neighborhood Data Archive (NaNDA): Liquor, Tobacco, Cannabis, Vape, and Convenience Stores by Census Tract and ZCTA, United States, 1990-2022</a>
     <p class="description">Liquor stores, tobacco stores, e-cigarette or vaping stores, cannabis stores, convenience stores with and without gas.</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208907.V2">10.3886/ICPSR208907.V2</a></p>
+    <p class="small"><a href="variables.html?dataset=208907">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Liquor, Tobacco, Cannabis, Vape, and Convenience Stores by Census Tract and ZCTA, United States, 1990-2022</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Liquor, Tobacco, Cannabis, Vape, and Convenience Stores by Census Tract and ZCTA, United States, 1990-2022</span></summary>
       <p id="cite-208907" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Liquor, Tobacco, Cannabis, Vape, and Convenience Stores by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-30. https://doi.org/10.3886/ICPSR208907.V2</p>
@@ -609,16 +612,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
-  <td>1990–2022</td>
+  <td data-sort="1990">1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Stores and Services</td>
-  <td class="num"><a href="index.html#study-208907">310<span class="visually-hidden"> downloads, see the usage dashboard row for Liquor, Tobacco, Cannabis, Vape, and Convenience Stores by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
-  <td>V2.1<br><time class="muted small" datetime="2026-04-30">2026-04-30</time></td>
+  <td class="num" data-sort="310"><a href="index.html#study-208907">310<span class="visually-hidden"> downloads, see the usage dashboard row for Liquor, Tobacco, Cannabis, Vape, and Convenience Stores by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
+  <td data-sort="20260430">V2.1<br><time class="muted small" datetime="2026-04-30">2026-04-30</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): neighborhood-school gap by census tract and zip code tabulation area, united states, 2009-2010 and 2015-2016 measure of discrepancy between the demographics of a public school and its surrounding community education and job training population and demographics income and poverty iris n. gomez-lopez min hee kim mao li dominique sylvers michael esposito philippa clarke megan chenoweth census tract 2010 zcta 2019 48 states and dc alaska hawaii 50 states and dc alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming 2009–2016 10.3886/icpsr38579.v2 38579" data-topics="Education and Job Training|Population and Demographics|Income and Poverty" data-geo="Census Tract|ZCTA" data-start="2009" data-end="2016">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38579.v2">National Neighborhood Data Archive (NaNDA): Neighborhood-School Gap by Census Tract and ZIP Code Tabulation Area, United States, 2009-2010 and 2015-2016</a>
+  <td class="title-cell" data-sort="neighborhood-school gap by census tract and zip code tabulation area, united states, 2009-2010 and 2015-2016"><a href="https://doi.org/10.3886/ICPSR38579.v2">National Neighborhood Data Archive (NaNDA): Neighborhood-School Gap by Census Tract and ZIP Code Tabulation Area, United States, 2009-2010 and 2015-2016</a>
     <p class="description">Measure of discrepancy between the demographics of a public school and its surrounding community</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38579.v2">10.3886/ICPSR38579.v2</a></p>
+    <p class="small"><a href="variables.html?dataset=38579">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Neighborhood-School Gap by Census Tract and ZIP Code Tabulation Area, United States, 2009-2010 and 2015-2016</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Neighborhood-School Gap by Census Tract and ZIP Code Tabulation Area, United States, 2009-2010 and 2015-2016</span></summary>
       <p id="cite-38579" class="citation">Gomez-Lopez, Iris N., Kim, Min Hee, Li, Mao, Sylvers, Dominique, Esposito, Michael, Clarke, Philippa, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): Neighborhood-School Gap by Census Tract and ZIP Code Tabulation Area, United States, 2009-2010 and 2015-2016. Inter-university Consortium for Political and Social Research [distributor], 2022-11-14. https://doi.org/10.3886/ICPSR38579.v2</p>
@@ -627,16 +631,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Iris N. Gomez-Lopez, Min Hee Kim, Mao Li, Dominique Sylvers, Michael Esposito, Philippa Clarke, Megan Chenoweth</td>
-  <td>2009–2016</td>
+  <td data-sort="2009">2009–2016</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>ZCTA 2019</li></ul></td>
   <td>50 states and DC</td>
   <td>Education and Job Training, Population and Demographics, Income and Poverty</td>
-  <td class="num"><a href="index.html#study-38579">1,833<span class="visually-hidden"> downloads, see the usage dashboard row for Neighborhood-School Gap by Census Tract and ZIP Code Tabulation Area, United States, 2009-2010 and 2015-2016</span></a></td>
-  <td>V2<br><time class="muted small" datetime="2022-11-14">2022-11-14</time></td>
+  <td class="num" data-sort="1833"><a href="index.html#study-38579">1,833<span class="visually-hidden"> downloads, see the usage dashboard row for Neighborhood-School Gap by Census Tract and ZIP Code Tabulation Area, United States, 2009-2010 and 2015-2016</span></a></td>
+  <td data-sort="20221114">V2<br><time class="muted small" datetime="2022-11-14">2022-11-14</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): ophthalmologists by census tract and zcta, united states, 1990-2021 this dataset shows how many eye doctors (ophthalmologists) are in each u.s. neighborhood (census tract or zip code area) from 1990 to 2021. it also includes how densely they are spread out in those areas. health care robert melendez philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 1990–2021 10.3886/e222263v1 222263" data-topics="Health Care" data-geo="Census Tract|ZCTA" data-start="1990" data-end="2021">
-  <td class="title-cell"><a href="https://doi.org/10.3886/E222263V1">National Neighborhood Data Archive (NaNDA): Ophthalmologists by Census Tract and ZCTA, United States, 1990-2021</a>
+  <td class="title-cell" data-sort="ophthalmologists by census tract and zcta, united states, 1990-2021"><a href="https://doi.org/10.3886/E222263V1">National Neighborhood Data Archive (NaNDA): Ophthalmologists by Census Tract and ZCTA, United States, 1990-2021</a>
     <p class="description">This dataset shows how many eye doctors (ophthalmologists) are in each U.S. neighborhood (Census Tract or ZIP Code area) from 1990 to 2021. It also includes how densely they are spread out in those areas.</p><p class="small">DOI: <a href="https://doi.org/10.3886/E222263V1">10.3886/E222263V1</a></p>
+    <p class="small"><a href="variables.html?dataset=222263">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Ophthalmologists by Census Tract and ZCTA, United States, 1990-2021</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Ophthalmologists by Census Tract and ZCTA, United States, 1990-2021</span></summary>
       <p id="cite-222263" class="citation">Melendez, Robert, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Ophthalmologists by Census Tract and ZCTA, United States, 1990-2021. Inter-university Consortium for Political and Social Research [distributor], 2025-03-10. https://doi.org/10.3886/E222263V1</p>
@@ -645,16 +650,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
-  <td>1990–2021</td>
+  <td data-sort="1990">1990–2021</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Health Care</td>
-  <td class="num"><a href="index.html#study-222263">31<span class="visually-hidden"> downloads, see the usage dashboard row for Ophthalmologists by Census Tract and ZCTA, United States, 1990-2021</span></a></td>
-  <td>V1.2<br><time class="muted small" datetime="2025-03-10">2025-03-10</time></td>
+  <td class="num" data-sort="31"><a href="index.html#study-222263">31<span class="visually-hidden"> downloads, see the usage dashboard row for Ophthalmologists by Census Tract and ZCTA, United States, 1990-2021</span></a></td>
+  <td data-sort="20250310">V1.2<br><time class="muted small" datetime="2025-03-10">2025-03-10</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): parks and proximity to polluting sites by census tract and zip code tabulation area (zcta), united states, 2024 public parks, some national and state parks, school and private parks w/ public access parks and recreation pollution elliott m. chemberlin robert melendez kate duchowny philippa clarke grace noppert lindsay gypin census tract 2020 census tract 2022 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 2024 10.3886/icpsr305511.v1 305511" data-topics="Parks and Recreation|Pollution" data-geo="Census Tract|ZCTA" data-start="2024" data-end="2024">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR305511.v1">National Neighborhood Data Archive (NaNDA): Parks and Proximity to Polluting Sites by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2024</a>
+  <td class="title-cell" data-sort="parks and proximity to polluting sites by census tract and zip code tabulation area (zcta), united states, 2024"><a href="https://doi.org/10.3886/ICPSR305511.v1">National Neighborhood Data Archive (NaNDA): Parks and Proximity to Polluting Sites by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2024</a>
     <p class="description">Public parks, some national and state parks, school and private parks w/ public access</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR305511.v1">10.3886/ICPSR305511.v1</a></p>
+    <p class="small"><a href="variables.html?dataset=305511">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Parks and Proximity to Polluting Sites by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2024</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Parks and Proximity to Polluting Sites by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2024</span></summary>
       <p id="cite-305511" class="citation">Chemberlin, Elliott M., Melendez, Robert, Duchowny, Kate, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Parks and Proximity to Polluting Sites by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2024. Inter-university Consortium for Political and Social Research [distributor], 2026-05-12. https://doi.org/10.3886/ICPSR305511.v1</p>
@@ -663,16 +669,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Elliott M. Chemberlin, Robert Melendez, Kate Duchowny, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
-  <td>2024</td>
+  <td data-sort="2024">2024</td>
   <td><ul class="plain"><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Parks and Recreation, Pollution</td>
-  <td class="num"><a href="index.html#study-305511">0<span class="visually-hidden"> downloads, see the usage dashboard row for Parks and Proximity to Polluting Sites by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2024</span></a></td>
-  <td>V1<br><time class="muted small" datetime="2026-05-12">2026-05-12</time></td>
+  <td class="num" data-sort="0"><a href="index.html#study-305511">0<span class="visually-hidden"> downloads, see the usage dashboard row for Parks and Proximity to Polluting Sites by Census Tract and ZIP Code Tabulation Area (ZCTA), United States, 2024</span></a></td>
+  <td data-sort="20260512">V1<br><time class="muted small" datetime="2026-05-12">2026-05-12</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): parks by census tract and zip code tabulation area, united states, 2018 and 2022 public parks, some national and state parks, school and private parks w/ public access parks and recreation robert melendez longrong pan mao li anam mashaal khan iris n. gomez-lopez philippa clarke megan chenoweth lindsay gypin elliott m. chemberlin census tract 2010 zcta 2019 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 2018–2022 10.3886/icpsr38586.v2 38586" data-topics="Parks and Recreation" data-geo="Census Tract|ZCTA" data-start="2018" data-end="2022">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38586.v2">National Neighborhood Data Archive (NaNDA): Parks by Census Tract and ZIP Code Tabulation Area, United States, 2018 and 2022</a>
+  <td class="title-cell" data-sort="parks by census tract and zip code tabulation area, united states, 2018 and 2022"><a href="https://doi.org/10.3886/ICPSR38586.v2">National Neighborhood Data Archive (NaNDA): Parks by Census Tract and ZIP Code Tabulation Area, United States, 2018 and 2022</a>
     <p class="description">Public parks, some national and state parks, school and private parks w/ public access</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38586.v2">10.3886/ICPSR38586.v2</a></p>
+    <p class="small"><a href="variables.html?dataset=38586">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Parks by Census Tract and ZIP Code Tabulation Area, United States, 2018 and 2022</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Parks by Census Tract and ZIP Code Tabulation Area, United States, 2018 and 2022</span></summary>
       <p id="cite-38586" class="citation">Melendez, Robert, Pan, Longrong, Li, Mao, Khan, Anam Mashaal, Gomez-Lopez, Iris N., Clarke, Philippa, Chenoweth, Megan, Gypin, Lindsay, and Chemberlin, Elliott M. National Neighborhood Data Archive (NaNDA): Parks by Census Tract and ZIP Code Tabulation Area, United States, 2018 and 2022. Inter-university Consortium for Political and Social Research [distributor], 2023-11-29. https://doi.org/10.3886/ICPSR38586.v2</p>
@@ -681,16 +688,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, Longrong Pan, Mao Li, Anam Mashaal Khan, Iris N. Gomez-Lopez, Philippa Clarke, Megan Chenoweth, Lindsay Gypin, Elliott M. Chemberlin</td>
-  <td>2018–2022</td>
+  <td data-sort="2018">2018–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>ZCTA 2019</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Parks and Recreation</td>
-  <td class="num"><a href="index.html#study-38586">5,694<span class="visually-hidden"> downloads, see the usage dashboard row for Parks by Census Tract and ZIP Code Tabulation Area, United States, 2018 and 2022</span></a></td>
-  <td>V2<br><time class="muted small" datetime="2023-11-29">2023-11-29</time></td>
+  <td class="num" data-sort="5694"><a href="index.html#study-38586">5,694<span class="visually-hidden"> downloads, see the usage dashboard row for Parks by Census Tract and ZIP Code Tabulation Area, United States, 2018 and 2022</span></a></td>
+  <td data-sort="20231129">V2<br><time class="muted small" datetime="2023-11-29">2023-11-29</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): personal care services and laundry by census tract and zcta, united states, 1990-2022 barbershops, salons, spas, laundromats, weight loss centers, etc. stores and services robert melendez philippa clarke grace noppert lindsay gypin william milton clary ii census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 1990–2022 10.3886/icpsr208906.v2 208906" data-topics="Stores and Services" data-geo="Census Tract|ZCTA" data-start="1990" data-end="2022">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208906.V2">National Neighborhood Data Archive (NaNDA): Personal Care Services and Laundry by Census Tract and ZCTA, United States, 1990-2022</a>
+  <td class="title-cell" data-sort="personal care services and laundry by census tract and zcta, united states, 1990-2022"><a href="https://doi.org/10.3886/ICPSR208906.V2">National Neighborhood Data Archive (NaNDA): Personal Care Services and Laundry by Census Tract and ZCTA, United States, 1990-2022</a>
     <p class="description">Barbershops, salons, spas, laundromats, weight loss centers, etc.</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208906.V2">10.3886/ICPSR208906.V2</a></p>
+    <p class="small"><a href="variables.html?dataset=208906">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Personal Care Services and Laundry by Census Tract and ZCTA, United States, 1990-2022</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Personal Care Services and Laundry by Census Tract and ZCTA, United States, 1990-2022</span></summary>
       <p id="cite-208906" class="citation">Melendez, Robert, Clarke, Philippa, Noppert, Grace, Gypin, Lindsay, and Clary, William Milton, II. National Neighborhood Data Archive (NaNDA): Personal Care Services and Laundry by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-08. https://doi.org/10.3886/ICPSR208906.V2</p>
@@ -699,16 +707,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, Philippa Clarke, Grace Noppert, Lindsay Gypin, William Milton Clary II</td>
-  <td>1990–2022</td>
+  <td data-sort="1990">1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Stores and Services</td>
-  <td class="num"><a href="index.html#study-208906">133<span class="visually-hidden"> downloads, see the usage dashboard row for Personal Care Services and Laundry by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
-  <td>V2.3<br><time class="muted small" datetime="2026-04-08">2026-04-08</time></td>
+  <td class="num" data-sort="133"><a href="index.html#study-208906">133<span class="visually-hidden"> downloads, see the usage dashboard row for Personal Care Services and Laundry by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
+  <td data-sort="20260408">V2.3<br><time class="muted small" datetime="2026-04-08">2026-04-08</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): polluting sites by census tract and zip code tabulation area, united states, 1987-2021 locations of toxic chemical release, processing, use, and manufacture as self-reported by industries subject to epa mandate pollution jessica m. finlay robert melendez longrong pan michael esposito anam mashaal khan mao li iris n. gomez-lopez philippa clarke grace noppert megan chenoweth lindsay gypin census tract 2020 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 1987–2021 10.3886/icpsr38597.v2 38597" data-topics="Pollution" data-geo="Census Tract|ZCTA" data-start="1987" data-end="2021">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38597.v2">National Neighborhood Data Archive (NaNDA): Polluting Sites by Census Tract and ZIP Code Tabulation Area, United States, 1987-2021</a>
+  <td class="title-cell" data-sort="polluting sites by census tract and zip code tabulation area, united states, 1987-2021"><a href="https://doi.org/10.3886/ICPSR38597.v2">National Neighborhood Data Archive (NaNDA): Polluting Sites by Census Tract and ZIP Code Tabulation Area, United States, 1987-2021</a>
     <p class="description">Locations of toxic chemical release, processing, use, and manufacture as self-reported by industries subject to EPA mandate</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38597.v2">10.3886/ICPSR38597.v2</a></p>
+    <p class="small"><a href="variables.html?dataset=38597">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Polluting Sites by Census Tract and ZIP Code Tabulation Area, United States, 1987-2021</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Polluting Sites by Census Tract and ZIP Code Tabulation Area, United States, 1987-2021</span></summary>
       <p id="cite-38597" class="citation">Finlay, Jessica M., Melendez, Robert, Pan, Longrong, Esposito, Michael, Khan, Anam Mashaal, Li, Mao, Gomez-Lopez, Iris N., Clarke, Philippa, Noppert, Grace, Chenoweth, Megan, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Polluting Sites by Census Tract and ZIP Code Tabulation Area, United States, 1987-2021. Inter-university Consortium for Political and Social Research [distributor], 2023-12-04. https://doi.org/10.3886/ICPSR38597.v2</p>
@@ -717,16 +726,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Jessica M. Finlay, Robert Melendez, Longrong Pan, Michael Esposito, Anam Mashaal Khan, Mao Li, Iris N. Gomez-Lopez, Philippa Clarke, Grace Noppert, Megan Chenoweth, Lindsay Gypin</td>
-  <td>1987–2021</td>
+  <td data-sort="1987">1987–2021</td>
   <td><ul class="plain"><li>Census Tract 2020</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Pollution</td>
-  <td class="num"><a href="index.html#study-38597">4,041<span class="visually-hidden"> downloads, see the usage dashboard row for Polluting Sites by Census Tract and ZIP Code Tabulation Area, United States, 1987-2021</span></a></td>
-  <td>V2<br><time class="muted small" datetime="2023-12-04">2023-12-04</time></td>
+  <td class="num" data-sort="4041"><a href="index.html#study-38597">4,041<span class="visually-hidden"> downloads, see the usage dashboard row for Polluting Sites by Census Tract and ZIP Code Tabulation Area, United States, 1987-2021</span></a></td>
+  <td data-sort="20231204">V2<br><time class="muted small" datetime="2023-12-04">2023-12-04</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): post offices and banks by census tract and zcta, united states, 1990-2022 post offices, banks, credit unions stores and services robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 1990–2022 10.3886/icpsr208366.v2 208366" data-topics="Stores and Services" data-geo="Census Tract|ZCTA" data-start="1990" data-end="2022">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208366.V2">National Neighborhood Data Archive (NaNDA): Post Offices and Banks by Census Tract and ZCTA, United States, 1990-2022</a>
+  <td class="title-cell" data-sort="post offices and banks by census tract and zcta, united states, 1990-2022"><a href="https://doi.org/10.3886/ICPSR208366.V2">National Neighborhood Data Archive (NaNDA): Post Offices and Banks by Census Tract and ZCTA, United States, 1990-2022</a>
     <p class="description">Post offices, banks, credit unions</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208366.V2">10.3886/ICPSR208366.V2</a></p>
+    <p class="small"><a href="variables.html?dataset=208366">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Post Offices and Banks by Census Tract and ZCTA, United States, 1990-2022</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Post Offices and Banks by Census Tract and ZCTA, United States, 1990-2022</span></summary>
       <p id="cite-208366" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Post Offices and Banks by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-02-11. https://doi.org/10.3886/ICPSR208366.V2</p>
@@ -735,16 +745,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
-  <td>1990–2022</td>
+  <td data-sort="1990">1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Stores and Services</td>
-  <td class="num"><a href="index.html#study-208366">113<span class="visually-hidden"> downloads, see the usage dashboard row for Post Offices and Banks by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
-  <td>V2.2<br><time class="muted small" datetime="2026-02-11">2026-02-11</time></td>
+  <td class="num" data-sort="113"><a href="index.html#study-208366">113<span class="visually-hidden"> downloads, see the usage dashboard row for Post Offices and Banks by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
+  <td data-sort="20260211">V2.2<br><time class="muted small" datetime="2026-02-11">2026-02-11</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): primary and secondary roads by census tract and zip code tabulation area, united states, 2010 and 2020 primary roads (highways) and secondary roads (two or more lanes, part of state/county road system, intersect directly with other roads) transportation and walkability longrong pan robert melendez philippa clarke grace noppert lindsay gypin census tract 2010 zcta 48 states and dc alaska hawaii puerto rico 50 states and dc, puerto rico alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming 2010–2020 10.3886/icpsr38585.v2 38585" data-topics="Transportation and Walkability" data-geo="Census Tract|ZCTA" data-start="2010" data-end="2020">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38585.v2">National Neighborhood Data Archive (NaNDA): Primary and Secondary Roads by Census Tract and ZIP Code Tabulation Area, United States, 2010 and 2020</a>
+  <td class="title-cell" data-sort="primary and secondary roads by census tract and zip code tabulation area, united states, 2010 and 2020"><a href="https://doi.org/10.3886/ICPSR38585.v2">National Neighborhood Data Archive (NaNDA): Primary and Secondary Roads by Census Tract and ZIP Code Tabulation Area, United States, 2010 and 2020</a>
     <p class="description">Primary Roads (highways) and Secondary Roads (two or more lanes, part of state/county road system, intersect directly with other roads)</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38585.v2">10.3886/ICPSR38585.v2</a></p>
+    <p class="small"><a href="variables.html?dataset=38585">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Primary and Secondary Roads by Census Tract and ZIP Code Tabulation Area, United States, 2010 and 2020</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Primary and Secondary Roads by Census Tract and ZIP Code Tabulation Area, United States, 2010 and 2020</span></summary>
       <p id="cite-38585" class="citation">Pan, Longrong, Melendez, Robert, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Primary and Secondary Roads by Census Tract and ZIP Code Tabulation Area, United States, 2010 and 2020. Inter-university Consortium for Political and Social Research [distributor], 2024-05-20. https://doi.org/10.3886/ICPSR38585.v2</p>
@@ -753,16 +764,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Longrong Pan, Robert Melendez, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
-  <td>2010–2020</td>
+  <td data-sort="2010">2010–2020</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>ZCTA</li></ul></td>
   <td>50 states and DC, Puerto Rico</td>
   <td>Transportation and Walkability</td>
-  <td class="num"><a href="index.html#study-38585">1,436<span class="visually-hidden"> downloads, see the usage dashboard row for Primary and Secondary Roads by Census Tract and ZIP Code Tabulation Area, United States, 2010 and 2020</span></a></td>
-  <td>V2<br><time class="muted small" datetime="2024-05-20">2024-05-20</time></td>
+  <td class="num" data-sort="1436"><a href="index.html#study-38585">1,436<span class="visually-hidden"> downloads, see the usage dashboard row for Primary and Secondary Roads by Census Tract and ZIP Code Tabulation Area, United States, 2010 and 2020</span></a></td>
+  <td data-sort="20240520">V2<br><time class="muted small" datetime="2024-05-20">2024-05-20</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): prism climate of census tracts, united states, 1981-2024 daily tract-level temperature and precipitation data from 1981–2024, along with annual percentiles and extreme weather indicators to support research on environmental trends and health impacts. weather and climate carina gronlund philippa clarke lindsay gypin census tract 2010 census tract 2020 48 states and dc 48 states and dc alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming 1981–2024 10.3886/e230941v2 230941" data-topics="Weather and Climate" data-geo="Census Tract" data-start="1981" data-end="2024">
-  <td class="title-cell"><a href="https://doi.org/10.3886/E230941V2">National Neighborhood Data Archive (NaNDA): PRISM Climate of Census Tracts, United States, 1981-2024</a>
+  <td class="title-cell" data-sort="prism climate of census tracts, united states, 1981-2024"><a href="https://doi.org/10.3886/E230941V2">National Neighborhood Data Archive (NaNDA): PRISM Climate of Census Tracts, United States, 1981-2024</a>
     <p class="description">Daily tract-level temperature and precipitation data from 1981–2024, along with annual percentiles and extreme weather indicators to support research on environmental trends and health impacts.</p><p class="small">DOI: <a href="https://doi.org/10.3886/E230941V2">10.3886/E230941V2</a></p>
+    <p class="small"><a href="variables.html?dataset=230941">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): PRISM Climate of Census Tracts, United States, 1981-2024</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): PRISM Climate of Census Tracts, United States, 1981-2024</span></summary>
       <p id="cite-230941" class="citation">Gronlund, Carina, Clarke, Philippa, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): PRISM Climate of Census Tracts, United States, 1981-2024. Inter-university Consortium for Political and Social Research [distributor], 2025-08-04. https://doi.org/10.3886/E230941V2</p>
@@ -771,16 +783,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Carina Gronlund, Philippa Clarke, Lindsay Gypin</td>
-  <td>1981–2024</td>
+  <td data-sort="1981">1981–2024</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li></ul></td>
   <td>48 states and DC</td>
   <td>Weather and Climate</td>
-  <td class="num"><a href="index.html#study-230941">222<span class="visually-hidden"> downloads, see the usage dashboard row for PRISM Climate of Census Tracts, United States, 1981-2024</span></a></td>
-  <td>V2.5<br><time class="muted small" datetime="2025-08-04">2025-08-04</time></td>
+  <td class="num" data-sort="222"><a href="index.html#study-230941">222<span class="visually-hidden"> downloads, see the usage dashboard row for PRISM Climate of Census Tracts, United States, 1981-2024</span></a></td>
+  <td data-sort="20250804">V2.5<br><time class="muted small" datetime="2025-08-04">2025-08-04</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): public transit accessibility by census tract, transit system, and city, united states, 2015-2026 public transit accessibility for older adults and people with disabilities: accommodation, adjacency, affordability, availability, and rankings transportation and walkability erica twardzik christina kiser vincent ader jennifer choi lindsay gypin census tract 2020 census tract 2022 city transit system alaska hawaii arizona california colorado connecticut delaware district of columbia florida georgia illinois indiana iowa kansas kentucky louisiana maryland massachusetts michigan minnesota missouri nebraska nevada new jersey new mexico new york north carolina ohio oregon pennsylvania rhode island south carolina tennessee texas utah virginia washington wisconsin 37 states and dc  2015–2026 10.3886/icpsr322836.v1 322836" data-topics="Transportation and Walkability" data-geo="Census Tract|City|Transit System" data-start="2015" data-end="2026">
-  <td class="title-cell"><a href="https://doi.org/10.3886/icpsr322836.v1">National Neighborhood Data Archive (NaNDA): Public Transit Accessibility by Census Tract, Transit System, and City, United States, 2015-2026</a>
+  <td class="title-cell" data-sort="public transit accessibility by census tract, transit system, and city, united states, 2015-2026"><a href="https://doi.org/10.3886/icpsr322836.v1">National Neighborhood Data Archive (NaNDA): Public Transit Accessibility by Census Tract, Transit System, and City, United States, 2015-2026</a>
     <p class="description">Public transit accessibility for older adults and people with disabilities: accommodation, adjacency, affordability, availability, and rankings</p><p class="small">DOI: <a href="https://doi.org/10.3886/icpsr322836.v1">10.3886/icpsr322836.v1</a></p>
+    <p class="small"><a href="variables.html?dataset=322836">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Public Transit Accessibility by Census Tract, Transit System, and City, United States, 2015-2026</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Public Transit Accessibility by Census Tract, Transit System, and City, United States, 2015-2026</span></summary>
       <p id="cite-322836" class="citation">Twardzik, Erica, Kiser, Christina, Ader, Vincent, Choi, Jennifer, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Public Transit Accessibility by Census Tract, Transit System, and City, United States, 2015-2026. Inter-university Consortium for Political and Social Research [distributor], 2026-12-02. https://doi.org/10.3886/icpsr322836.v1</p>
@@ -789,16 +802,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Erica Twardzik, Christina Kiser, Vincent Ader, Jennifer Choi, Lindsay Gypin</td>
-  <td>2015–2026</td>
+  <td data-sort="2015">2015–2026</td>
   <td><ul class="plain"><li>Census Tract 2020</li><li>Census Tract 2022</li><li>City</li><li>Transit System</li></ul></td>
   <td>37 states and DC</td>
   <td>Transportation and Walkability</td>
-  <td class="num"><span class="muted">Not available</span></td>
-  <td>V1<br><time class="muted small" datetime="2026-12-02">2026-12-02</time></td>
+  <td class="num" data-sort=""><span class="muted">Not available</span></td>
+  <td data-sort="20261202">V1<br><time class="muted small" datetime="2026-12-02">2026-12-02</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): public transit stops by census tract and zip code tabulation area, united states, 2016-2018 and 2024 count of public transit stops from participating agencies transportation and walkability longrong pan robert melendez philippa clarke grace noppert iris n. gomez-lopez megan chenoweth anam mashaal khan mao li lindsay gypin census tract census tract 2020 zcta 2019 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 2016–2024 10.3886/icpsr38605.v2 38605" data-topics="Transportation and Walkability" data-geo="Census Tract|ZCTA" data-start="2016" data-end="2024">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38605.v2">National Neighborhood Data Archive (NaNDA): Public Transit Stops by Census Tract and ZIP Code Tabulation Area, United States, 2016-2018 and 2024</a>
+  <td class="title-cell" data-sort="public transit stops by census tract and zip code tabulation area, united states, 2016-2018 and 2024"><a href="https://doi.org/10.3886/ICPSR38605.v2">National Neighborhood Data Archive (NaNDA): Public Transit Stops by Census Tract and ZIP Code Tabulation Area, United States, 2016-2018 and 2024</a>
     <p class="description">Count of public transit stops from participating agencies</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38605.v2">10.3886/ICPSR38605.v2</a></p>
+    <p class="small"><a href="variables.html?dataset=38605">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Public Transit Stops by Census Tract and ZIP Code Tabulation Area, United States, 2016-2018 and 2024</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Public Transit Stops by Census Tract and ZIP Code Tabulation Area, United States, 2016-2018 and 2024</span></summary>
       <p id="cite-38605" class="citation">Pan, Longrong, Melendez, Robert, Clarke, Philippa, Noppert, Grace, Gomez-Lopez, Iris N., Chenoweth, Megan, Khan, Anam Mashaal, Li, Mao, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Public Transit Stops by Census Tract and ZIP Code Tabulation Area, United States, 2016-2018 and 2024. Inter-university Consortium for Political and Social Research [distributor], 2024-12-11. https://doi.org/10.3886/ICPSR38605.v2</p>
@@ -807,16 +821,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Longrong Pan, Robert Melendez, Philippa Clarke, Grace Noppert, Iris N. Gomez-Lopez, Megan Chenoweth, Anam Mashaal Khan, Mao Li, Lindsay Gypin</td>
-  <td>2016–2024</td>
+  <td data-sort="2016">2016–2024</td>
   <td><ul class="plain"><li>Census Tract</li><li>Census Tract 2020</li><li>ZCTA 2019</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Transportation and Walkability</td>
-  <td class="num"><a href="index.html#study-38605">3,081<span class="visually-hidden"> downloads, see the usage dashboard row for Public Transit Stops by Census Tract and ZIP Code Tabulation Area, United States, 2016-2018 and 2024</span></a></td>
-  <td>V2<br><time class="muted small" datetime="2024-12-11">2024-12-11</time></td>
+  <td class="num" data-sort="3081"><a href="index.html#study-38605">3,081<span class="visually-hidden"> downloads, see the usage dashboard row for Public Transit Stops by Census Tract and ZIP Code Tabulation Area, United States, 2016-2018 and 2024</span></a></td>
+  <td data-sort="20241211">V2<br><time class="muted small" datetime="2024-12-11">2024-12-11</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): recreational establishments by census tract and zcta, united states, 1990-2022 recreational and physical fitness centers, membership sports and recreation clubs, public golf courses, driving ranges, public skating rinks, swimming pools, tennis courts, physical venues, specialized recreational establishments (with instruction). parks and recreation robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 1990–2022 10.3886/icpsr209164.v3 209164" data-topics="Parks and Recreation" data-geo="Census Tract|ZCTA" data-start="1990" data-end="2022">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR209164.V3">National Neighborhood Data Archive (NaNDA): Recreational Establishments by Census Tract and ZCTA, United States, 1990-2022</a>
+  <td class="title-cell" data-sort="recreational establishments by census tract and zcta, united states, 1990-2022"><a href="https://doi.org/10.3886/ICPSR209164.V3">National Neighborhood Data Archive (NaNDA): Recreational Establishments by Census Tract and ZCTA, United States, 1990-2022</a>
     <p class="description">Recreational and Physical Fitness Centers, Membership Sports and Recreation Clubs, Public Golf Courses, Driving Ranges, Public Skating Rinks, Swimming Pools, Tennis Courts, Physical Venues, Specialized Recreational Establishments (with instruction).</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR209164.V3">10.3886/ICPSR209164.V3</a></p>
+    <p class="small"><a href="variables.html?dataset=209164">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Recreational Establishments by Census Tract and ZCTA, United States, 1990-2022</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Recreational Establishments by Census Tract and ZCTA, United States, 1990-2022</span></summary>
       <p id="cite-209164" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Recreational Establishments by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-09. https://doi.org/10.3886/ICPSR209164.V3</p>
@@ -825,16 +840,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
-  <td>1990–2022</td>
+  <td data-sort="1990">1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Parks and Recreation</td>
-  <td class="num"><a href="index.html#study-209164">206<span class="visually-hidden"> downloads, see the usage dashboard row for Recreational Establishments by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
-  <td>V3.0<br><time class="muted small" datetime="2026-04-09">2026-04-09</time></td>
+  <td class="num" data-sort="206"><a href="index.html#study-209164">206<span class="visually-hidden"> downloads, see the usage dashboard row for Recreational Establishments by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
+  <td data-sort="20260409">V3.0<br><time class="muted small" datetime="2026-04-09">2026-04-09</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): retail establishments by census tract and zcta, united states, 1990-2022 furniture stores, clothing stores, hobby stores, newsstands, secondhand stores, health supplement stores, etc stores and services robert melendez philippa clarke grace noppert lindsay gypin william milton clary ii census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 1990–2022 10.3886/icpsr208682.v2 208682" data-topics="Stores and Services" data-geo="Census Tract|ZCTA" data-start="1990" data-end="2022">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208682.V2">National Neighborhood Data Archive (NaNDA): Retail Establishments by Census Tract and ZCTA, United States, 1990-2022</a>
+  <td class="title-cell" data-sort="retail establishments by census tract and zcta, united states, 1990-2022"><a href="https://doi.org/10.3886/ICPSR208682.V2">National Neighborhood Data Archive (NaNDA): Retail Establishments by Census Tract and ZCTA, United States, 1990-2022</a>
     <p class="description">Furniture stores, clothing stores, hobby stores, newsstands, secondhand stores, health supplement stores, etc</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208682.V2">10.3886/ICPSR208682.V2</a></p>
+    <p class="small"><a href="variables.html?dataset=208682">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Retail Establishments by Census Tract and ZCTA, United States, 1990-2022</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Retail Establishments by Census Tract and ZCTA, United States, 1990-2022</span></summary>
       <p id="cite-208682" class="citation">Melendez, Robert, Clarke, Philippa, Noppert, Grace, Gypin, Lindsay, and Clary, William Milton, II. National Neighborhood Data Archive (NaNDA): Retail Establishments by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-09. https://doi.org/10.3886/ICPSR208682.V2</p>
@@ -843,16 +859,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, Philippa Clarke, Grace Noppert, Lindsay Gypin, William Milton Clary II</td>
-  <td>1990–2022</td>
+  <td data-sort="1990">1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Stores and Services</td>
-  <td class="num"><a href="index.html#study-208682">190<span class="visually-hidden"> downloads, see the usage dashboard row for Retail Establishments by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
-  <td>V2.0<br><time class="muted small" datetime="2026-04-09">2026-04-09</time></td>
+  <td class="num" data-sort="190"><a href="index.html#study-208682">190<span class="visually-hidden"> downloads, see the usage dashboard row for Retail Establishments by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
+  <td data-sort="20260409">V2.0<br><time class="muted small" datetime="2026-04-09">2026-04-09</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): school district characteristics and school counts by census tract, zip code tabulation area, and school district, 2000-2018 public, charter, magnet, and private schools education and job training min hee kim mao li dominique sylvers michael esposito iris n. gomez-lopez philippa clarke megan chenoweth census tract 2010 school district zcta 2019 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 2000–2018 10.3886/icpsr38569.v1 38569" data-topics="Education and Job Training" data-geo="Census Tract|School District|ZCTA" data-start="2000" data-end="2018">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38569.v1">National Neighborhood Data Archive (NaNDA): School District Characteristics and School Counts by Census Tract, ZIP Code Tabulation Area, and School District, 2000-2018</a>
+  <td class="title-cell" data-sort="school district characteristics and school counts by census tract, zip code tabulation area, and school district, 2000-2018"><a href="https://doi.org/10.3886/ICPSR38569.v1">National Neighborhood Data Archive (NaNDA): School District Characteristics and School Counts by Census Tract, ZIP Code Tabulation Area, and School District, 2000-2018</a>
     <p class="description">Public, charter, magnet, and private schools</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38569.v1">10.3886/ICPSR38569.v1</a></p>
+    <p class="small"><a href="variables.html?dataset=38569">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): School District Characteristics and School Counts by Census Tract, ZIP Code Tabulation Area, and School District, 2000-2018</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): School District Characteristics and School Counts by Census Tract, ZIP Code Tabulation Area, and School District, 2000-2018</span></summary>
       <p id="cite-38569" class="citation">Kim, Min Hee, Li, Mao, Sylvers, Dominique, Esposito, Michael, Gomez-Lopez, Iris N., Clarke, Philippa, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): School District Characteristics and School Counts by Census Tract, ZIP Code Tabulation Area, and School District, 2000-2018. Inter-university Consortium for Political and Social Research [distributor], 2022-10-10. https://doi.org/10.3886/ICPSR38569.v1</p>
@@ -861,16 +878,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Min Hee Kim, Mao Li, Dominique Sylvers, Michael Esposito, Iris N. Gomez-Lopez, Philippa Clarke, Megan Chenoweth</td>
-  <td>2000–2018</td>
+  <td data-sort="2000">2000–2018</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>School District</li><li>ZCTA 2019</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Education and Job Training</td>
-  <td class="num"><a href="index.html#study-38569">2,555<span class="visually-hidden"> downloads, see the usage dashboard row for School District Characteristics and School Counts by Census Tract, ZIP Code Tabulation Area, and School District, 2000-2018</span></a></td>
-  <td>V1<br><time class="muted small" datetime="2022-10-10">2022-10-10</time></td>
+  <td class="num" data-sort="2555"><a href="index.html#study-38569">2,555<span class="visually-hidden"> downloads, see the usage dashboard row for School District Characteristics and School Counts by Census Tract, ZIP Code Tabulation Area, and School District, 2000-2018</span></a></td>
+  <td data-sort="20221010">V1<br><time class="muted small" datetime="2022-10-10">2022-10-10</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): social services by census tract and zcta, united states, 1990-2022 adoptions centers, senior centers, crisis centers, food banks, shelters, childcare, etc. social services robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 1990–2022 10.3886/icpsr208207.v5 208207" data-topics="Social Services" data-geo="Census Tract|ZCTA" data-start="1990" data-end="2022">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR208207.V5">National Neighborhood Data Archive (NaNDA): Social Services by Census Tract and ZCTA, United States, 1990-2022</a>
+  <td class="title-cell" data-sort="social services by census tract and zcta, united states, 1990-2022"><a href="https://doi.org/10.3886/ICPSR208207.V5">National Neighborhood Data Archive (NaNDA): Social Services by Census Tract and ZCTA, United States, 1990-2022</a>
     <p class="description">Adoptions centers, senior centers, crisis centers, food banks, shelters, childcare, etc.</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR208207.V5">10.3886/ICPSR208207.V5</a></p>
+    <p class="small"><a href="variables.html?dataset=208207">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Social Services by Census Tract and ZCTA, United States, 1990-2022</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Social Services by Census Tract and ZCTA, United States, 1990-2022</span></summary>
       <p id="cite-208207" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Social Services by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-04-08. https://doi.org/10.3886/ICPSR208207.V5</p>
@@ -879,16 +897,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
-  <td>1990–2022</td>
+  <td data-sort="1990">1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Social Services</td>
-  <td class="num"><a href="index.html#study-208207">426<span class="visually-hidden"> downloads, see the usage dashboard row for Social Services by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
-  <td>V5.1<br><time class="muted small" datetime="2026-04-08">2026-04-08</time></td>
+  <td class="num" data-sort="426"><a href="index.html#study-208207">426<span class="visually-hidden"> downloads, see the usage dashboard row for Social Services by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
+  <td data-sort="20260408">V5.1<br><time class="muted small" datetime="2026-04-08">2026-04-08</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): socioeconomic status and demographic characteristics of census tracts and zip code tabulation areas, united states, 1990-2022 population density; population distribution by race, ethnicity, age, and income; income inequality by race and ethnicity; proportion of population living below the poverty level, receiving public assistance, and female-headed or single parent families with kids neighborhood socioeconomic disadvantage; neighborhood socioeconomic affluence; neighborhood index of hispanic, foreign born, and limited english population and demographics income and poverty jobs and workers education and job training housing and mortgages philippa clarke robert melendez grace noppert megan chenoweth lindsay gypin census tract 2010 census tract 2020 zcta 2020 48 states and dc alaska hawaii puerto rico 50 states and dc, puerto rico alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming 1990–2022 10.3886/icpsr38528.v6 38528" data-topics="Population and Demographics|Income and Poverty|Jobs and Workers|Education and Job Training|Housing and Mortgages" data-geo="Census Tract|ZCTA" data-start="1990" data-end="2022">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38528.v6">National Neighborhood Data Archive (NaNDA): Socioeconomic Status and Demographic Characteristics of Census Tracts and ZIP Code Tabulation Areas, United States, 1990-2022</a>
+  <td class="title-cell" data-sort="socioeconomic status and demographic characteristics of census tracts and zip code tabulation areas, united states, 1990-2022"><a href="https://doi.org/10.3886/ICPSR38528.v6">National Neighborhood Data Archive (NaNDA): Socioeconomic Status and Demographic Characteristics of Census Tracts and ZIP Code Tabulation Areas, United States, 1990-2022</a>
     <p class="description">Population density; population distribution by race, ethnicity, age, and income; income inequality by race and ethnicity; proportion of population living below the poverty level, receiving public assistance, and female-headed or single parent families with kids neighborhood socioeconomic disadvantage; neighborhood socioeconomic affluence; neighborhood index of Hispanic, foreign born, and limited English</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38528.v6">10.3886/ICPSR38528.v6</a></p>
+    <p class="small"><a href="variables.html?dataset=38528">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Socioeconomic Status and Demographic Characteristics of Census Tracts and ZIP Code Tabulation Areas, United States, 1990-2022</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Socioeconomic Status and Demographic Characteristics of Census Tracts and ZIP Code Tabulation Areas, United States, 1990-2022</span></summary>
       <p id="cite-38528" class="citation">Clarke, Philippa, Melendez, Robert, Noppert, Grace, Chenoweth, Megan, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Socioeconomic Status and Demographic Characteristics of Census Tracts and ZIP Code Tabulation Areas, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2025-10-27. https://doi.org/10.3886/ICPSR38528.v6</p>
@@ -897,16 +916,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Philippa Clarke, Robert Melendez, Grace Noppert, Megan Chenoweth, Lindsay Gypin</td>
-  <td>1990–2022</td>
+  <td data-sort="1990">1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico</td>
   <td>Population and Demographics, Income and Poverty, Jobs and Workers, Education and Job Training, Housing and Mortgages</td>
-  <td class="num"><a href="index.html#study-38528">23,349<span class="visually-hidden"> downloads, see the usage dashboard row for Socioeconomic Status and Demographic Characteristics of Census Tracts and ZIP Code Tabulation Areas, United States, 1990-2022</span></a></td>
-  <td>V6<br><time class="muted small" datetime="2025-10-27">2025-10-27</time></td>
+  <td class="num" data-sort="23349"><a href="index.html#study-38528">23,349<span class="visually-hidden"> downloads, see the usage dashboard row for Socioeconomic Status and Demographic Characteristics of Census Tracts and ZIP Code Tabulation Areas, United States, 1990-2022</span></a></td>
+  <td data-sort="20251027">V6<br><time class="muted small" datetime="2025-10-27">2025-10-27</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): standardized area deprivation index (adi) by census block group, united states, 2015, 2020 and 2022 standardized area deprivation index (adi), a measure of area-level socioeconomic disadvantage, for 2015, 2020, and 2022 income and poverty kimberly rollings robert melendez philippa clarke clemens noelke robert w. ressler lindsay gypin block group 2010 block group 2020 48 states and dc alaska hawaii puerto rico 50 states and dc, puerto rico alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming 2015–2022 10.3886/e210581v1 210581" data-topics="Income and Poverty" data-geo="Block Group" data-start="2015" data-end="2022">
-  <td class="title-cell"><a href="https://doi.org/10.3886/E210581V1">National Neighborhood Data Archive (NaNDA): Standardized Area Deprivation Index (ADI) by Census Block Group, United States, 2015, 2020 and 2022</a>
+  <td class="title-cell" data-sort="standardized area deprivation index (adi) by census block group, united states, 2015, 2020 and 2022"><a href="https://doi.org/10.3886/E210581V1">National Neighborhood Data Archive (NaNDA): Standardized Area Deprivation Index (ADI) by Census Block Group, United States, 2015, 2020 and 2022</a>
     <p class="description">Standardized Area Deprivation Index (ADI), a measure of area-level socioeconomic disadvantage, for 2015, 2020, and 2022</p><p class="small">DOI: <a href="https://doi.org/10.3886/E210581V1">10.3886/E210581V1</a></p>
+    <p class="small"><a href="variables.html?dataset=210581">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Standardized Area Deprivation Index (ADI) by Census Block Group, United States, 2015, 2020 and 2022</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Standardized Area Deprivation Index (ADI) by Census Block Group, United States, 2015, 2020 and 2022</span></summary>
       <p id="cite-210581" class="citation">Rollings, Kimberly, Melendez, Robert, Clarke, Philippa, Noelke, Clemens, Ressler, Robert W., and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Standardized Area Deprivation Index (ADI) by Census Block Group, United States, 2015, 2020 and 2022. Inter-university Consortium for Political and Social Research [distributor], 2024-11-08. https://doi.org/10.3886/E210581V1</p>
@@ -915,16 +935,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Kimberly Rollings, Robert Melendez, Philippa Clarke, Clemens Noelke, Robert W. Ressler, Lindsay Gypin</td>
-  <td>2015–2022</td>
+  <td data-sort="2015">2015–2022</td>
   <td><ul class="plain"><li>Block Group 2010</li><li>Block Group 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico</td>
   <td>Income and Poverty</td>
-  <td class="num"><a href="index.html#study-210581">169<span class="visually-hidden"> downloads, see the usage dashboard row for Standardized Area Deprivation Index (ADI) by Census Block Group, United States, 2015, 2020 and 2022</span></a></td>
-  <td>V1.9<br><time class="muted small" datetime="2024-11-08">2024-11-08</time></td>
+  <td class="num" data-sort="169"><a href="index.html#study-210581">169<span class="visually-hidden"> downloads, see the usage dashboard row for Standardized Area Deprivation Index (ADI) by Census Block Group, United States, 2015, 2020 and 2022</span></a></td>
+  <td data-sort="20241108">V1.9<br><time class="muted small" datetime="2024-11-08">2024-11-08</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): street connectivity by census tract and zip code tabulation area, united states, 2010 and 2020 intersection density, block length, etc. transportation and walkability jennifer ailshire robert melendez megan chenoweth lindsay gypin census tract 2010 census tract 2020 zcta 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 2010–2020 10.3886/icpsr38580.v3 38580" data-topics="Transportation and Walkability" data-geo="Census Tract|ZCTA" data-start="2010" data-end="2020">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38580.v3">National Neighborhood Data Archive (NaNDA): Street Connectivity by Census Tract and ZIP Code Tabulation Area, United States, 2010 and 2020</a>
+  <td class="title-cell" data-sort="street connectivity by census tract and zip code tabulation area, united states, 2010 and 2020"><a href="https://doi.org/10.3886/ICPSR38580.v3">National Neighborhood Data Archive (NaNDA): Street Connectivity by Census Tract and ZIP Code Tabulation Area, United States, 2010 and 2020</a>
     <p class="description">Intersection density, block length, etc.</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38580.v3">10.3886/ICPSR38580.v3</a></p>
+    <p class="small"><a href="variables.html?dataset=38580">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Street Connectivity by Census Tract and ZIP Code Tabulation Area, United States, 2010 and 2020</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Street Connectivity by Census Tract and ZIP Code Tabulation Area, United States, 2010 and 2020</span></summary>
       <p id="cite-38580" class="citation">Ailshire, Jennifer, Melendez, Robert, Chenoweth, Megan, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Street Connectivity by Census Tract and ZIP Code Tabulation Area, United States, 2010 and 2020. Inter-university Consortium for Political and Social Research [distributor], 2025-11-19. https://doi.org/10.3886/ICPSR38580.v3</p>
@@ -933,16 +954,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Jennifer Ailshire, Robert Melendez, Megan Chenoweth, Lindsay Gypin</td>
-  <td>2010–2020</td>
+  <td data-sort="2010">2010–2020</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>ZCTA</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Transportation and Walkability</td>
-  <td class="num"><a href="index.html#study-38580">4,171<span class="visually-hidden"> downloads, see the usage dashboard row for Street Connectivity by Census Tract and ZIP Code Tabulation Area, United States, 2010 and 2020</span></a></td>
-  <td>V3<br><time class="muted small" datetime="2025-11-19">2025-11-19</time></td>
+  <td class="num" data-sort="4171"><a href="index.html#study-38580">4,171<span class="visually-hidden"> downloads, see the usage dashboard row for Street Connectivity by Census Tract and ZIP Code Tabulation Area, United States, 2010 and 2020</span></a></td>
+  <td data-sort="20251119">V3<br><time class="muted small" datetime="2025-11-19">2025-11-19</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): traffic volume by census tract and zip code tabulation area, united states, 1963-2019 average annual daily traffic, average daily traffic, etc transportation and walkability jessica m. finlay robert melendez michael esposito anam mashaal khan mao li iris n. gomez-lopez philippa clarke megan chenoweth census tract 2010 zcta 2019 48 states and dc alaska hawaii 50 states and dc alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming 1963–2019 10.3886/icpsr38584.v2 38584" data-topics="Transportation and Walkability" data-geo="Census Tract|ZCTA" data-start="1963" data-end="2019">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38584.v2">National Neighborhood Data Archive (NaNDA): Traffic Volume by Census Tract and ZIP Code Tabulation Area, United States, 1963-2019</a>
+  <td class="title-cell" data-sort="traffic volume by census tract and zip code tabulation area, united states, 1963-2019"><a href="https://doi.org/10.3886/ICPSR38584.v2">National Neighborhood Data Archive (NaNDA): Traffic Volume by Census Tract and ZIP Code Tabulation Area, United States, 1963-2019</a>
     <p class="description">Average annual daily traffic, average daily traffic, etc</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38584.v2">10.3886/ICPSR38584.v2</a></p>
+    <p class="small"><a href="variables.html?dataset=38584">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Traffic Volume by Census Tract and ZIP Code Tabulation Area, United States, 1963-2019</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Traffic Volume by Census Tract and ZIP Code Tabulation Area, United States, 1963-2019</span></summary>
       <p id="cite-38584" class="citation">Finlay, Jessica M., Melendez, Robert, Esposito, Michael, Khan, Anam Mashaal, Li, Mao, Gomez-Lopez, Iris N., Clarke, Philippa, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): Traffic Volume by Census Tract and ZIP Code Tabulation Area, United States, 1963-2019. Inter-university Consortium for Political and Social Research [distributor], 2022-11-10. https://doi.org/10.3886/ICPSR38584.v2</p>
@@ -951,16 +973,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Jessica M. Finlay, Robert Melendez, Michael Esposito, Anam Mashaal Khan, Mao Li, Iris N. Gomez-Lopez, Philippa Clarke, Megan Chenoweth</td>
-  <td>1963–2019</td>
+  <td data-sort="1963">1963–2019</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>ZCTA 2019</li></ul></td>
   <td>50 states and DC</td>
   <td>Transportation and Walkability</td>
-  <td class="num"><a href="index.html#study-38584">1,981<span class="visually-hidden"> downloads, see the usage dashboard row for Traffic Volume by Census Tract and ZIP Code Tabulation Area, United States, 1963-2019</span></a></td>
-  <td>V2<br><time class="muted small" datetime="2022-11-10">2022-11-10</time></td>
+  <td class="num" data-sort="1981"><a href="index.html#study-38584">1,981<span class="visually-hidden"> downloads, see the usage dashboard row for Traffic Volume by Census Tract and ZIP Code Tabulation Area, United States, 1963-2019</span></a></td>
+  <td data-sort="20221110">V2<br><time class="muted small" datetime="2022-11-10">2022-11-10</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): training and vocation schools by census tract and zcta, united states, 1990-2022 this dataset contains annual measures of training and vocational schools, including counts, per capita densities, area densities, and employment figures for twelve categories of training and vocational establishments: business and secretarial schools, data processing schools, general educational services, beauty schools and barber colleges, vocational schools, dance schools, instruction schools and camps, arts and crafts schools, music and drama schools, vehicle driving schools, reading and speaking schools, and personal development schools education and job training robert melendez william milton clary ii philippa clarke grace noppert lindsay gypin census tract 2010 census tract 2020 census tract 2022 zcta 2010 zcta 2020 48 states and dc alaska hawaii puerto rico other us territories 50 states and dc, puerto rico, other us territories alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming us virgin islands guam american samoa northern mariana islands 1990–2022 10.3886/icpsr302343.v1 302343" data-topics="Education and Job Training" data-geo="Census Tract|ZCTA" data-start="1990" data-end="2022">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR302343.v1">National Neighborhood Data Archive (NaNDA): Training and Vocation Schools by Census Tract and ZCTA, United States, 1990-2022</a>
+  <td class="title-cell" data-sort="training and vocation schools by census tract and zcta, united states, 1990-2022"><a href="https://doi.org/10.3886/ICPSR302343.v1">National Neighborhood Data Archive (NaNDA): Training and Vocation Schools by Census Tract and ZCTA, United States, 1990-2022</a>
     <p class="description">This dataset contains annual measures of training and vocational schools, including counts, per capita densities, area densities, and employment figures for twelve categories of training and vocational establishments: business and secretarial schools, data processing schools, general educational services, beauty schools and barber colleges, vocational schools, dance schools, instruction schools and camps, arts and crafts schools, music and drama schools, vehicle driving schools, reading and speaking schools, and personal development schools</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR302343.v1">10.3886/ICPSR302343.v1</a></p>
+    <p class="small"><a href="variables.html?dataset=302343">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Training and Vocation Schools by Census Tract and ZCTA, United States, 1990-2022</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Training and Vocation Schools by Census Tract and ZCTA, United States, 1990-2022</span></summary>
       <p id="cite-302343" class="citation">Melendez, Robert, Clary, William Milton, II, Clarke, Philippa, Noppert, Grace, and Gypin, Lindsay. National Neighborhood Data Archive (NaNDA): Training and Vocation Schools by Census Tract and ZCTA, United States, 1990-2022. Inter-university Consortium for Political and Social Research [distributor], 2026-03-30. https://doi.org/10.3886/ICPSR302343.v1</p>
@@ -969,16 +992,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Robert Melendez, William Milton Clary II, Philippa Clarke, Grace Noppert, Lindsay Gypin</td>
-  <td>1990–2022</td>
+  <td data-sort="1990">1990–2022</td>
   <td><ul class="plain"><li>Census Tract 2010</li><li>Census Tract 2020</li><li>Census Tract 2022</li><li>ZCTA 2010</li><li>ZCTA 2020</li></ul></td>
   <td>50 states and DC, Puerto Rico, other US territories</td>
   <td>Education and Job Training</td>
-  <td class="num"><a href="index.html#study-302343">21<span class="visually-hidden"> downloads, see the usage dashboard row for Training and Vocation Schools by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
-  <td>V1.3<br><time class="muted small" datetime="2026-03-30">2026-03-30</time></td>
+  <td class="num" data-sort="21"><a href="index.html#study-302343">21<span class="visually-hidden"> downloads, see the usage dashboard row for Training and Vocation Schools by Census Tract and ZCTA, United States, 1990-2022</span></a></td>
+  <td data-sort="20260330">V1.3<br><time class="muted small" datetime="2026-03-30">2026-03-30</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): urbanicity by census tract, united states, 2010 census categorizations of urbanization by population; usda categorizations of rural/urban commuting patterns land cover and urbanicity stephanie miller robert melendez megan chenoweth census tract 2010 48 states and dc alaska hawaii puerto rico 50 states and dc, puerto rico alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming 2010 10.3886/icpsr38606.v1 38606" data-topics="Land Cover and Urbanicity" data-geo="Census Tract" data-start="2010" data-end="2010">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38606.v1">National Neighborhood Data Archive (NaNDA): Urbanicity by Census Tract, United States, 2010</a>
+  <td class="title-cell" data-sort="urbanicity by census tract, united states, 2010"><a href="https://doi.org/10.3886/ICPSR38606.v1">National Neighborhood Data Archive (NaNDA): Urbanicity by Census Tract, United States, 2010</a>
     <p class="description">Census categorizations of urbanization by population; USDA categorizations of rural/urban commuting patterns</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38606.v1">10.3886/ICPSR38606.v1</a></p>
+    <p class="small"><a href="variables.html?dataset=38606">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Urbanicity by Census Tract, United States, 2010</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Urbanicity by Census Tract, United States, 2010</span></summary>
       <p id="cite-38606" class="citation">Miller, Stephanie, Melendez, Robert, and Chenoweth, Megan. National Neighborhood Data Archive (NaNDA): Urbanicity by Census Tract, United States, 2010. Inter-university Consortium for Political and Social Research [distributor], 2022-12-12. https://doi.org/10.3886/ICPSR38606.v1</p>
@@ -987,16 +1011,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Stephanie Miller, Robert Melendez, Megan Chenoweth</td>
-  <td>2010</td>
+  <td data-sort="2010">2010</td>
   <td><ul class="plain"><li>Census Tract 2010</li></ul></td>
   <td>50 states and DC, Puerto Rico</td>
   <td>Land Cover and Urbanicity</td>
-  <td class="num"><a href="index.html#study-38606">761<span class="visually-hidden"> downloads, see the usage dashboard row for Urbanicity by Census Tract, United States, 2010</span></a></td>
-  <td>V1<br><time class="muted small" datetime="2022-12-12">2022-12-12</time></td>
+  <td class="num" data-sort="761"><a href="index.html#study-38606">761<span class="visually-hidden"> downloads, see the usage dashboard row for Urbanicity by Census Tract, United States, 2010</span></a></td>
+  <td data-sort="20221212">V1<br><time class="muted small" datetime="2022-12-12">2022-12-12</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): voter registration, turnout, and partisanship by county, united states, 2004-2022 counts of registered voters, ballots cast, and voting-eligible population voting and elections william milton clary ii iris n. gomez-lopez megan chenoweth lindsay gypin philippa clarke grace noppert mao li ken kollman  48 states and dc hawaii 48 states and dc, hawaii alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming 2004–2022 10.3886/icpsr38506.v2 38506" data-topics="Voting and Elections" data-geo="" data-start="2004" data-end="2022">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38506.v2">National Neighborhood Data Archive (NaNDA): Voter Registration, Turnout, and Partisanship by County, United States, 2004-2022</a>
+  <td class="title-cell" data-sort="voter registration, turnout, and partisanship by county, united states, 2004-2022"><a href="https://doi.org/10.3886/ICPSR38506.v2">National Neighborhood Data Archive (NaNDA): Voter Registration, Turnout, and Partisanship by County, United States, 2004-2022</a>
     <p class="description">Counts of registered voters, ballots cast, and voting-eligible population</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38506.v2">10.3886/ICPSR38506.v2</a></p>
+    <p class="small"><a href="variables.html?dataset=38506">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Voter Registration, Turnout, and Partisanship by County, United States, 2004-2022</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Voter Registration, Turnout, and Partisanship by County, United States, 2004-2022</span></summary>
       <p id="cite-38506" class="citation">Clary, William Milton, II, Gomez-Lopez, Iris N., Chenoweth, Megan, Gypin, Lindsay, Clarke, Philippa, Noppert, Grace, Li, Mao, and Kollman, Ken. National Neighborhood Data Archive (NaNDA): Voter Registration, Turnout, and Partisanship by County, United States, 2004-2022. Inter-university Consortium for Political and Social Research [distributor], 2024-10-14. https://doi.org/10.3886/ICPSR38506.v2</p>
@@ -1005,16 +1030,17 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>William Milton Clary II, Iris N. Gomez-Lopez, Megan Chenoweth, Lindsay Gypin, Philippa Clarke, Grace Noppert, Mao Li, Ken Kollman</td>
-  <td>2004–2022</td>
+  <td data-sort="2004">2004–2022</td>
   <td><span class="muted">Not listed</span></td>
   <td>48 states and DC, Hawaii</td>
   <td>Voting and Elections</td>
-  <td class="num"><a href="index.html#study-38506">5,114<span class="visually-hidden"> downloads, see the usage dashboard row for Voter Registration, Turnout, and Partisanship by County, United States, 2004-2022</span></a></td>
-  <td>V2<br><time class="muted small" datetime="2024-10-14">2024-10-14</time></td>
+  <td class="num" data-sort="5114"><a href="index.html#study-38506">5,114<span class="visually-hidden"> downloads, see the usage dashboard row for Voter Registration, Turnout, and Partisanship by County, United States, 2004-2022</span></a></td>
+  <td data-sort="20241014">V2<br><time class="muted small" datetime="2024-10-14">2024-10-14</time></td>
 </tr>
 <tr data-search="national neighborhood data archive (nanda): weather by county, united states, 2003-2016 days with certain types of weather by county (i.e. hot, freezing, snowy, etc) weather and climate carina gronlund robert melendez lindsay gypin philippa clarke county 2010 48 states and dc 48 states and dc alabama arizona arkansas california colorado connecticut delaware district of columbia washington, dc florida georgia idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new hampshire new jersey new mexico new york north carolina north dakota ohio oklahoma oregon pennsylvania rhode island south carolina south dakota tennessee texas utah vermont virginia washington west virginia wisconsin wyoming 2003–2016 10.3886/icpsr38858.v1 38858" data-topics="Weather and Climate" data-geo="County" data-start="2003" data-end="2016">
-  <td class="title-cell"><a href="https://doi.org/10.3886/ICPSR38858.v1">National Neighborhood Data Archive (NaNDA): Weather by County, United States, 2003-2016</a>
+  <td class="title-cell" data-sort="weather by county, united states, 2003-2016"><a href="https://doi.org/10.3886/ICPSR38858.v1">National Neighborhood Data Archive (NaNDA): Weather by County, United States, 2003-2016</a>
     <p class="description">Days with certain types of weather by county (i.e. hot, freezing, snowy, etc)</p><p class="small">DOI: <a href="https://doi.org/10.3886/ICPSR38858.v1">10.3886/ICPSR38858.v1</a></p>
+    <p class="small"><a href="variables.html?dataset=38858">Browse its variables<span class="visually-hidden"> in National Neighborhood Data Archive (NaNDA): Weather by County, United States, 2003-2016</span></a></p>
     <details class="cite">
       <summary>How to cite<span class="visually-hidden"> National Neighborhood Data Archive (NaNDA): Weather by County, United States, 2003-2016</span></summary>
       <p id="cite-38858" class="citation">Gronlund, Carina, Melendez, Robert, Gypin, Lindsay, and Clarke, Philippa. National Neighborhood Data Archive (NaNDA): Weather by County, United States, 2003-2016. Inter-university Consortium for Political and Social Research [distributor], 2023-09-14. https://doi.org/10.3886/ICPSR38858.v1</p>
@@ -1023,12 +1049,12 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     </details>
   </td>
   <td>Carina Gronlund, Robert Melendez, Lindsay Gypin, Philippa Clarke</td>
-  <td>2003–2016</td>
+  <td data-sort="2003">2003–2016</td>
   <td><ul class="plain"><li>County 2010</li></ul></td>
   <td>48 states and DC</td>
   <td>Weather and Climate</td>
-  <td class="num"><a href="index.html#study-38858">24,019<span class="visually-hidden"> downloads, see the usage dashboard row for Weather by County, United States, 2003-2016</span></a></td>
-  <td>V1<br><time class="muted small" datetime="2023-09-14">2023-09-14</time></td>
+  <td class="num" data-sort="24019"><a href="index.html#study-38858">24,019<span class="visually-hidden"> downloads, see the usage dashboard row for Weather by County, United States, 2003-2016</span></a></td>
+  <td data-sort="20230914">V1<br><time class="muted small" datetime="2023-09-14">2023-09-14</time></td>
 </tr>
       </tbody>
     </table>
@@ -1125,6 +1151,28 @@ nav.site-nav a[aria-current="page"] { text-decoration: none; color: var(--text);
     setTopic("");
     apply();
     search.focus();
+  });
+  // Sortable columns. Each sortable cell carries data-sort; a blank value (no download
+  // count, no year) always goes last. Numbers sort high to low first, text A to Z.
+  const tbody = document.querySelector("tbody");
+  const ths = Array.from(document.querySelectorAll("thead th"));
+  ths.forEach(function (th, i) {
+    const btn = th.querySelector(".sort-btn");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      const num = btn.dataset.type === "num";
+      const now = th.getAttribute("aria-sort");
+      const asc = now === "none" ? !num : now === "descending";
+      ths.forEach(function (x) { if (x.hasAttribute("aria-sort")) x.setAttribute("aria-sort", "none"); });
+      th.setAttribute("aria-sort", asc ? "ascending" : "descending");
+      const sorted = rows.slice().sort(function (a, b) {
+        const av = a.cells[i].dataset.sort || "", bv = b.cells[i].dataset.sort || "";
+        if (!av || !bv) return (!av) - (!bv);
+        const c = num ? Number(av) - Number(bv) : av.localeCompare(bv);
+        return asc ? c : -c;
+      });
+      sorted.forEach(function (r) { tbody.appendChild(r); });
+    });
   });
   document.querySelectorAll(".copy-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {

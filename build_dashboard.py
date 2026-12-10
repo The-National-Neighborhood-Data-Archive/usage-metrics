@@ -101,25 +101,25 @@ def fmt_human_month(ym):
 
 
 def chart_trend_summary(labels, values):
-    """One-sentence summary for screen readers via aria-label."""
+    """One-sentence summary for screen readers via aria-label. The last line compares the
+    latest 12 months with the 12 before them, since first-month-versus-last-month says little
+    about a series that rose, peaked, and fell."""
     if not values:
         return "Aggregate monthly downloads chart. No data available."
     peak_idx = values.index(max(values))
-    direction = (
-        "increasing overall"
-        if values[-1] > values[0]
-        else "decreasing overall"
-        if values[-1] < values[0]
-        else "flat overall"
-    )
-    return (
+    text = (
         f"Aggregate monthly downloads of curated NaNDA datasets, "
         f"{fmt_human_month(labels[0])} through {fmt_human_month(labels[-1])}. "
         f"Started at {values[0]:,} downloads in {fmt_human_month(labels[0])}, "
         f"peaked at {values[peak_idx]:,} in {fmt_human_month(labels[peak_idx])}, "
-        f"ended at {values[-1]:,} in {fmt_human_month(labels[-1])}. "
-        f"Trend is {direction}."
+        f"ended at {values[-1]:,} in {fmt_human_month(labels[-1])}."
     )
+    if len(values) >= 24:
+        recent, prior = sum(values[-12:]), sum(values[-24:-12])
+        change = "up from" if recent > prior else "down from" if recent < prior else "the same as"
+        text += (f" The latest 12 months had {recent:,} downloads, {change} "
+                 f"{prior:,} in the 12 months before.")
+    return text
 
 
 def apply_inventory_details(current: pd.DataFrame, inventory) -> pd.DataFrame:
@@ -538,8 +538,8 @@ def main() -> None:
 <style>
 :root {{
   /* NaNDA brand */
-  --nanda-blue-dark: #01528a;
-  --nanda-blue-light: #1499d6;
+  --nanda-blue-dark: #004a98;
+  --nanda-blue-light: #1d9add;
   --nanda-white: #ffffff;
   /* Semantic aliases */
   --bg: var(--nanda-white);
@@ -548,10 +548,10 @@ def main() -> None:
   --muted: #555555;
   --accent: var(--nanda-blue-light);
   --border: #d0d7de;
-  --pos: #16a34a;
+  --pos: #15803d;
   --neg: #b42318;
   --row-hover: #eaf4fb;
-  --focus: #ff8a00;
+  --focus: #004a98;
 }}
 * {{ box-sizing: border-box; }}
 html {{ scroll-behavior: smooth; overflow-x: hidden; }}
@@ -1110,14 +1110,14 @@ new Chart(document.getElementById("ts-chart"), {{
     datasets: [{{
       label: "Downloads",
       data: tsValues,
-      borderColor: "#1499d6",
+      borderColor: "#1d9add",
       backgroundColor: "rgba(20, 153, 214, 0.15)",
       borderWidth: 2,
       fill: true,
       tension: 0.25,
       pointRadius: 2,
-      pointBackgroundColor: "#1499d6",
-      pointBorderColor: "#1499d6",
+      pointBackgroundColor: "#1d9add",
+      pointBorderColor: "#1d9add",
     }}],
   }},
   options: {{
