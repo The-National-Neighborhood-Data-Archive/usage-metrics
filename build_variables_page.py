@@ -23,14 +23,16 @@ this page.
 from __future__ import annotations
 
 import html
+import re
 import shutil
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
 from page_parts import GEO_ORDER, nav_html, stats_line_html
 
 from build_inventory_page import (DOWNLOAD_DIR_NAME, GITHUB_REPO, INPUT_DIR, NANDA_HOMEPAGE,
-                                  NANDA_PREFIX, OUTPUT_DIR, STYLE, read_csv)
+                                  NANDA_PREFIX, OUTPUT_DIR, STYLE, read_csv, years_in_use)
 
 TABLES = ("variables", "variable_files")
 OPTIONAL_TABLES = ("variable_topics",)
@@ -77,7 +79,8 @@ def load(input_dir: Path) -> tuple[list[dict], int]:
     titles = {}
     for d in read_csv(input_dir / "datasets.csv"):
         titles[d["study_id"]] = (d["title"].removeprefix(NANDA_PREFIX),
-                                 d.get("doi_url") or d.get("landing_url") or "")
+                                 d.get("doi_url") or d.get("landing_url") or "",
+                                 d.get("years_start", ""), d.get("years_end", ""))
     geos: dict[tuple[str, str], set[tuple[str, str]]] = {}
     for f in read_csv(input_dir / "variable_files.csv"):
         if f.get("geography"):
@@ -93,14 +96,43 @@ def load(input_dir: Path) -> tuple[list[dict], int]:
         sid = v["study_id"]
         if sid not in titles:
             continue
-        title, link = titles[sid]
-        records.append({**v, "title": title, "link": link,
+        title, link, start, end = titles[sid]
+        records.append({**v, "title": title, "link": link, "years_start": start, "years_end": end,
                         "topics": sorted(set(topics.get((sid, v["variable"]), [])),
                                          key=str.casefold),
                         "geographies": sorted(geos.get((sid, v["variable"]), set()),
                                               key=geo_sort_key)})
     records.sort(key=lambda r: (r["title"].casefold(), r["variable"].casefold()))
     return records, len({r["study_id"] for r in records})
+
+
+# "<topic> by <geography>, United States, <years>" (or "of" / "in" the geography). The Dataset
+# filter shows the topic alone, since Geography and Year are filters of their own.
+TITLE_PARTS = re.compile(
+    r"(?P<topic>.*?)\s+(?:by|of|in)\s+(?P<geo>(?:Census|ZIP|ZCTA|County|Counties|Transit|School|Block).*?),"
+    r"\s*(?:United States,\s*)?(?P<years>[^,]*\d{4}.*)$")
+
+
+def short_names(titles: dict[str, str]) -> dict[str, str]:
+    """study_id -> the title without its geography and years, for the Dataset filter. Where two
+    datasets would share a name, the years are added back ("Essential Workers, 2016-2020"),
+    and where that still matches, the geography instead ("Education and Training Services
+    (Census Tract)"). A title that doesn't fit the usual pattern is kept whole."""
+    parts = {}
+    for sid, t in titles.items():
+        m = TITLE_PARTS.match(t)
+        parts[sid] = (m["topic"], m["geo"], m["years"]) if m else (t, "", "")
+    topics = Counter(p[0] for p in parts.values())
+    with_years = Counter(f"{p[0]}, {p[2]}" for p in parts.values() if topics[p[0]] > 1)
+    out = {}
+    for sid, (topic, geo, years) in parts.items():
+        if topics[topic] == 1 or not (geo or years):
+            out[sid] = topic if topics[topic] == 1 else titles[sid]
+        elif with_years[f"{topic}, {years}"] == 1:
+            out[sid] = f"{topic}, {years}"
+        else:
+            out[sid] = f"{topic} ({geo})"
+    return out
 
 
 def notes_html(notes: str) -> str:
@@ -149,8 +181,11 @@ def groups_html(records: list[dict]) -> str:
         title = e(r["title"])
         name = f'<a href="{e(r["link"])}">{title}</a>' if r["link"] else title
         search = e(f'{r["title"]} {sid}'.casefold())
+        start, end = r.get("years_start", ""), r.get("years_end", "")
+        span = (f' data-start="{e(start or end)}" data-end="{e(end or start)}"'
+                if (start or end).isdigit() and (end or start).isdigit() else "")
         rows = "\n".join(row_html(x) for x in records[i:j])
-        out.append(f"""<tbody class="ds-group" id="study-{e(sid)}" data-study="{e(sid)}" data-search="{search}">
+        out.append(f"""<tbody class="ds-group" id="study-{e(sid)}" data-study="{e(sid)}" data-search="{search}"{span}>
 <tr class="ds-head"><th scope="rowgroup" colspan="5">{name} <span class="muted small">Study {e(sid)}</span></th></tr>
 {rows}
 </tbody>""")
@@ -198,10 +233,12 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
         (str(len(geo_names)), "geography levels", ""),
         (f"{n_measures:,}", "measures", f"plus {n - n_measures:,} ID and time variables"),
     ])
+    shorts = short_names({r["study_id"]: r["title"] for r in records})
     dataset_options = "".join(
         f'<option value="{e(sid)}">{e(t)}</option>'
-        for sid, t in sorted({(r["study_id"], r["title"]) for r in records},
-                             key=lambda x: x[1].casefold()))
+        for sid, t in sorted(shorts.items(), key=lambda x: x[1].casefold()))
+    datasets = {r["study_id"]: r for r in records}.values()
+    year_options = "".join(f'<option value="{y}">{y}</option>' for y in years_in_use(list(datasets)))
     downloads = "".join(
         f'<li><a href="{DOWNLOAD_DIR_NAME}/{t}.csv" download>{t}.csv</a></li>' for t in tables)
     return f"""<!DOCTYPE html>
@@ -244,6 +281,8 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
     <select id="var-dataset"><option value="">All</option>{dataset_options}</select></span>
     <span class="field"><label for="var-geo">Geography</label>
     <select id="var-geo"><option value="">All</option>{options}</select></span>
+    <span class="field"><label for="var-year">Year</label>
+    <select id="var-year"><option value="">All</option>{year_options}</select></span>
     <label class="check"><input type="checkbox" id="var-ids"> Show ID and time variables</label>
   </div>
   <p class="filter-count" id="var-count" aria-live="polite">Showing all {n} variables</p>
@@ -290,6 +329,7 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
   const ids = document.getElementById("var-ids");
   const count = document.getElementById("var-count");
   const dataset = document.getElementById("var-dataset");
+  const yearSel = document.getElementById("var-year");
   const groups = Array.from(document.querySelectorAll("tbody.ds-group"));
   const hidden = {list(HIDDEN_ROLES)!r};
   // ?dataset=<study ID> (the inventory page links here that way) picks the dataset.
@@ -300,14 +340,23 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
     const g = geo.value;
     const t = topic ? topic.value : "";
     const d = dataset.value;
+    const y = yearSel.value ? Number(yearSel.value) : null;
+    // Each word must match. A four-digit word also finds datasets whose years cover it, so
+    // "education 2010" finds 2003-2017.
+    const words = q ? q.split(/\\s+/) : [];
     let shown = 0;
     groups.forEach(function (grp) {{
-      const inSet = !d || grp.dataset.study === d;
-      // A query that matches the dataset's title or study ID shows all of its variables.
-      const titleHit = q && grp.dataset.search.includes(q);
+      const covers = function (yr) {{
+        return grp.dataset.start && Number(grp.dataset.start) <= yr && yr <= Number(grp.dataset.end);
+      }};
+      const inSet = (!d || grp.dataset.study === d) && (y === null || covers(y));
+      // Words that match the dataset's title, study ID, or years match all of its variables.
+      const groupHit = words.map(function (w) {{
+        return grp.dataset.search.includes(w) || (/^\\d{{4}}$/.test(w) && covers(Number(w)));
+      }});
       let inGroup = 0;
       grp.querySelectorAll("tr[data-role]").forEach(function (r) {{
-        const ok = inSet && (!q || titleHit || r.dataset.search.includes(q)) &&
+        const ok = inSet && words.every(function (w, k) {{ return groupHit[k] || r.dataset.search.includes(w); }}) &&
                    (!g || r.dataset.geo.split("|").includes(g)) &&
                    (!t || r.dataset.topics.split("|").includes(t)) &&
                    (ids.checked || !hidden.includes(r.dataset.role));
@@ -330,6 +379,7 @@ def page_html(records: list[dict], n_datasets: int, built: str, n_published: int
   search.addEventListener("input", apply);
   geo.addEventListener("change", apply);
   if (topic) topic.addEventListener("change", apply);
+  yearSel.addEventListener("change", apply);
   ids.addEventListener("change", apply);
   apply();
 }})();
